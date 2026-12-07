@@ -11,6 +11,10 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             margin: 0;
             background: #101010;
@@ -41,6 +45,7 @@
             text-decoration: none;
             display: inline-block;
             margin-bottom: 25px;
+            transition: .2s;
         }
 
         .back:hover {
@@ -73,6 +78,7 @@
         }
 
         .player iframe {
+            display: block;
             width: 100%;
             height: 100%;
             border: 0;
@@ -101,6 +107,7 @@
             padding: 12px 18px;
             border-radius: 6px;
             text-decoration: none;
+            transition: .2s;
         }
 
         .navigation a:hover {
@@ -114,6 +121,24 @@
             padding: 22px;
             font-size: 13px;
         }
+
+        @media (max-width: 600px) {
+            main {
+                padding: 25px 15px 45px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .navigation {
+                flex-direction: column;
+            }
+
+            .navigation a {
+                text-align: center;
+            }
+        }
     </style>
 </head>
 
@@ -125,21 +150,24 @@
 
 <main>
 
-    <a href="../index.html" class="back">← Înapoi la Noile filme Scooby-Doo</a>
+    <a href="../index.html" class="back">
+        ← Înapoi la Noile filme Scooby-Doo
+    </a>
 
-    <div class="label">NOILE FILME SCOOBY-DOO · SEZONUL 1</div>
+    <div class="label">
+        NOILE FILME SCOOBY-DOO · SEZONUL 1
+    </div>
 
     <h1>Orașul fantomelor</h1>
 
-    <div class="meta">Sezonul 1 · Episodul 1 · The New Scooby-Doo Movies</div>
+    <div class="meta">
+        Sezonul 1 · Episodul 1 · The New Scooby-Doo Movies
+    </div>
 
     <div class="player">
         <iframe
             src="https://bysejikuar.com/e/xdj6qlfo9ice"
-            frameborder="0"
-            marginwidth="0"
-            marginheight="0"
-            scrolling="no"
+            title="Orașul fantomelor"
             allowfullscreen>
         </iframe>
     </div>
