@@ -146,7 +146,47 @@ h2 {
 
 .episodes-section h2 {
     font-size: 27px;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
+}
+
+/* SELECTOR SEZOANE */
+
+.season-selector {
+    display: flex;
+    gap: 12px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.season-btn {
+    background: #202020;
+    color: #ccc;
+    border: 1px solid #444;
+    padding: 13px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: .25s;
+}
+
+.season-btn:hover {
+    background: #333;
+    color: white;
+}
+
+.season-btn.active {
+    background: #e50914;
+    border-color: #e50914;
+    color: white;
+}
+
+.season-content {
+    display: none;
+}
+
+.season-content.active {
+    display: block;
 }
 
 .episode-list {
@@ -330,6 +370,11 @@ footer {
     .episode-play { display: none; }
 
     .cast-list { grid-template-columns: 1fr; }
+
+    .season-btn {
+        flex: 1;
+        padding: 12px 15px;
+    }
 }
 
 @media(hover:none) {
@@ -402,422 +447,363 @@ footer {
     </p>
 
     <div class="details">
-        <div>
-            <strong>TITLU ORIGINAL</strong>
-            <p>Mia and Me</p>
-        </div>
-        <div>
-            <strong>TITLU ROMÂNESC</strong>
-            <p>Eu și Mia</p>
-        </div>
-        <div>
-            <strong>CREATOR</strong>
-            <p>Gerhard Hahn</p>
-        </div>
-        <div>
-            <strong>PREMIERĂ</strong>
-            <p>2011–2012</p>
-        </div>
-        <div>
-            <strong>GEN</strong>
-            <p>Fantasy, aventură, animație</p>
-        </div>
-        <div>
-            <strong>FORMAT</strong>
-            <p>Live-action și CGI 3D</p>
-        </div>
-        <div>
-            <strong>SEZOANE</strong>
-            <p>4</p>
-        </div>
-        <div>
-            <strong>EPISOADE</strong>
-            <p>104</p>
-        </div>
-        <div>
-            <strong>CANAL ÎN ROMÂNIA</strong>
-            <p>Minimax</p>
-        </div>
+        <div><strong>TITLU ORIGINAL</strong><p>Mia and Me</p></div>
+        <div><strong>TITLU ROMÂNESC</strong><p>Eu și Mia</p></div>
+        <div><strong>CREATOR</strong><p>Gerhard Hahn</p></div>
+        <div><strong>PREMIERĂ</strong><p>2011–2012</p></div>
+        <div><strong>GEN</strong><p>Fantasy, aventură, animație</p></div>
+        <div><strong>FORMAT</strong><p>Live-action și CGI 3D</p></div>
+        <div><strong>SEZOANE</strong><p>4</p></div>
+        <div><strong>EPISOADE</strong><p>104</p></div>
+        <div><strong>CANAL ÎN ROMÂNIA</strong><p>Minimax</p></div>
     </div>
 </section>
+
+<!-- EPISOADE ȘI SELECTOR SEZOANE -->
 
 <section class="episodes-section" id="episoade">
-    <h2>Episoade · Sezonul 1</h2>
 
-    <div class="episode-list">
+    <h2>Episoade</h2>
 
-        <a href="sezon1/episod1.html" class="episode-row">
-            <img src="../../postere/episoade/ep1.jpg" alt="Vorbind cu unicornii">
-            <div class="episode-info">
-                <span>EPISODUL 1</span>
-                <h3>Vorbind cu unicornii</h3>
-                <p>
-                    Mia descoperă o lume fascinantă, unde unicornii,
-                    magia și creaturile fantastice fac parte dintr-un
-                    univers extraordinar. O călătorie plină de magie
-                    și prietenie abia începe!
-                </p>
-            </div>
-            <div class="episode-play">▶</div>
-        </a>
+    <div class="season-selector">
+        <button class="season-btn active" onclick="showSeason(1)">
+            Sezonul 1
+        </button>
 
-        <a href="sezon1/episod2.html" class="episode-row">
-            <img src="../../postere/episoade/ep2.jpg" alt="Speranța Centopiei">
-            <div class="episode-info">
-                <span>EPISODUL 2</span>
-                <h3>Speranța Centopiei</h3>
-                <p>
-                    Mia află că regina Panthea capturează unicornii
-                    pentru coarnele lor magice. Alături de Yuko și Mo,
-                    încearcă să găsească o cale de a salva Centopia.
-                </p>
-            </div>
-            <div class="episode-play">▶</div>
-        </a>
+        <button class="season-btn" onclick="showSeason(2)">
+            Sezonul 2
+        </button>
+    </div>
 
-        <a href="sezon1/episod3.html" class="episode-row">
-            <img src="../../postere/episoade/ep3.jpg" alt="Reasamblarea">
-            <div class="episode-info">
-                <span>EPISODUL 3</span>
-                <h3>Reasamblarea</h3>
-                <p>
-                    Mia îl ajută pe Phuddle să reasambleze
-                    Trumptus-ul. Cu ajutorul lui Lyria, cei doi
-                    găsesc planurile și încearcă să reconstruiască
-                    instrumentul.
-                </p>
-            </div>
-            <div class="episode-play">▶</div>
-        </a>
+    <!-- SEZONUL 1 -->
 
-        <a href="sezon1/episod4.html" class="episode-row">
-            <img src="../../postere/episoade/ep4.jpg" alt="Se pierde Trompetușa">
-            <div class="episode-info">
-                <span>EPISODUL 4</span>
-                <h3>Se pierde Trompetușa</h3>
-                <p>
-                    Mia și prietenii ei pornesc în căutarea lui Lyria,
-                    dar aventura se complică atunci când Trompetușa
-                    se pierde și ajunge în mâinile Pantheei.
-                </p>
-            </div>
-            <div class="episode-play">▶</div>
-        </a>
+    <div class="season-content active" id="season-1">
+        <div class="episode-list">
 
-        <a href="sezon1/episod5.html" class="episode-row">
-            <img src="../../postere/episoade/ep5.jpg" alt="Fiul de aur">
-            <div class="episode-info">
-                <span>EPISODUL 5</span>
-                <h3>Fiul de aur</h3>
-                <p>
-                    Lyria se pregătește să nască, iar Mia și prietenii
-                    ei încearcă să o ajute să ajungă în siguranță la
-                    Peștera Nașterii, unde vine pe lume Onchao,
-                    unicornul cu corn de aur.
-                </p>
-            </div>
-            <div class="episode-play">▶</div>
-        </a>
+            <a href="sezon1/episod1.html" class="episode-row">
+                <img src="../../postere/episoade/ep1.jpg" alt="Vorbind cu unicornii">
+                <div class="episode-info">
+                    <span>EPISODUL 1</span>
+                    <h3>Vorbind cu unicornii</h3>
+                    <p>Mia descoperă o lume fascinantă, unde unicornii, magia și creaturile fantastice fac parte dintr-un univers extraordinar. O călătorie plină de magie și prietenie abia începe!</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
 
-        <a href="sezon1/episod6.html" class="episode-row">
-    <img src="../../postere/episoade/ep6.jpg" alt="Oaza lui Onchao">
-    <div class="episode-info">
-        <span>EPISODUL 6</span>
-        <h3>Oaza lui Onchao</h3>
-        <p>
-            Mia descoperă că Onchao are puterea de a readuce la viață
-            locurile pustiite și de a găsi bucăți din Trumptus.
-            Însă Gargona o răpește pe Lyria, iar Mia hotărăște
-            să-l protejeze pe Onchao.
-        </p>
-    </div>
-    <div class="episode-play">▶</div>
-</a>
+            <a href="sezon1/episod2.html" class="episode-row">
+                <img src="../../postere/episoade/ep2.jpg" alt="Speranța Centopiei">
+                <div class="episode-info">
+                    <span>EPISODUL 2</span>
+                    <h3>Speranța Centopiei</h3>
+                    <p>Mia află că regina Panthea capturează unicornii pentru coarnele lor magice. Alături de Yuko și Mo, încearcă să găsească o cale de a salva Centopia.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
 
-        <a href="sezon1/episod7.html" class="episode-row">
-    <img src="../../postere/episoade/ep7.jpg" alt="Speranță în bucăți">
-    <div class="episode-info">
-        <span>EPISODUL 7</span>
-        <h3>Speranță în bucăți</h3>
-        <p>
-            Mia se întoarce în Centopia și îl găsește pe Onchao
-            trist și singur după dispariția mamei sale, Lyria.
-            Mia încearcă să-l înveselească și îl ajută să-și
-            descopere puterile.
-        </p>
-    </div>
-    <div class="episode-play">▶</div>
-</a>
+            <a href="sezon1/episod3.html" class="episode-row">
+                <img src="../../postere/episoade/ep3.jpg" alt="Reasamblarea">
+                <div class="episode-info">
+                    <span>EPISODUL 3</span>
+                    <h3>Reasamblarea</h3>
+                    <p>Mia îl ajută pe Phuddle să reasambleze Trumptus-ul. Cu ajutorul lui Lyria, cei doi găsesc planurile și încearcă să reconstruiască instrumentul.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
 
-        <a href="sezon1/episod8.html" class="episode-row">
-    <img src="../../postere/episoade/ep8.jpg" alt="Ziua liberă a lui Ziggo">
-    <div class="episode-info">
-        <span>EPISODUL 8</span>
-        <h3>Ziua liberă a lui Ziggo</h3>
-        <p>
-            Mia, Mo și Yuko pornesc spre Grădinile Suspendate
-            pentru a găsi o piesă din Trumptus. Între timp,
-            Gargona încearcă să-l captureze pe Onchao, iar
-            Ziggo ajunge în centrul unei înțelegeri neașteptate.
-        </p>
-    </div>
-    <div class="episode-play">▶</div>
-</a>
+            <a href="sezon1/episod4.html" class="episode-row">
+                <img src="../../postere/episoade/ep4.jpg" alt="Se pierde Trompetușa">
+                <div class="episode-info">
+                    <span>EPISODUL 4</span>
+                    <h3>Se pierde Trompetușa</h3>
+                    <p>Mia și prietenii ei pornesc în căutarea lui Lyria, dar aventura se complică atunci când Trompetușa se pierde și ajunge în mâinile Pantheei.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
 
-        <a href="sezon1/episod9.html" class="episode-row">
-    <img src="../../postere/episoade/ep9.jpg" alt="Elfii și dragonul">
-    <div class="episode-info">
-        <span>EPISODUL 9</span>
-        <h3>Elfii și dragonul</h3>
-        <p>
-            Onchao descoperă un ou de dragon, iar din el iese
-            un pui pe care îl îndrăgește imediat. Când Onchao
-            și o piesă din Trumptus sunt capturați, Mia și
-            prietenii ei pornesc într-o misiune de salvare.
-        </p>
-    </div>
-    <div class="episode-play">▶</div>
-</a>
-        <a href="sezon1/episod10.html" class="episode-row">
-    <img src="../../postere/episoade/ep10.jpg" alt="Copacul înflorit">
-    <div class="episode-info">
-        <span>EPISODUL 10</span>
-        <h3>Copacul înflorit</h3>
-        <p>
-            Este ziua în care copacul înflorit atrage toți unicornii
-            din Centopia. Mia și prietenii ei încearcă să-i protejeze
-            de planurile Pantheei și cer ajutorul puternicului
-            Unicorn al Pământului.
-        </p>
-    </div>
-    <div class="episode-play">▶</div>
-</a>
-        <a href="sezon1/episod11.html" class="episode-row">
-    <img src="../../postere/episoade/ep11.jpg" alt="Comoara strălucitoare">
-    <div class="episode-info">
-        <span>EPISODUL 11</span>
-        <h3>Comoara strălucitoare</h3>
-        <p>
-            Mia află că trebuie să joace o scenă alături de Vincent
-            la ora de teatru și încearcă să scape de momentul
-            stânjenitor. În Centopia, ea și prietenii săi pornesc
-            în căutarea unei comori ascunse într-o peșteră misterioasă.
-        </p>
-    </div>
-    <div class="episode-play">▶</div>
-</a>
-        <a href="sezon1/episod12.html" class="episode-row">
-    <img src="../../postere/episoade/ep12.jpg" alt="Poznele lui Phuddle">
-    <div class="episode-info">
-        <span>EPISODUL 12</span>
-        <h3>Poznele lui Phuddle</h3>
-        <p>
-            Violetta îi strică Miei activitatea de gătit, iar aceasta
-            pleacă în Centopia. Acolo, Phuddle o însoțește pe Mia,
-            Yuko și Mo în Peșterile Înalte, unde încearcă să
-            demonstreze că poate fi la fel de curajos ca un elf.
-        </p>
-    </div>
-    <div class="episode-play">▶</div>
-</a>
-        <a href="sezon1/episod13.html" class="episode-row">
-    <img src="../../postere/episoade/ep13.jpg" alt="Unicornul de Foc">
-    <div class="episode-info">
-        <span>EPISODUL 13</span>
-        <h3>Unicornul de Foc</h3>
-        <p>
-            Mia se pregătește pentru spectacolul de talente al școlii,
-            dar Violetta îi ascunde pantofii de dans. În Centopia,
-            Onchao participă la o ceremonie specială într-un vulcan.
-            Când Mo și Yuko sunt capturați de Munculi, Mia trebuie
-            să ceară ajutorul Unicornului de Foc.
-        </p>
-    </div>
-    <div class="episode-play">▶</div>
-</a>
-        <a href="sezon1/episod14.html" class="episode-row">
-    <img src="../../postere/episoade/ep14.jpg" alt="Pădurea bătrână">
-    <div class="episode-info">
-        <span>EPISODUL 14</span>
-        <h3>Pădurea bătrână</h3>
-        <p>
-            Mia este trezită de zgomote misterioase în timpul nopții.
-            În Centopia, ea și prietenii săi pornesc în căutarea
-            unei bucăți din Trumptus într-o pădure înfricoșătoare,
-            unde Panthea are propriile planuri.
-        </p>
-    </div>
-    <div class="episode-play">▶</div>
-</a>
-        <a href="sezon1/episod15.html" class="episode-row">
-    <img src="../../postere/episoade/ep15.jpg" alt="Domnișoara Știe-Tot">
-    <div class="episode-info">
-        <span>EPISODUL 15</span>
-        <h3>Domnișoara Știe-Tot</h3>
-        <p>
-            Mia începe să se îndoiască de prietenia Paulei după ce
-            un secret personal ajunge la urechile Violettei.
-            În Centopia, o creatură misterioasă, cumpărată de la
-            negustorul Polyteus, îi atrage pe Mia și elfi într-o
-            capcană periculoasă.
-        </p>
-    </div>
-    <div class="episode-play">▶</div>
-</a>
-        <a href="sezon1/episod16.html" class="episode-row">
-    <img src="../../postere/episoade/ep16.jpg" alt="Capcana unicornului">
-    <div class="episode-info">
-        <span>EPISODUL 16</span>
-        <h3>Capcana unicornului</h3>
-        <p>
-            Mia participă la o excursie cu cortul, unde ajunge în
-            aceeași echipă cu Violetta. În Centopia, Panthea și
-            Gargona pun la cale un plan pentru a-l captura pe Onchao,
-            folosindu-se de dorința lui de a-și găsi prieteni.
-        </p>
-    </div>
-    <div class="episode-play">▶</div>
-</a>
-        <a href="sezon1/episod17.html" class="episode-row">
-    <img src="../../postere/episoade/ep17.jpg" alt="Rochia de bal">
-    <div class="episode-info">
-        <span>EPISODUL 17</span>
-        <h3>Rochia de bal</h3>
-        <p>
-            Mia și Paula pregătesc o rochie specială, dar Violetta
-            îi strică bucuria. În Centopia, Mia și Yuko concurează
-            pentru titlul de Prințesa Florii Roz.
-        </p>
-    </div>
-    <div class="episode-play">▶</div>
-</a>
-        <a href="sezon1/episod18.html" class="episode-row">
-    <img src="../../postere/episoade/ep18.jpg" alt="Rege pentru o zi">
-    <div class="episode-info">
-        <span>EPISODUL 18</span>
-        <h3>Rege pentru o zi</h3>
-        <p>
-            Mo devine rege temporar în Centopia, dar când Mia și Yuko
-            sunt prinse de Gargona, trebuie să lase tronul pentru
-            a le veni în ajutor.
-        </p>
-    </div>
-    <div class="episode-play">▶</div>
-</a>
-        <a href="sezon1/episod19.html" class="episode-row">
-    <img src="../../postere/episoade/ep19.jpg" alt="Flautul fermecat">
-    <div class="episode-info">
-        <span>EPISODUL 19</span>
-        <h3>Flautul fermecat</h3>
-        <p>
-            Mia face echipă cu Violetta pentru un proiect la școală,
-            iar în Centopia, Phuddle creează un instrument muzical
-            magic care atrage atenția tuturor.
-        </p>
-    </div>
-    <div class="episode-play">▶</div>
-</a>
-        <a href="sezon1/episod20.html" class="episode-row">
-    <img src="../../postere/episoade/ep20.jpg" alt="Peștera adevărului">
-    <div class="episode-info">
-        <span>EPISODUL 20</span>
-        <h3>Peștera adevărului</h3>
-        <p>
-            Mia își pierde memoria în Centopia, iar prietenii ei
-            încearcă să o ajute să și-o recapete în misterioasa
-            Peșteră a Adevărului.
-        </p>
-    </div>
-    <div class="episode-play">▶</div>
-</a>
-        <a href="sezon1/episod21.html" class="episode-row">
-    <img src="../../postere/episoade/ep21.jpg" alt="Împotriva vântului">
-    <div class="episode-info">
-        <span>EPISODUL 21</span>
-        <h3>Împotriva vântului</h3>
-        <p>
-            Un vânt puternic o îndepărtează pe Mia de prietenii ei.
-            Rătăcită într-un ținut îndepărtat din Centopia, trebuie
-            să găsească o cale de întoarcere.
-        </p>
-    </div>
-    <div class="episode-play">▶</div>
-</a>
-        <a href="sezon1/episod22.html" class="episode-row">
-    <img src="../../postere/episoade/ep22.jpg" alt="Sub lumina lunii">
-    <div class="episode-info">
-        <span>EPISODUL 22</span>
-        <h3>Sub lumina lunii</h3>
-        <p>
-            Mia și Paula încearcă să-l ajute pe Vincent să câștige
-            concursul de la școală. În Centopia, Yuko și Mo ajung
-            într-o situație periculoasă și au nevoie de ajutorul Miei.
-        </p>
-    </div>
-    <div class="episode-play">▶</div>
-</a>
-        <a href="sezon1/episod23.html" class="episode-row">
-    <img src="../../postere/episoade/ep23.jpg" alt="De partea cui?">
-    <div class="episode-info">
-        <span>EPISODUL 23</span>
-        <h3>De partea cui?</h3>
-        <p>
-            Mia și Paula caută un loc liniștit pentru învățat.
-            În Centopia, Mia și prietenii încearcă să obțină
-            o piesă din Trumptus de la negustorul Polytheus.
-        </p>
-    </div>
-    <div class="episode-play">▶</div>
-</a>
-        <a href="sezon1/episod24.html" class="episode-row">
-    <img src="../../postere/episoade/ep24.jpg" alt="Lacrimi de bucurie">
-    <div class="episode-info">
-        <span>EPISODUL 24</span>
-        <h3>Lacrimi de bucurie</h3>
-        <p>
-            O secetă puternică amenință Centopia.
-            Mia și prietenii ei trebuie să continue
-            reconstruirea Trumptusului pentru a salva unicornii.
-        </p>
-    </div>
-     <div class="episode-play">▶</div>
-</a>
-        <a href="sezon1/episod25.html" class="episode-row">
-    <img src="../../postere/episoade/ep25.jpg" alt="Propunerea Pantheei">
-    <div class="episode-info">
-        <span>EPISODUL 25</span>
-        <h3>Propunerea Pantheei</h3>
-        <p>
-            Panthea cere să i se predea Onchao.
-            Mia profită de ocazie pentru a căuta
-            ultima piesă a Trumptusului în palatul ei.
-        </p>
-    </div>
-    <div class="episode-play">▶</div>
-</a>
-      <a href="sezon1/episod26.html" class="episode-row">
-    <img src="../../postere/episoade/ep26.jpg" alt="Sfârșitul unei ere">
-    <div class="episode-info">
-        <span>EPISODUL 26</span>
-        <h3>Sfârșitul unei ere</h3>
-        <p>
-            Mia se întoarce în Centopia pentru a-și salva
-            prietenii și a recupera ultima piesă a Trumptusului.
-            Confruntarea finală cu Panthea se apropie!
-        </p>
-    </div>
-    <div class="episode-play">▶</div>
-</a>
-        
-<footer>
-    DeseneAnimate+ © 2026 · Me and Mia – Propunerea Pantheei
-</footer>
+            <a href="sezon1/episod5.html" class="episode-row">
+                <img src="../../postere/episoade/ep5.jpg" alt="Fiul de aur">
+                <div class="episode-info">
+                    <span>EPISODUL 5</span>
+                    <h3>Fiul de aur</h3>
+                    <p>Lyria se pregătește să nască, iar Mia și prietenii ei încearcă să o ajute să ajungă în siguranță la Peștera Nașterii, unde vine pe lume Onchao, unicornul cu corn de aur.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
 
-</body>
-</html>
+            <a href="sezon1/episod6.html" class="episode-row">
+                <img src="../../postere/episoade/ep6.jpg" alt="Oaza lui Onchao">
+                <div class="episode-info">
+                    <span>EPISODUL 6</span>
+                    <h3>Oaza lui Onchao</h3>
+                    <p>Mia descoperă că Onchao are puterea de a readuce la viață locurile pustiite și de a găsi bucăți din Trumptus. Însă Gargona o răpește pe Lyria, iar Mia hotărăște să-l protejeze pe Onchao.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
 
+            <a href="sezon1/episod7.html" class="episode-row">
+                <img src="../../postere/episoade/ep7.jpg" alt="Speranță în bucăți">
+                <div class="episode-info">
+                    <span>EPISODUL 7</span>
+                    <h3>Speranță în bucăți</h3>
+                    <p>Mia se întoarce în Centopia și îl găsește pe Onchao trist și singur după dispariția mamei sale, Lyria. Mia încearcă să-l înveselească și îl ajută să-și descopere puterile.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod8.html" class="episode-row">
+                <img src="../../postere/episoade/ep8.jpg" alt="Ziua liberă a lui Ziggo">
+                <div class="episode-info">
+                    <span>EPISODUL 8</span>
+                    <h3>Ziua liberă a lui Ziggo</h3>
+                    <p>Mia, Mo și Yuko pornesc spre Grădinile Suspendate pentru a găsi o piesă din Trumptus. Între timp, Gargona încearcă să-l captureze pe Onchao, iar Ziggo ajunge în centrul unei înțelegeri neașteptate.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod9.html" class="episode-row">
+                <img src="../../postere/episoade/ep9.jpg" alt="Elfii și dragonul">
+                <div class="episode-info">
+                    <span>EPISODUL 9</span>
+                    <h3>Elfii și dragonul</h3>
+                    <p>Onchao descoperă un ou de dragon, iar din el iese un pui pe care îl îndrăgește imediat. Când Onchao și o piesă din Trumptus sunt capturați, Mia și prietenii ei pornesc într-o misiune de salvare.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod10.html" class="episode-row">
+                <img src="../../postere/episoade/ep10.jpg" alt="Copacul înflorit">
+                <div class="episode-info">
+                    <span>EPISODUL 10</span>
+                    <h3>Copacul înflorit</h3>
+                    <p>Este ziua în care copacul înflorit atrage toți unicornii din Centopia. Mia și prietenii ei încearcă să-i protejeze de planurile Pantheei și cer ajutorul puternicului Unicorn al Pământului.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod11.html" class="episode-row">
+                <img src="../../postere/episoade/ep11.jpg" alt="Comoara strălucitoare">
+                <div class="episode-info">
+                    <span>EPISODUL 11</span>
+                    <h3>Comoara strălucitoare</h3>
+                    <p>Mia află că trebuie să joace o scenă alături de Vincent la ora de teatru și încearcă să scape de momentul stânjenitor. În Centopia, ea și prietenii săi pornesc în căutarea unei comori ascunse într-o peșteră misterioasă.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod12.html" class="episode-row">
+                <img src="../../postere/episoade/ep12.jpg" alt="Poznele lui Phuddle">
+                <div class="episode-info">
+                    <span>EPISODUL 12</span>
+                    <h3>Poznele lui Phuddle</h3>
+                    <p>Violetta îi strică Miei activitatea de gătit, iar aceasta pleacă în Centopia. Acolo, Phuddle o însoțește pe Mia, Yuko și Mo în Peșterile Înalte, unde încearcă să demonstreze că poate fi la fel de curajos ca un elf.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod13.html" class="episode-row">
+                <img src="../../postere/episoade/ep13.jpg" alt="Unicornul de Foc">
+                <div class="episode-info">
+                    <span>EPISODUL 13</span>
+                    <h3>Unicornul de Foc</h3>
+                    <p>Mia se pregătește pentru spectacolul de talente al școlii, dar Violetta îi ascunde pantofii de dans. În Centopia, Onchao participă la o ceremonie specială într-un vulcan. Când Mo și Yuko sunt capturați de Munculi, Mia trebuie să ceară ajutorul Unicornului de Foc.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod14.html" class="episode-row">
+                <img src="../../postere/episoade/ep14.jpg" alt="Pădurea bătrână">
+                <div class="episode-info">
+                    <span>EPISODUL 14</span>
+                    <h3>Pădurea bătrână</h3>
+                    <p>Mia este trezită de zgomote misterioase în timpul nopții. În Centopia, ea și prietenii săi pornesc în căutarea unei bucăți din Trumptus într-o pădure înfricoșătoare, unde Panthea are propriile planuri.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod15.html" class="episode-row">
+                <img src="../../postere/episoade/ep15.jpg" alt="Domnișoara Știe-Tot">
+                <div class="episode-info">
+                    <span>EPISODUL 15</span>
+                    <h3>Domnișoara Știe-Tot</h3>
+                    <p>Mia începe să se îndoiască de prietenia Paulei după ce un secret personal ajunge la urechile Violettei. În Centopia, o creatură misterioasă, cumpărată de la negustorul Polyteus, îi atrage pe Mia și elfi într-o capcană periculoasă.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod16.html" class="episode-row">
+                <img src="../../postere/episoade/ep16.jpg" alt="Capcana unicornului">
+                <div class="episode-info">
+                    <span>EPISODUL 16</span>
+                    <h3>Capcana unicornului</h3>
+                    <p>Mia participă la o excursie cu cortul, unde ajunge în aceeași echipă cu Violetta. În Centopia, Panthea și Gargona pun la cale un plan pentru a-l captura pe Onchao, folosindu-se de dorința lui de a-și găsi prieteni.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod17.html" class="episode-row">
+                <img src="../../postere/episoade/ep17.jpg" alt="Rochia de bal">
+                <div class="episode-info">
+                    <span>EPISODUL 17</span>
+                    <h3>Rochia de bal</h3>
+                    <p>Mia și Paula pregătesc o rochie specială, dar Violetta îi strică bucuria. În Centopia, Mia și Yuko concurează pentru titlul de Prințesa Florii Roz.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod18.html" class="episode-row">
+                <img src="../../postere/episoade/ep18.jpg" alt="Rege pentru o zi">
+                <div class="episode-info">
+                    <span>EPISODUL 18</span>
+                    <h3>Rege pentru o zi</h3>
+                    <p>Mo devine rege temporar în Centopia, dar când Mia și Yuko sunt prinse de Gargona, trebuie să lase tronul pentru a le veni în ajutor.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod19.html" class="episode-row">
+                <img src="../../postere/episoade/ep19.jpg" alt="Flautul fermecat">
+                <div class="episode-info">
+                    <span>EPISODUL 19</span>
+                    <h3>Flautul fermecat</h3>
+                    <p>Mia face echipă cu Violetta pentru un proiect la școală, iar în Centopia, Phuddle creează un instrument muzical magic care atrage atenția tuturor.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod20.html" class="episode-row">
+                <img src="../../postere/episoade/ep20.jpg" alt="Peștera adevărului">
+                <div class="episode-info">
+                    <span>EPISODUL 20</span>
+                    <h3>Peștera adevărului</h3>
+                    <p>Mia își pierde memoria în Centopia, iar prietenii ei încearcă să o ajute să și-o recapete în misterioasa Peșteră a Adevărului.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod21.html" class="episode-row">
+                <img src="../../postere/episoade/ep21.jpg" alt="Împotriva vântului">
+                <div class="episode-info">
+                    <span>EPISODUL 21</span>
+                    <h3>Împotriva vântului</h3>
+                    <p>Un vânt puternic o îndepărtează pe Mia de prietenii ei. Rătăcită într-un ținut îndepărtat din Centopia, trebuie să găsească o cale de întoarcere.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod22.html" class="episode-row">
+                <img src="../../postere/episoade/ep22.jpg" alt="Sub lumina lunii">
+                <div class="episode-info">
+                    <span>EPISODUL 22</span>
+                    <h3>Sub lumina lunii</h3>
+                    <p>Mia și Paula încearcă să-l ajute pe Vincent să câștige concursul de la școală. În Centopia, Yuko și Mo ajung într-o situație periculoasă și au nevoie de ajutorul Miei.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod23.html" class="episode-row">
+                <img src="../../postere/episoade/ep23.jpg" alt="De partea cui?">
+                <div class="episode-info">
+                    <span>EPISODUL 23</span>
+                    <h3>De partea cui?</h3>
+                    <p>Mia și Paula caută un loc liniștit pentru învățat. În Centopia, Mia și prietenii încearcă să obțină o piesă din Trumptus de la negustorul Polytheus.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod24.html" class="episode-row">
+                <img src="../../postere/episoade/ep24.jpg" alt="Lacrimi de bucurie">
+                <div class="episode-info">
+                    <span>EPISODUL 24</span>
+                    <h3>Lacrimi de bucurie</h3>
+                    <p>O secetă puternică amenință Centopia. Mia și prietenii ei trebuie să continue reconstruirea Trumptusului pentru a salva unicornii.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod25.html" class="episode-row">
+                <img src="../../postere/episoade/ep25.jpg" alt="Propunerea Pantheei">
+                <div class="episode-info">
+                    <span>EPISODUL 25</span>
+                    <h3>Propunerea Pantheei</h3>
+                    <p>Panthea cere să i se predea Onchao. Mia profită de ocazie pentru a căuta ultima piesă a Trumptusului în palatul ei.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod26.html" class="episode-row">
+                <img src="../../postere/episoade/ep26.jpg" alt="Sfârșitul unei ere">
+                <div class="episode-info">
+                    <span>EPISODUL 26</span>
+                    <h3>Sfârșitul unei ere</h3>
+                    <p>Mia se întoarce în Centopia pentru a-și salva prietenii și a recupera ultima piesă a Trumptusului. Confruntarea finală cu Panthea se apropie!</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+        </div>
     </div>
+
+    <!-- SEZONUL 2 -->
+
+    <div class="season-content" id="season-2">
+        <div class="episode-list">
+
+            <a href="sezon2/episod1.html" class="episode-row">
+                <img src="../../postere/episoade/me-and-mia-s2-e1.jpg" alt="Vizitatorul misterios">
+                <div class="episode-info">
+                    <span>EPISODUL 1</span>
+                    <h3>Vizitatorul misterios</h3>
+                    <p>Mia revine în Centopia, unde o așteaptă noi aventuri și întâlniri neașteptate. Apariția unui personaj misterios aduce o nouă provocare pentru Mia și prietenii ei.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon2/episod2.html" class="episode-row">
+                <img src="../../postere/episoade/me-and-mia-s2-e2.jpg" alt="În spatele cortinei">
+                <div class="episode-info">
+                    <span>EPISODUL 2</span>
+                    <h3>În spatele cortinei</h3>
+                    <p>Mia, Yuko și Mo investighează circul misterios al lui Rixel și descoperă animalele ținute captive. Între timp, Gargona încearcă să-l captureze pe Onchao.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon2/episod3.html" class="episode-row">
+                <img src="../../postere/episoade/me-and-mia-s2-e3.jpg" alt="Gardienii animalelor">
+                <div class="episode-info">
+                    <span>EPISODUL 3</span>
+                    <h3>Gardienii animalelor</h3>
+                    <p>Mia și Renzo au probleme după ce culeg mere de pe domeniul contesei Di Nola. În Centopia, Onchao încearcă să fie acceptat de ceilalți unicorni, în timp ce Rixel și Gurga atacă.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon2/episod4.html" class="episode-row">
+                <img src="../../postere/episoade/me-and-mia-s2-e4.jpg" alt="Dragonii în pericol">
+                <div class="episode-info">
+                    <span>EPISODUL 4</span>
+                    <h3>Dragonii în pericol</h3>
+                    <p>Renzo riscă să-și piardă ferma din cauza datoriilor. În Centopia, Rixel și Gargona încearcă să captureze dragonii, iar Mia și prietenii ei pornesc să-i salveze.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon2/episod5.html" class="episode-row">
+                <img src="../../postere/episoade/me-and-mia-s2-e5.jpg" alt="Fantoma din Pădurea Blackwood">
+                <div class="episode-info">
+                    <span>EPISODUL 5</span>
+                    <h3>Fantoma din Pădurea Blackwood</h3>
+                    <p>Mia, Yuko și Mo pornesc spre Pădurea Blackwood pentru a găsi provizii de ardei. Între timp, Mia și Mario încearcă să strângă bani pentru Renzo vânzând plăcinte cu mere.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+        </div>
+    </div>
+
 </section>
+
+<!-- PRODUCTIE -->
 
 <section class="section">
     <h2>Producție și animație</h2>
@@ -831,24 +817,14 @@ footer {
     </p>
 
     <div class="details">
-        <div>
-            <strong>CREATOR</strong>
-            <p>Gerhard Hahn</p>
-        </div>
-        <div>
-            <strong>PRODUCȚIE</strong>
-            <p>Hahn & m4e Productions</p>
-        </div>
-        <div>
-            <strong>COMPANIE ASOCIATĂ</strong>
-            <p>Rainbow</p>
-        </div>
-        <div>
-            <strong>TEHNICĂ DE ANIMAȚIE</strong>
-            <p>Computer Generated Imagery – 3D</p>
-        </div>
+        <div><strong>CREATOR</strong><p>Gerhard Hahn</p></div>
+        <div><strong>PRODUCȚIE</strong><p>Hahn & m4e Productions</p></div>
+        <div><strong>COMPANIE ASOCIATĂ</strong><p>Rainbow</p></div>
+        <div><strong>TEHNICĂ DE ANIMAȚIE</strong><p>Computer Generated Imagery – 3D</p></div>
     </div>
 </section>
+
+<!-- DUBLAJ -->
 
 <section class="section">
     <h2>Dublajul în limba română</h2>
@@ -916,6 +892,8 @@ footer {
     </p>
 </section>
 
+<!-- REGIE -->
+
 <section class="section">
     <h2>Regie și adaptare</h2>
 
@@ -936,6 +914,8 @@ footer {
         </div>
     </div>
 </section>
+
+<!-- CENTOPIA -->
 
 <section class="section">
     <h2>Universul Centopia</h2>
@@ -959,6 +939,23 @@ footer {
         Pagină dedicată universului Mia and Me
     </span>
 </footer>
+
+<script>
+function showSeason(season) {
+    document.querySelectorAll('.season-content').forEach(section => {
+        section.classList.remove('active');
+    });
+
+    document.querySelectorAll('.season-btn').forEach(button => {
+        button.classList.remove('active');
+    });
+
+    document.getElementById('season-' + season).classList.add('active');
+
+    document.querySelectorAll('.season-btn')[season - 1]
+        .classList.add('active');
+}
+</script>
 
 </body>
 </html>
