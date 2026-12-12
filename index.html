@@ -130,35 +130,24 @@ footer{
 }
 .social-links a:hover{background:#a34ee0;color:white}
 
-@media(max-width:650px){
-    header{padding:15px 18px;flex-wrap:wrap;gap:15px}
-    nav{order:3;width:100%;justify-content:center;gap:17px}
-    .search{width:145px}
-    .hero{min-height:400px;padding:65px 7%}
-    .movie-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .section{padding:28px 5%}
-}
-
-/* Aspect inspirat de platformele de streaming */
-body{background:#08080d}
-.logo{letter-spacing:-.7px}
-header{background:rgba(8,8,13,.96)}
-.hero{min-height:520px}
 .netflix-section{padding:25px 5% 12px}
 .netflix-section h2,.section h2{font-weight:700;letter-spacing:-.4px}
 .rail-note{color:#999;margin:-12px 0 18px;font-size:13px}
-.netflix-row{
+
+.netflix-row,#marvel-row{
     display:flex;gap:15px;overflow-x:auto;overflow-y:hidden;
     padding:8px 3px 22px;scroll-snap-type:x mandatory;
     scrollbar-width:thin;scrollbar-color:#65417e #17131e
 }
-.netflix-row::-webkit-scrollbar{height:7px}
-.netflix-row::-webkit-scrollbar-track{background:#17131e;border-radius:8px}
-.netflix-row::-webkit-scrollbar-thumb{background:#65417e;border-radius:8px}
-.netflix-row .movie-card{
+.netflix-row::-webkit-scrollbar,#marvel-row::-webkit-scrollbar{height:7px}
+.netflix-row::-webkit-scrollbar-track,#marvel-row::-webkit-scrollbar-track{background:#17131e;border-radius:8px}
+.netflix-row::-webkit-scrollbar-thumb,#marvel-row::-webkit-scrollbar-thumb{background:#65417e;border-radius:8px}
+
+.netflix-row .movie-card,#marvel-row .movie-card{
     flex:0 0 165px;width:165px;scroll-snap-align:start
 }
-.netflix-row .movie-card:hover{z-index:3}
+.netflix-row .movie-card:hover,#marvel-row .movie-card:hover{z-index:3}
+
 .catalog-controls{
     display:flex;justify-content:flex-end;align-items:center;gap:10px;
     padding:15px 5% 0;color:#bbb;font-size:13px
@@ -167,9 +156,7 @@ header{background:rgba(8,8,13,.96)}
     background:#1d1925;color:white;border:1px solid #49315e;
     border-radius:7px;padding:9px 12px;outline:none
 }
-.movie-card .favorite-toggle{
-    opacity:0;transition:opacity .2s,transform .2s
-}
+.movie-card .favorite-toggle{opacity:0;transition:opacity .2s,transform .2s}
 .movie-card:hover .favorite-toggle,.favorite-toggle.active{opacity:1}
 .favorite-toggle{display:grid;place-items:center}
 .utility-section .movie-card{flex:0 0 145px;width:145px}
@@ -177,14 +164,19 @@ header{background:rgba(8,8,13,.96)}
 .utility-row .movie-card img{width:100%;aspect-ratio:2/3;object-fit:cover}
 .search{width:min(260px,30vw)}
 .movie-card[hidden]{display:none!important}
+
 @media(max-width:650px){
-    .hero{min-height:420px}
-    .netflix-row .movie-card{flex-basis:135px;width:135px}
+    header{padding:15px 18px;flex-wrap:wrap;gap:15px}
+    nav{order:3;width:100%;justify-content:center;gap:17px}
+    .search{width:145px}
+    .hero{min-height:420px;padding:65px 7%}
+    .movie-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .section{padding:28px 5%}
+    .netflix-row .movie-card,#marvel-row .movie-card{flex-basis:135px;width:135px}
     .catalog-controls{justify-content:flex-start;padding-left:5%}
     .movie-card .favorite-toggle{opacity:1}
     .utility-row .movie-card{flex-basis:125px;width:125px}
 }
-
 </style>
 </head>
 
@@ -218,8 +210,6 @@ header{background:rgba(8,8,13,.96)}
         <option value="za">Alfabetic: Z–A</option>
     </select>
 </div>
-
-
 
 <section class="hero" id="recommendation">
     <div class="hero-content">
@@ -258,44 +248,44 @@ header{background:rgba(8,8,13,.96)}
     <div class="movie-grid" id="film-grid">
 
         <a href="filme/captain-america.html" class="movie-card" data-category="actiune aventura sf marvel" data-status="recent">
-    <div class="poster">
-        <img src="postere/captain-america-first-avenger.jpg" alt="Captain America: The First Avenger">
-    </div>
-    <h3>Captain America: The First Avenger</h3>
-    <p>2011 · Acțiune · Aventură · SF</p>
-</a>
+            <div class="poster">
+                <img src="postere/captain-america-first-avenger.jpg" alt="Captain America: The First Avenger">
+            </div>
+            <h3>Captain America: The First Avenger</h3>
+            <p>2011 · Acțiune · Aventură · SF</p>
+        </a>
 
         <a href="filme/blade.html" class="movie-card" data-category="actiune horror marvel" data-status="recent">
-    <div class="poster">
-        <img src="postere/blade-1.jpg" alt="Blade (1998)">
-    </div>
-    <h3>Blade</h3>
-    <p>1998 · Acțiune · Horror</p>
-</a>
+            <div class="poster">
+                <img src="postere/blade-1.jpg" alt="Blade (1998)">
+            </div>
+            <h3>Blade</h3>
+            <p>1998 · Acțiune · Horror</p>
+        </a>
 
         <a href="filme/iron-man-1.html" class="movie-card" data-category="actiune aventura sf marvel" data-status="recent">
-    <div class="poster">
-        <img src="postere/iron-man-1.jpg" alt="Iron Man – Omul de oțel">
-    </div>
-    <h3>Iron Man – Omul de oțel</h3>
-    <p>2008 · Acțiune · SF</p>
-</a>
+            <div class="poster">
+                <img src="postere/iron-man-1.jpg" alt="Iron Man – Omul de oțel">
+            </div>
+            <h3>Iron Man – Omul de oțel</h3>
+            <p>2008 · Acțiune · SF</p>
+        </a>
 
         <a href="filme/cronicile-craciunului.html" class="movie-card" data-category="comedie aventura" data-status="recent">
-    <div class="poster">
-        <img src="postere/cronicile-craciunului.jpg" alt="Cronicile Crăciunului">
-    </div>
-    <h3>Cronicile Crăciunului</h3>
-    <p>2018 · Aventură · Familie</p>
-</a>
+            <div class="poster">
+                <img src="postere/cronicile-craciunului.jpg" alt="Cronicile Crăciunului">
+            </div>
+            <h3>Cronicile Crăciunului</h3>
+            <p>2018 · Aventură · Familie</p>
+        </a>
 
         <a href="filme/grinch.html" class="movie-card" data-category="animatie comedie aventura" data-status="recent">
-    <div class="poster">
-        <img src="postere/grinch.jpg" alt="Grinch (2018)">
-    </div>
-    <h3>Grinch</h3>
-    <p>2018 · Animație · Comedie · Familie</p>
-</a>
+            <div class="poster">
+                <img src="postere/grinch.jpg" alt="Grinch (2018)">
+            </div>
+            <h3>Grinch</h3>
+            <p>2018 · Animație · Comedie · Familie</p>
+        </a>
 
         <a href="filme/scooby-fantoma-vrajitoarei.html" class="movie-card" data-category="animatie mister aventura">
             <div class="poster">
@@ -312,7 +302,6 @@ header{background:rgba(8,8,13,.96)}
             <h3>Toy Story</h3>
             <p>1995 · Animație · Aventură</p>
         </a>
-
 
         <a href="filme/trickortreat.html" class="movie-card" data-category="animatie mister aventura">
             <div class="poster"><img src="postere/trickortreat.jpg" alt="Trick or Treat Scooby-Doo"></div>
@@ -379,44 +368,45 @@ header{background:rgba(8,8,13,.96)}
         </a>
 
         <a href="filme/home-alone-2.html" class="movie-card" data-category="comedie aventura" data-status="recent">
-    <div class="poster">
-        <img src="postere/home-alone-2.jpg" alt="Singur acasă 2: Pierdut în New York">
-    </div>
-    <h3>Singur acasă 2: Pierdut în New York</h3>
-    <p>1992 · Comedie · Familie</p>
-</a>
-       <a href="filme/home-alone-3.html" class="movie-card" data-category="comedie aventura" data-status="recent">
-    <div class="poster">
-        <img src="postere/home-alone-3.jpg" alt="Singur acasă 3">
-    </div>
-    <h3>Singur acasă 3</h3>
-    <p>1997 · Comedie · Familie</p>
-</a>
-         <a href="filme/home-alone-4.html" class="movie-card" data-category="comedie aventura" data-status="recent">
-    <div class="poster">
-        <img src="postere/home-alone-4.jpg" alt="Singur acasă 4">
-    </div>
-    <h3>Singur acasă 4</h3>
-    <p>2002 · Comedie · Familie</p>
-</a>
-        
-        <!-- FILM NOU: BEN 10 -->
-      <a href="filme/secretul-omnitrixului.html" class="movie-card" data-category="animatie actiune aventura">
-    <div class="poster">
-        <img src="postere/ben10-secretul-omnitrixului.jpg" alt="Ben 10: Secretul Omnitrixului">
-    </div>
-    <h3>Ben 10: Secretul Omnitrixului</h3>
-    <p>2007 · Animație · Acțiune · Aventură</p>
-</a>
+            <div class="poster">
+                <img src="postere/home-alone-2.jpg" alt="Singur acasă 2: Pierdut în New York">
+            </div>
+            <h3>Singur acasă 2: Pierdut în New York</h3>
+            <p>1992 · Comedie · Familie</p>
+        </a>
+
+        <a href="filme/home-alone-3.html" class="movie-card" data-category="comedie aventura" data-status="recent">
+            <div class="poster">
+                <img src="postere/home-alone-3.jpg" alt="Singur acasă 3">
+            </div>
+            <h3>Singur acasă 3</h3>
+            <p>1997 · Comedie · Familie</p>
+        </a>
+
+        <a href="filme/home-alone-4.html" class="movie-card" data-category="comedie aventura" data-status="recent">
+            <div class="poster">
+                <img src="postere/home-alone-4.jpg" alt="Singur acasă 4">
+            </div>
+            <h3>Singur acasă 4</h3>
+            <p>2002 · Comedie · Familie</p>
+        </a>
+
+        <a href="filme/secretul-omnitrixului.html" class="movie-card" data-category="animatie actiune aventura">
+            <div class="poster">
+                <img src="postere/ben10-secretul-omnitrixului.jpg" alt="Ben 10: Secretul Omnitrixului">
+            </div>
+            <h3>Ben 10: Secretul Omnitrixului</h3>
+            <p>2007 · Animație · Acțiune · Aventură</p>
+        </a>
 
     </div>
 
     <p class="empty-message" id="empty-films">Nu am găsit niciun film. Încearcă alt titlu!</p>
 </section>
-    
+
 <section class="section" id="marvel">
     <h2>🦸 Marvel</h2>
-    <div class="movie-row" id="marvel-row"></div>
+    <div class="netflix-row" id="marvel-row"></div>
 </section>
 
 <section class="section" id="seriale">
@@ -437,8 +427,7 @@ header{background:rgba(8,8,13,.96)}
            class="movie-card"
            data-category="animatie aventura mister">
             <div class="poster">
-                <img src="postere/scooby-doo-where-are-you.jpg"
-                     alt="Scooby-Doo, Where Are You!">
+                <img src="postere/scooby-doo-where-are-you.jpg" alt="Scooby-Doo, Where Are You!">
             </div>
             <h3>Scooby-Doo, Where Are You!</h3>
             <p>1969 · Serial · Animație · Mister</p>
@@ -458,8 +447,7 @@ header{background:rgba(8,8,13,.96)}
            class="movie-card" data-status="working"
            data-category="animatie aventura mister">
             <div class="poster">
-                <img src="postere/the-new-movies-scooby-doo.jpg"
-                     alt="The New Movies Scooby-Doo">
+                <img src="postere/the-new-movies-scooby-doo.jpg" alt="The New Movies Scooby-Doo">
             </div>
             <h3>The New Movies Scooby-Doo</h3>
             <p>Serial · Animație · Mister · Aventură</p>
@@ -515,7 +503,8 @@ header{background:rgba(8,8,13,.96)}
             <div class="poster"><img src="postere/misterul-mumiei.jpg" alt="Misterul mumiei"></div>
             <h3>Misterul mumiei</h3><p>2021 · Animație · Mister</p>
         </a>
-</div>
+
+    </div>
 </section>
 
 <footer>
@@ -537,7 +526,7 @@ const recommendations = [
         details:"1990 · Comedie · Familie",
         description:"Kevin rămâne singur acasă de Crăciun și trebuie să-și protejeze locuința de doi hoți neîndemânatici.",
         image:"postere/home-alone.jpg",
-        link:"filme/home-alone/index.html"
+        link:"filme/home-alone"
     },
     {
         title:"Toy Story",
@@ -621,7 +610,7 @@ const recommendations = [
         details:"2007 · Animație · Acțiune · Aventură",
         description:"Ben pornește într-o aventură alături de Gwen și bunicul Max pentru a descoperi secretul Omnitrixului și a salva universul.",
         image:"postere/ben10-secretul-omnitrixului.jpg",
-        link:"filme/ben10-secretul-omnitrixului.html"
+        link:"filme/secretul-omnitrixului.html"
     }
 ];
 
@@ -812,10 +801,13 @@ function applyStatusBadges(){
 }
 applyStatusBadges();
 
-/* Rânduri orizontale ca într-o platformă de streaming. */
+/* Rândul Marvel: clonează cardurile din catalogul de filme. */
 function fillRail(targetId,hrefs){
     const target=document.getElementById(targetId);
+    if(!target) return;
+
     target.innerHTML="";
+
     hrefs.forEach(href=>{
         const original=allMainCards().find(card=>cardKey(card)===href);
         if(original){
@@ -824,21 +816,26 @@ function fillRail(targetId,hrefs){
             target.appendChild(clone);
         }
     });
-}
-fillRail("marvel-row",["filme/iron-man-1.html","filme/blade.html"]);
-addFavoriteButtons();
-updateFavoriteButtons();
 
-/* Căutarea include și titlurile din rândurile tematice. */
+    addFavoriteButtons();
+    updateFavoriteButtons();
+}
+
+fillRail("marvel-row",[
+    "filme/iron-man-1.html",
+    "filme/blade.html",
+    "filme/captain-america.html"
+]);
+
+/* Căutarea include și titlurile din rândul Marvel. */
 search.addEventListener("input",()=>{
     const query=normalizeText(search.value.trim());
-    document.querySelectorAll(".netflix-section .movie-card, #marvel-row .movie-card").forEach(card=>{
+
+    document.querySelectorAll("#marvel-row .movie-card").forEach(card=>{
         card.style.display=normalizeText(card.innerText).includes(query)?"":"none";
     });
 });
-
-/* Browserul nu poate verifica sigur redarea unui iframe de pe alt domeniu.
-   Mesajul de raportare este disponibil în pagina Contact / Raportează. */
 </script>
+
 </body>
 </html>
