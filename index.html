@@ -67,7 +67,11 @@ nav a:hover{color:#c88aff}
 }
 .movie-card:hover{transform:translateY(-8px) scale(1.035)}
 .poster{position:relative;overflow:hidden;border-radius:8px;background:#1d1925}
-.poster-badge{position:absolute;top:9px;left:8px;z-index:4;padding:6px 9px;border-radius:4px;font-size:9px;font-weight:800;letter-spacing:.6px;color:#fff;box-shadow:0 2px 9px #0008;pointer-events:none}
+.poster-badge{
+    position:absolute;top:9px;left:8px;z-index:4;padding:6px 9px;
+    border-radius:4px;font-size:9px;font-weight:800;letter-spacing:.6px;
+    color:#fff;box-shadow:0 2px 9px #0008;pointer-events:none
+}
 .poster-badge.recent{background:#16834a}
 .poster-badge.working{background:#b87916}
 .movie-card img{
@@ -165,6 +169,26 @@ footer{
 .search{width:min(260px,30vw)}
 .movie-card[hidden]{display:none!important}
 
+/* Butonul de ștergere din Continuă vizionarea */
+.continue-remove{
+    position:absolute;
+    top:8px;
+    right:8px;
+    z-index:10;
+    width:30px;
+    height:30px;
+    border:1px solid #ffffff66;
+    border-radius:50%;
+    background:#a52235;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+.continue-remove:hover{
+    background:#e32645;
+    transform:scale(1.1);
+}
+
 @media(max-width:650px){
     header{padding:15px 18px;flex-wrap:wrap;gap:15px}
     nav{order:3;width:100%;justify-content:center;gap:17px}
@@ -256,12 +280,12 @@ footer{
         </a>
 
         <a href="filme/blade-2.html" class="movie-card" data-category="actiune horror marvel" data-status="recent">
-    <div class="poster">
-        <img src="postere/blade-2.jpg" alt="Blade II">
-    </div>
-    <h3>Blade II</h3>
-    <p>2002 · Acțiune · Horror</p>
-</a>
+            <div class="poster">
+                <img src="postere/blade-2.jpg" alt="Blade II">
+            </div>
+            <h3>Blade II</h3>
+            <p>2002 · Acțiune · Horror</p>
+        </a>
 
         <a href="filme/blade.html" class="movie-card" data-category="actiune horror marvel" data-status="recent">
             <div class="poster">
@@ -654,6 +678,7 @@ function allMainCards(){
 
 function filterContent(){
     const value=normalizeText(search.value.trim());
+
     allMainCards().forEach(card=>{
         const title=normalizeText(card.innerText);
         const categories=(card.dataset.category||"").toLowerCase();
@@ -661,19 +686,27 @@ function filterContent(){
         const matchesCategory=activeFilter==="all"||categories.split(/\s+/).includes(activeFilter);
         card.style.display=matchesSearch&&matchesCategory?"":"none";
     });
+
     updateEmptyMessages();
+
+    document.querySelectorAll("#marvel-row .movie-card").forEach(card=>{
+        card.style.display=normalizeText(card.innerText).includes(value)?"":"none";
+    });
 }
 
 function updateEmptyMessages(){
     const filmCards=[...document.querySelectorAll("#film-grid .movie-card")];
     const seriesCards=[...document.querySelectorAll("#series-grid .movie-card")];
+
     document.getElementById("empty-films").style.display=
         filmCards.some(card=>card.style.display!=="none")?"none":"block";
+
     document.getElementById("empty-series").style.display=
         seriesCards.some(card=>card.style.display!=="none")?"none":"block";
 }
 
 search.addEventListener("input",filterContent);
+
 filterButtons.forEach(button=>{
     button.addEventListener("click",()=>{
         filterButtons.forEach(btn=>btn.classList.remove("active"));
@@ -687,33 +720,41 @@ function sortCards(){
     ["film-grid","series-grid"].forEach(id=>{
         const grid=document.getElementById(id);
         const cards=[...grid.querySelectorAll(".movie-card")];
+
         if(sortSelect.value==="default") return;
+
         cards.sort((a,b)=>{
             const result=a.querySelector("h3").textContent.localeCompare(
                 b.querySelector("h3").textContent,"ro",{sensitivity:"base"}
             );
             return sortSelect.value==="za"?-result:result;
         });
+
         cards.forEach(card=>grid.appendChild(card));
     });
 }
 sortSelect.addEventListener("change",sortCards);
 
-/* Favorite și istoric sunt salvate în browserul utilizatorului. */
+/* Favorite și istoric */
 const FAVORITES_KEY="deseneanimate_favorites_v1";
 const HISTORY_KEY="deseneanimate_history_v1";
 
 function readStorage(key){
     try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}
 }
+
 function saveStorage(key,value){
     try{localStorage.setItem(key,JSON.stringify(value))}catch(e){}
 }
-function cardKey(card){return card.getAttribute("href")||""}
+
+function cardKey(card){
+    return card.getAttribute("href")||"";
+}
 
 function addFavoriteButtons(){
     document.querySelectorAll(".movie-card").forEach(card=>{
         if(card.querySelector(".favorite-toggle")) return;
+
         const button=document.createElement("button");
         button.type="button";
         button.className="favorite-toggle";
@@ -725,91 +766,156 @@ function addFavoriteButtons(){
 
 function updateFavoriteButtons(){
     const favorites=readStorage(FAVORITES_KEY);
+
     document.querySelectorAll(".movie-card .favorite-toggle").forEach(button=>{
         const card=button.closest(".movie-card");
         const active=favorites.includes(cardKey(card));
+
         button.classList.toggle("active",active);
         button.innerHTML=active?"♥":"♡";
         button.setAttribute("aria-label",active?"Elimină din favorite":"Adaugă la favorite");
     });
 }
 
+/* Construiește rândurile Favorite și Continuă vizionarea */
 function renderSavedRow(containerId,items,emptyText){
     const row=document.getElementById(containerId);
     row.innerHTML="";
+
     const unique=[...new Set(items)];
+
     unique.forEach(href=>{
-        const original=[...document.querySelectorAll("#film-grid .movie-card, #series-grid .movie-card")]
-            .find(card=>cardKey(card)===href);
+        const original=[...document.querySelectorAll(
+            "#film-grid .movie-card, #series-grid .movie-card"
+        )].find(card=>cardKey(card)===href);
+
         if(original){
             const clone=original.cloneNode(true);
             clone.style.display="";
+
+            /* Butonul X apare numai în Continuă vizionarea */
+            if(containerId==="continue-row"){
+                const removeButton=document.createElement("button");
+                removeButton.type="button";
+                removeButton.className="continue-remove";
+                removeButton.textContent="×";
+                removeButton.title="Șterge din continuă vizionarea";
+                removeButton.setAttribute("aria-label","Șterge din continuă vizionarea");
+                clone.appendChild(removeButton);
+            }
+
             row.appendChild(clone);
         }
     });
+
     if(!row.children.length){
         const note=document.createElement("p");
         note.style.color="#aaa";
         note.textContent=emptyText;
         row.appendChild(note);
     }
+
     addFavoriteButtons();
     updateFavoriteButtons();
 }
 
 function refreshSavedRows(){
-    renderSavedRow("favorites-row",readStorage(FAVORITES_KEY),
-        "Apasă pe inimioara unui titlu pentru a-l adăuga aici.");
-    renderSavedRow("continue-row",readStorage(HISTORY_KEY),
-        "Titlurile pe care le deschizi vor apărea aici.");
+    renderSavedRow(
+        "favorites-row",
+        readStorage(FAVORITES_KEY),
+        "Apasă pe inimioara unui titlu pentru a-l adăuga aici."
+    );
+
+    renderSavedRow(
+        "continue-row",
+        readStorage(HISTORY_KEY),
+        "Titlurile pe care le deschizi vor apărea aici."
+    );
+
     document.getElementById("continue-section").style.display=
         readStorage(HISTORY_KEY).length?"block":"none";
 }
 
+/* Gestionarea clicurilor */
 document.addEventListener("click",event=>{
+
+    /* Șterge un titlu din Continuă vizionarea */
+    const removeButton=event.target.closest(".continue-remove");
+
+    if(removeButton){
+        event.preventDefault();
+        event.stopPropagation();
+
+        const card=removeButton.closest(".movie-card");
+        const href=cardKey(card);
+
+        const history=readStorage(HISTORY_KEY).filter(item=>item!==href);
+        saveStorage(HISTORY_KEY,history);
+
+        refreshSavedRows();
+        return;
+    }
+
+    /* Adaugă sau elimină favorite */
     const favoriteButton=event.target.closest(".favorite-toggle");
+
     if(favoriteButton){
         event.preventDefault();
         event.stopPropagation();
+
         const card=favoriteButton.closest(".movie-card");
         const href=cardKey(card);
+
         let favorites=readStorage(FAVORITES_KEY);
-        favorites=favorites.includes(href)?favorites.filter(item=>item!==href):[href,...favorites];
+
+        favorites=favorites.includes(href)
+            ?favorites.filter(item=>item!==href)
+            :[href,...favorites];
+
         saveStorage(FAVORITES_KEY,favorites);
         refreshSavedRows();
         updateFavoriteButtons();
         return;
     }
 
+    /* Salvează titlul deschis în istoric */
     const card=event.target.closest(".movie-card");
+
     if(card && card.closest("#film-grid, #series-grid")){
         const href=cardKey(card);
+
         let history=readStorage(HISTORY_KEY).filter(item=>item!==href);
         history.unshift(href);
+
         saveStorage(HISTORY_KEY,history.slice(0,12));
         refreshSavedRows();
     }
 });
 
+/* Inițializare */
 addFavoriteButtons();
 updateFavoriteButtons();
 refreshSavedRows();
 
-/* Etichete colorate afișate direct pe postere. */
+/* Etichete colorate pe postere */
 function applyStatusBadges(){
     document.querySelectorAll(".movie-card[data-status]").forEach(card=>{
         const poster=card.querySelector(".poster");
+
         if(!poster || poster.querySelector(".poster-badge")) return;
+
         const status=card.dataset.status;
         const badge=document.createElement("span");
+
         badge.className="poster-badge "+status;
         badge.textContent=status==="recent"?"ADĂUGAT RECENT":"ÎN LUCRU";
+
         poster.appendChild(badge);
     });
 }
 applyStatusBadges();
 
-/* Rândul Marvel: clonează cardurile din catalogul de filme. */
+/* Rândul Marvel */
 function fillRail(targetId,hrefs){
     const target=document.getElementById(targetId);
     if(!target) return;
@@ -818,6 +924,7 @@ function fillRail(targetId,hrefs){
 
     hrefs.forEach(href=>{
         const original=allMainCards().find(card=>cardKey(card)===href);
+
         if(original){
             const clone=original.cloneNode(true);
             clone.style.display="";
@@ -832,16 +939,17 @@ function fillRail(targetId,hrefs){
 fillRail("marvel-row",[
     "filme/iron-man-1.html",
     "filme/blade.html",
+    "filme/blade-2.html",
     "filme/captain-america.html"
-    "filme/blade-2.html"
 ]);
 
-/* Căutarea include și titlurile din rândul Marvel. */
+/* Aplică și căutarea după titlurile din rândul Marvel */
 search.addEventListener("input",()=>{
     const query=normalizeText(search.value.trim());
 
     document.querySelectorAll("#marvel-row .movie-card").forEach(card=>{
-        card.style.display=normalizeText(card.innerText).includes(query)?"":"none";
+        card.style.display=
+            normalizeText(card.innerText).includes(query)?"":"none";
     });
 });
 </script>
