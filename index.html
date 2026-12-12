@@ -241,22 +241,6 @@ header{background:rgba(8,8,13,.96)}
     </div>
 </section>
 
-<section class="netflix-section" id="recent-section">
-    <h2>🆕 Adăugate recent</h2>
-    <div class="netflix-row" id="recent-row"></div>
-</section>
-
-<section class="netflix-section" id="working-section">
-    <h2>🛠️ În lucru</h2>
-    <p class="rail-note">Titluri la care mai pregătim episoade sau pagini noi.</p>
-    <div class="netflix-row" id="working-row"></div>
-</section>
-
-<section class="section" id="marvel">
-    <h2>🦸 Marvel</h2>
-    <div class="netflix-row" id="marvel-row"></div>
-</section>
-
 <section class="section" id="filme">
     <h2>🎬 Filme</h2>
 
@@ -410,6 +394,11 @@ header{background:rgba(8,8,13,.96)}
     </div>
 
     <p class="empty-message" id="empty-films">Nu am găsit niciun film. Încearcă alt titlu!</p>
+</section>
+
+<section class="section" id="marvel">
+    <h2>🦸 Marvel</h2>
+    <div class="netflix-row" id="marvel-row"></div>
 </section>
 
 <section class="section" id="seriale">
@@ -817,19 +806,6 @@ function fillRail(targetId,hrefs){
         }
     });
 }
-fillRail("recent-row",[
-    "filme/iron-man-1.html",
-    "filme/cronicile-craciunului.html",
-    "filme/grinch.html",
-    "filme/home-alone",
-    "filme/home-alone-2.html",
-    "filme/home-alone-3.html",
-    "filme/home-alone-4.html"
-]);
-fillRail("working-row",[
-    "seriale/mia-and-me/index.html",
-    "seriale/the-new-movies-scooby-doo/index.html"
-]);
 fillRail("marvel-row",["filme/iron-man-1.html"]);
 addFavoriteButtons();
 updateFavoriteButtons();
