@@ -257,6 +257,14 @@ header{background:rgba(8,8,13,.96)}
 
     <div class="movie-grid" id="film-grid">
 
+        <a href="filme/captain-america.html" class="movie-card" data-category="actiune aventura sf marvel" data-status="recent">
+    <div class="poster">
+        <img src="postere/captain-america-first-avenger.jpg" alt="Captain America: The First Avenger">
+    </div>
+    <h3>Captain America: The First Avenger</h3>
+    <p>2011 · Acțiune · Aventură · SF</p>
+</a>
+
         <a href="filme/blade.html" class="movie-card" data-category="actiune horror marvel" data-status="recent">
     <div class="poster">
         <img src="postere/blade-1.jpg" alt="Blade (1998)">
@@ -405,15 +413,22 @@ header{background:rgba(8,8,13,.96)}
 
     <p class="empty-message" id="empty-films">Nu am găsit niciun film. Încearcă alt titlu!</p>
 </section>
-
+    
 <section class="section" id="marvel">
     <h2>🦸 Marvel</h2>
-    <div class="netflix-row" id="marvel-row"></div>
+    <div class="movie-row" id="marvel-row"></div>
 </section>
 
+<script>
+fillRail("marvel-row",[
+    "filme/iron-man-1.html",
+    "filme/blade.html",
+    "filme/captain-america.html"
+]);
+</script>
+
 <section class="section" id="seriale">
-        
-    </div>
+
 </section>
 
 <section class="section" id="seriale">
