@@ -219,6 +219,18 @@ header{background:rgba(8,8,13,.96)}
     </select>
 </div>
 
+
+
+<section class="hero" id="recommendation">
+    <div class="hero-content">
+        <div class="label">✦ RECOMANDAREA NOASTRĂ</div>
+        <h1 id="recommendation-title">Se încarcă...</h1>
+        <div class="details" id="recommendation-details"></div>
+        <p id="recommendation-description"></p>
+        <a href="#" class="button" id="recommendation-link">▶ Vezi prezentarea</a>
+    </div>
+</section>
+
 <section class="utility-section" id="continue-section" style="display:none">
     <h2>▶ Continuă vizionarea</h2>
     <div class="utility-row" id="continue-row"></div>
@@ -228,16 +240,6 @@ header{background:rgba(8,8,13,.96)}
     <h2>❤️ Favoritele mele</h2>
     <div class="utility-row" id="favorites-row">
         <p style="color:#aaa">Apasă pe inimioara unui titlu pentru a-l adăuga aici.</p>
-    </div>
-</section>
-
-<section class="hero" id="recommendation">
-    <div class="hero-content">
-        <div class="label">✦ RECOMANDAREA NOASTRĂ</div>
-        <h1 id="recommendation-title">Se încarcă...</h1>
-        <div class="details" id="recommendation-details"></div>
-        <p id="recommendation-description"></p>
-        <a href="#" class="button" id="recommendation-link">▶ Vezi prezentarea</a>
     </div>
 </section>
 
@@ -406,20 +408,7 @@ header{background:rgba(8,8,13,.96)}
 
 <section class="section" id="marvel">
     <h2>🦸 Marvel</h2>
-    <div class="netflix-row" id="marvel-row">
-
-        <h2>🦸 Marvel</h2>
-<div class="netflix-row" id="marvel-row">
-
-    <a href="filme/blade.html" class="movie-card" data-category="actiune horror marvel" data-status="recent">
-        <div class="poster">
-            <img src="postere/blade-1.jpg" alt="Blade (1998)">
-        </div>
-        <h3>Blade</h3>
-        <p>1998 · Acțiune · Horror</p>
-    </a>
-
-</div>
+    <div class="netflix-row" id="marvel-row"></div>
 </section>
 
 <section class="section" id="seriale">
@@ -798,6 +787,7 @@ document.addEventListener("click",event=>{
         let history=readStorage(HISTORY_KEY).filter(item=>item!==href);
         history.unshift(href);
         saveStorage(HISTORY_KEY,history.slice(0,12));
+        refreshSavedRows();
     }
 });
 
@@ -832,7 +822,7 @@ function fillRail(targetId,hrefs){
         }
     });
 }
-fillRail("marvel-row",["filme/iron-man-1.html"]);
+fillRail("marvel-row",["filme/iron-man-1.html","filme/blade.html"]);
 addFavoriteButtons();
 updateFavoriteButtons();
 
