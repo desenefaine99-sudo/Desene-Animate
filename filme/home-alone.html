@@ -1,127 +1,239 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#08080d">
-    <title>Singur acasă (1990) | DeseneAnimate+</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#760014">
+<title>🎄 Singur acasă (1990) | DeseneAnimate+</title>
 
-    <style>
-        * { box-sizing: border-box; }
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-        body {
-            margin: 0;
-            background: #08080d;
-            color: white;
-            font-family: Arial, sans-serif;
-        }
+body {
+    background: #090f0c;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
 
-        header {
-            padding: 22px 6%;
-            background: #09090d;
-            border-bottom: 1px solid #211a2b;
-        }
+/* Zăpadă animată */
+.snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    overflow: hidden;
+}
 
-        .logo {
-            color: #bd75ff;
-            font-size: 27px;
-            font-weight: bold;
-            text-decoration: none;
-        }
+.snow span {
+    position: absolute;
+    top: -25px;
+    color: white;
+    opacity: .8;
+    animation: snowfall linear infinite;
+}
 
-        main {
-            max-width: 1100px;
-            margin: auto;
-            padding: 35px 20px 60px;
-        }
+.snow span:nth-child(1) { left: 5%; animation-duration: 9s; }
+.snow span:nth-child(2) { left: 15%; animation-duration: 12s; animation-delay: 2s; }
+.snow span:nth-child(3) { left: 25%; animation-duration: 8s; animation-delay: 1s; }
+.snow span:nth-child(4) { left: 40%; animation-duration: 11s; animation-delay: 3s; }
+.snow span:nth-child(5) { left: 55%; animation-duration: 10s; animation-delay: 1s; }
+.snow span:nth-child(6) { left: 70%; animation-duration: 13s; animation-delay: 2s; }
+.snow span:nth-child(7) { left: 85%; animation-duration: 9s; animation-delay: 4s; }
+.snow span:nth-child(8) { left: 95%; animation-duration: 12s; animation-delay: 1s; }
 
-        .back {
-            display: inline-block;
-            color: #ccc;
-            text-decoration: none;
-            margin-bottom: 25px;
-        }
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
 
-        .back:hover { color: #bd75ff; }
+/* Antet */
+header {
+    padding: 22px 6%;
+    background: linear-gradient(90deg, #760014, #bd1028, #760014);
+    border-bottom: 3px solid #e8bd62;
+    box-shadow: 0 4px 20px #000;
+}
 
-        .label {
-            color: #c88aff;
-            font-size: 13px;
-            font-weight: bold;
-            letter-spacing: 2px;
-        }
+.logo {
+    color: white;
+    font-size: 27px;
+    font-weight: bold;
+    text-decoration: none;
+    text-shadow: 0 2px 8px #000;
+}
 
-        h1 {
-            font-size: 36px;
-            margin: 12px 0;
-        }
+.logo span {
+    color: #ffe09a;
+}
 
-        .meta {
-            color: #aaa;
-            margin-bottom: 25px;
-        }
+/* Luminițe */
+.lights {
+    text-align: center;
+    letter-spacing: 12px;
+    padding: 12px 5px;
+    font-size: 19px;
+    animation: twinkle 1.5s infinite alternate;
+}
 
-        .player {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            background: black;
-            border-radius: 10px;
-            overflow: hidden;
-        }
+@keyframes twinkle {
+    from { opacity: .55; }
+    to { opacity: 1; }
+}
 
-        .player iframe {
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
+/* Conținut */
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 20px 60px;
+}
 
-        h2 { margin-top: 35px; }
+.back {
+    display: inline-block;
+    color: #ffe09a;
+    text-decoration: none;
+    margin-bottom: 25px;
+    transition: .3s;
+}
 
-        .description {
-            color: #ccc;
-            line-height: 1.8;
-        }
+.back:hover {
+    color: white;
+    transform: translateX(-4px);
+}
 
-        .navigation { margin-top: 35px; }
+.label {
+    display: inline-block;
+    color: #ffe09a;
+    background: #a90020;
+    border: 1px solid #e8bd62;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
 
-        .navigation a {
-            display: inline-block;
-            padding: 12px 20px;
-            background: #a34ee0;
-            color: white;
-            text-decoration: none;
-            border-radius: 6px;
-        }
+h1 {
+    font-size: clamp(29px, 5vw, 42px);
+    margin: 15px 0 12px;
+    color: #ffe09a;
+    text-shadow: 0 3px 12px #9b001c;
+}
 
-        .navigation a:hover { background: #bd75ff; }
+.meta {
+    color: #c9d8ce;
+    margin-bottom: 25px;
+}
 
-        footer {
-            background: #09090d;
-            border-top: 1px solid #24202b;
-            color: #888;
-            text-align: center;
-            padding: 25px;
-            font-size: 13px;
-        }
+/* Player */
+.player {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: black;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 3px solid #b78b45;
+    box-shadow: 0 0 25px rgba(207, 20, 45, .35);
+}
 
-        @media(max-width:600px) {
-            h1 { font-size: 29px; }
-            main { padding: 25px 15px 45px; }
-        }
-    </style>
+.player iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Descriere */
+h2 {
+    margin: 35px 0 15px;
+    color: #ffe09a;
+}
+
+.description {
+    color: #ddd;
+    line-height: 1.8;
+    background: linear-gradient(135deg, #14251b, #1d1718);
+    border: 1px solid #b78b45;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+/* Navigare */
+.navigation {
+    margin-top: 35px;
+}
+
+.navigation a {
+    display: inline-block;
+    padding: 13px 22px;
+    background: #a90020;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    border: 1px solid #e8bd62;
+    transition: .3s;
+}
+
+.navigation a:hover {
+    background: #d01735;
+    transform: scale(1.05);
+}
+
+/* Footer */
+footer {
+    background: #0c1710;
+    border-top: 1px solid #31513c;
+    color: #aaa;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+}
+
+/* Telefon */
+@media(max-width:600px) {
+    h1 { font-size: 29px; }
+    main { padding: 25px 15px 45px; }
+    .description { padding: 16px; }
+    .logo { font-size: 23px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
 </head>
 
 <body>
 
+<div class="snow" aria-hidden="true">
+    <span>❄</span>
+    <span>❅</span>
+    <span>❄</span>
+    <span>❅</span>
+    <span>❄</span>
+    <span>❅</span>
+    <span>❄</span>
+    <span>❅</span>
+</div>
+
 <header>
-    <a href="../index.html" class="logo">DeseneAnimate+</a>
+    <a href="../index.html" class="logo">🎬 DeseneAnimate<span>+</span></a>
 </header>
+
+<div class="lights">🔴 🟡 🟢 🔴 🟡 🟢 🔴 🟡 🟢</div>
 
 <main>
 
-    <a href="../index.html#filme" class="back">← Înapoi la filme</a>
+    <a href="../index.html#filme" class="back">⬅ Înapoi la filme</a>
 
-    <div class="label">FILM · COMEDIE · FAMILIE</div>
+    <div class="label">🎄 FILM · COMEDIE · FAMILIE</div>
 
     <h1>Singur acasă</h1>
 
@@ -134,11 +246,13 @@
             marginwidth="0"
             marginheight="0"
             scrolling="no"
-            allowfullscreen>
+            allowfullscreen
+            loading="lazy"
+            title="Singur acasă (1990)">
         </iframe>
     </div>
 
-    <h2>Despre film</h2>
+    <h2>🎅 Despre film</h2>
 
     <p class="description">
         Kevin McCallister, un băiat de opt ani, este uitat acasă
@@ -148,7 +262,7 @@
         trebuie să găsească o modalitate de a-și proteja casa.
     </p>
 
-    <h2>Informații despre film</h2>
+    <h2>🎁 Informații despre film</h2>
 
     <p class="description">
         Titlu original: Home Alone<br>
@@ -160,14 +274,15 @@
     </p>
 
     <div class="navigation">
-        <a href="../index.html#filme">← Înapoi la filme</a>
+        <a href="../index.html#filme">⬅ Înapoi la filme</a>
     </div>
 
 </main>
 
 <footer>
-    DeseneAnimate+ © 2026 · Singur acasă
+    🎄 DeseneAnimate+ © 2026 · Singur acasă 🎅
 </footer>
 
 </body>
 </html>
+```
