@@ -13,15 +13,18 @@
         }
 
         body {
-            background: #08080d;
+            background: #07140e;
             color: white;
             font-family: Arial, sans-serif;
+            overflow-x: hidden;
         }
 
         header {
             padding: 20px 6%;
-            background: #101018;
-            border-bottom: 2px solid #8b5cf6;
+            background: linear-gradient(90deg, #102b1d, #07140e);
+            border-bottom: 2px solid #d4af37;
+            position: relative;
+            z-index: 2;
         }
 
         header a {
@@ -32,28 +35,56 @@
         }
 
         header span {
-            color: #a78bfa;
+            color: #e63946;
+        }
+
+        .lights {
+            height: 12px;
+            background: repeating-linear-gradient(
+                90deg,
+                #e63946 0 12px,
+                transparent 12px 25px,
+                #f5c542 25px 37px,
+                transparent 37px 50px,
+                #2ecc71 50px 62px,
+                transparent 62px 75px
+            );
+            box-shadow: 0 0 12px #f5c542;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { opacity: 0.6; }
+            to { opacity: 1; }
         }
 
         .container {
             max-width: 1100px;
             margin: 35px auto;
             padding: 0 20px;
+            position: relative;
+            z-index: 1;
         }
 
         .back {
             display: inline-block;
-            color: #a78bfa;
+            color: #f5c542;
             text-decoration: none;
             margin-bottom: 20px;
+        }
+
+        .back:hover {
+            color: #e63946;
         }
 
         .player {
             width: 100%;
             aspect-ratio: 16 / 9;
             background: #000;
+            border: 2px solid #d4af37;
             border-radius: 12px;
             overflow: hidden;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
         }
 
         .player iframe {
@@ -65,49 +96,90 @@
         h1 {
             margin: 25px 0 10px;
             font-size: 30px;
+            color: #f5c542;
         }
 
         .meta {
-            color: #aaa;
+            color: #d7c9a0;
             margin-bottom: 20px;
         }
 
         .description {
-            color: #ddd;
+            color: #eee;
             line-height: 1.7;
             margin-bottom: 30px;
         }
 
         .info {
-            background: #12121c;
+            background: #10251a;
             padding: 22px;
             border-radius: 12px;
-            border-left: 4px solid #8b5cf6;
+            border: 1px solid #b52b35;
+            border-left: 4px solid #d4af37;
         }
 
         .info h2 {
             margin-bottom: 15px;
+            color: #f5c542;
         }
 
         .info p {
             margin: 10px 0;
-            color: #ccc;
+            color: #ddd;
         }
 
         .info strong {
-            color: white;
+            color: #e63946;
         }
 
         footer {
             text-align: center;
             padding: 25px;
-            color: #777;
+            color: #c5b98c;
             margin-top: 40px;
+            border-top: 1px solid #31543c;
+        }
+
+        .snow {
+            position: fixed;
+            top: -10px;
+            color: white;
+            font-size: 15px;
+            pointer-events: none;
+            z-index: 5;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) translateX(30px);
+            }
+        }
+
+        .snow:nth-of-type(1) { left: 5%; animation-duration: 8s; }
+        .snow:nth-of-type(2) { left: 15%; animation-duration: 11s; animation-delay: 2s; }
+        .snow:nth-of-type(3) { left: 25%; animation-duration: 9s; animation-delay: 1s; }
+        .snow:nth-of-type(4) { left: 40%; animation-duration: 12s; animation-delay: 3s; }
+        .snow:nth-of-type(5) { left: 55%; animation-duration: 10s; animation-delay: 1s; }
+        .snow:nth-of-type(6) { left: 70%; animation-duration: 8s; animation-delay: 4s; }
+        .snow:nth-of-type(7) { left: 85%; animation-duration: 13s; animation-delay: 2s; }
+        .snow:nth-of-type(8) { left: 95%; animation-duration: 9s; animation-delay: 3s; }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 24px;
+            }
+
+            header a {
+                font-size: 21px;
+            }
         }
     </style>
 </head>
 
 <body>
+
+<div class="lights"></div>
 
 <header>
     <a href="../index.html">DeseneAnimate<span>+</span></a>
@@ -124,7 +196,7 @@
         </iframe>
     </div>
 
-    <h1>Singur acasă 3</h1>
+    <h1>🎄 Singur acasă 3</h1>
 
     <p class="meta">1997 · Comedie · Familie · 102 minute</p>
 
@@ -137,7 +209,7 @@
     </p>
 
     <div class="info">
-        <h2>Informații despre film</h2>
+        <h2>🎅 Informații despre film</h2>
 
         <p><strong>Titlu original:</strong> Home Alone 3</p>
         <p><strong>An:</strong> 1997</p>
@@ -149,8 +221,18 @@
 </div>
 
 <footer>
-    © 2026 DeseneAnimate+ · Toate drepturile rezervate
+    🎄 © 2026 DeseneAnimate+ · Toate drepturile rezervate 🎄
 </footer>
+
+<div class="snow">❄</div>
+<div class="snow">❄</div>
+<div class="snow">❄</div>
+<div class="snow">❄</div>
+<div class="snow">❄</div>
+<div class="snow">❄</div>
+<div class="snow">❄</div>
+<div class="snow">❄</div>
 
 </body>
 </html>
+```
