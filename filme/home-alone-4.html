@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ro">
 <head>
@@ -13,15 +14,19 @@
         }
 
         body {
-            background: #08080d;
+            background: #07130e;
             color: white;
             font-family: Arial, sans-serif;
+            overflow-x: hidden;
         }
 
         header {
             padding: 20px 6%;
-            background: #101018;
-            border-bottom: 2px solid #8b5cf6;
+            background: linear-gradient(90deg, #7b1010, #14532d, #7b1010);
+            border-bottom: 2px solid #d4af37;
+            box-shadow: 0 3px 20px #0008;
+            position: relative;
+            z-index: 2;
         }
 
         header a {
@@ -32,28 +37,78 @@
         }
 
         header span {
-            color: #a78bfa;
+            color: #ffd700;
+        }
+
+        .lights {
+            height: 12px;
+            background: repeating-linear-gradient(
+                90deg,
+                #e53935 0 12px,
+                transparent 12px 25px,
+                #ffd700 25px 37px,
+                transparent 37px 50px,
+                #4ade80 50px 62px,
+                transparent 62px 75px
+            );
+            filter: drop-shadow(0 0 5px #ffd700);
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { opacity: .6; }
+            to { opacity: 1; }
+        }
+
+        .snow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+            background-image:
+                radial-gradient(3px 3px at 20px 30px, white 50%, transparent),
+                radial-gradient(2px 2px at 100px 80px, white 50%, transparent),
+                radial-gradient(3px 3px at 180px 150px, white 50%, transparent),
+                radial-gradient(2px 2px at 250px 40px, white 50%, transparent);
+            background-size: 300px 200px;
+            animation: snowfall 10s linear infinite;
+            opacity: .65;
+        }
+
+        @keyframes snowfall {
+            from { background-position: 0 0; }
+            to { background-position: 100px 600px; }
         }
 
         .container {
             max-width: 1100px;
             margin: 35px auto;
             padding: 0 20px;
+            position: relative;
+            z-index: 1;
         }
 
         .back {
             display: inline-block;
-            color: #a78bfa;
+            color: #f5d76e;
             text-decoration: none;
             margin-bottom: 20px;
+            transition: .3s;
+        }
+
+        .back:hover {
+            color: #fff;
+            transform: translateX(-4px);
         }
 
         .player {
             width: 100%;
             aspect-ratio: 16 / 9;
             background: #000;
+            border: 2px solid #d4af37;
             border-radius: 12px;
             overflow: hidden;
+            box-shadow: 0 0 25px #d4af3740;
         }
 
         .player iframe {
@@ -65,6 +120,7 @@
         h1 {
             margin: 25px 0 10px;
             font-size: 30px;
+            color: #ffd700;
         }
 
         .meta {
@@ -79,14 +135,17 @@
         }
 
         .info {
-            background: #12121c;
+            background: linear-gradient(135deg, #10271b, #171717);
             padding: 22px;
             border-radius: 12px;
-            border-left: 4px solid #8b5cf6;
+            border-left: 4px solid #c62828;
+            border-top: 1px solid #d4af37;
+            box-shadow: 0 5px 20px #0005;
         }
 
         .info h2 {
             margin-bottom: 15px;
+            color: #ffd700;
         }
 
         .info p {
@@ -101,17 +160,33 @@
         footer {
             text-align: center;
             padding: 25px;
-            color: #777;
+            color: #aaa;
             margin-top: 40px;
+            background: #101018;
+            border-top: 1px solid #d4af37;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 25px;
+            }
+
+            header a {
+                font-size: 21px;
+            }
         }
     </style>
 </head>
 
 <body>
 
+<div class="snow"></div>
+
 <header>
     <a href="../index.html">DeseneAnimate<span>+</span></a>
 </header>
+
+<div class="lights"></div>
 
 <div class="container">
 
@@ -124,7 +199,7 @@
         </iframe>
     </div>
 
-    <h1>Singur acasă 4</h1>
+    <h1>🎄 Singur acasă 4</h1>
 
     <p class="meta">2002 · Comedie · Familie · 89 minute</p>
 
@@ -137,7 +212,7 @@
     </p>
 
     <div class="info">
-        <h2>Informații despre film</h2>
+        <h2>🎅 Informații despre film</h2>
 
         <p><strong>Titlu original:</strong> Home Alone 4: Taking Back the House</p>
         <p><strong>An:</strong> 2002</p>
@@ -154,3 +229,4 @@
 
 </body>
 </html>
+```
