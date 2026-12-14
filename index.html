@@ -16,7 +16,7 @@ header{
     position:sticky;top:0;z-index:100;backdrop-filter:blur(12px);
     border-bottom:1px solid #211a2b
 }
-.logo{font-size:27px;font-weight:bold;color:#bd75ff;text-decoration:none;white-space:nowrap}
+.logo{font-size:27px;font-weight:bold;color:#ff5364;text-decoration:none;white-space:nowrap}
 nav{display:flex;gap:25px}
 nav a{color:#ddd;text-decoration:none;font-size:14px;transition:.2s}
 nav a:hover{color:#c88aff}
@@ -25,13 +25,13 @@ nav a:hover{color:#c88aff}
     background:#1d1925;border:1px solid #49315e;border-radius:20px;
     padding:11px 16px;color:white;width:200px;outline:none;transition:.3s
 }
-.search:focus{border-color:#bd75ff;box-shadow:0 0 12px #a34ee055}
+.search:focus{border-color:#ff5364;box-shadow:0 0 12px #a34ee055}
 
 .hero{
     min-height:490px;padding:100px 7%;display:flex;align-items:center;
     background:
-    linear-gradient(90deg,#08080d 5%,rgba(8,8,13,.85) 45%,rgba(8,8,13,.15)),
-    linear-gradient(0deg,#08080d,transparent 45%),
+    linear-gradient(90deg,#100609 5%,rgba(16,6,9,.85) 45%,rgba(16,6,9,.15)),
+    linear-gradient(0deg,#100609,transparent 45%),
     url("postere/hotel3.jpg") center 30%/cover no-repeat;
 }
 .hero-content{max-width:600px}
@@ -201,6 +201,65 @@ footer{
     .movie-card .favorite-toggle{opacity:1}
     .utility-row .movie-card{flex-basis:125px;width:125px}
 }
+
+
+/* EDIȚIA DE CRĂCIUN: temă roșie, păstrând structura originală */
+:root{color-scheme:dark}
+header{background:rgba(20,5,8,.97);border-bottom:1px solid #6f1b27}
+.logo{color:#ff5364}
+nav a:hover{color:#ff7b86}
+.hero{
+    background:
+    linear-gradient(90deg,#100609 5%,rgba(16,6,9,.86) 45%,rgba(16,6,9,.15)),
+    linear-gradient(0deg,#100609,transparent 45%),
+    url("postere/hotel3.jpg") center 30%/cover no-repeat;
+}
+.label{color:#ff8992}
+.button{background:#bd2638}
+.button:hover{background:#e43b4e;box-shadow:0 5px 20px #e43b4e55}
+.filter-btn{border-color:#71303a;background:#211014}
+.filter-btn:hover,.filter-btn.active{background:#bd2638;border-color:#bd2638}
+.poster{background:#211014}
+.poster-badge.recent{background:#16834a}
+.quick-links{background:#19090d;border-bottom-color:#51202a}
+.quick-links a,.quick-links button{border-color:#71303a;background:#281016}
+.quick-links a:hover,.quick-links button:hover{background:#bd2638;border-color:#bd2638}
+.utility-card{background:#211014;border-color:#54232d}
+.netflix-row,#marvel-row{scrollbar-color:#a52b3c #211014}
+.netflix-row::-webkit-scrollbar-track,#marvel-row::-webkit-scrollbar-track{background:#211014}
+.netflix-row::-webkit-scrollbar-thumb,#marvel-row::-webkit-scrollbar-thumb{background:#a52b3c}
+.catalog-controls select{background:#211014;border-color:#71303a}
+.social-links a{color:#ffb4ba;border-color:#71303a}
+.social-links a:hover{background:#bd2638}
+footer{border-top-color:#51202a}
+
+/* Search cu rezultate într-un meniu derulant */
+.search-wrap{position:relative;width:min(300px,30vw);flex:0 1 300px;z-index:150}
+.search-wrap .search{width:100%;padding:12px 42px 12px 42px;border-radius:12px;
+    background:#210d12;border:1px solid #8e2c3b;color:#fff}
+.search-wrap .search:focus{border-color:#ff6574;box-shadow:0 0 0 3px #ff536422}
+.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);
+    color:#ff8992;font-size:23px;line-height:1;pointer-events:none}
+.search-results{display:none;position:absolute;top:calc(100% + 9px);left:0;right:0;
+    max-height:390px;overflow-y:auto;background:#19090d;border:1px solid #85303d;
+    border-radius:12px;box-shadow:0 14px 35px #000b;padding:6px;z-index:300}
+.search-results.open{display:block}
+.search-result{display:flex;align-items:center;gap:11px;padding:8px;border-radius:8px;
+    color:#fff;text-decoration:none;transition:background .18s}
+.search-result:hover,.search-result:focus{background:#4a1721;outline:none}
+.search-result img{width:42px;height:60px;object-fit:cover;border-radius:5px;background:#32151b;flex-shrink:0}
+.search-result-copy{min-width:0}
+.search-result-copy strong{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search-result-copy small{display:block;color:#c99ba0;font-size:11px;margin-top:5px}
+.search-no-results{padding:14px;color:#d5aeb2;font-size:13px;text-align:center}
+.search-results::-webkit-scrollbar{width:7px}
+.search-results::-webkit-scrollbar-thumb{background:#a52b3c;border-radius:8px}
+@media(max-width:650px){
+    .search-wrap{order:2;width:100%;max-width:none;flex-basis:100%}
+    .search-wrap .search{width:100%}
+    header{gap:12px}
+}
+
 </style>
 </head>
 
@@ -214,8 +273,13 @@ footer{
         <a href="#seriale">Seriale</a>
         <a href="#marvel">Marvel</a>
     </nav>
-    <input class="search" id="search" type="search"
-           placeholder="Caută un titlu..." aria-label="Caută filme și seriale">
+    <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input class="search" id="search" type="search"
+               placeholder="Caută filme și seriale..." aria-label="Caută filme și seriale"
+               autocomplete="off" aria-expanded="false" aria-controls="search-results">
+        <div class="search-results" id="search-results" role="listbox" aria-label="Rezultatele căutării"></div>
+    </div>
 </header>
 
 <div class="quick-links">
@@ -658,7 +722,7 @@ footer{
 </section>
 
 <footer>
-    <strong style="color:#bd75ff;">DeseneAnimate+</strong>
+    <strong style="color:#ff5364;">DeseneAnimate+</strong>
     <br>© 2026
     <br>Platformă dedicată animațiilor.
     <div class="social-links">
@@ -771,8 +835,8 @@ function showRandomRecommendation(){
     document.getElementById("recommendation-description").textContent=film.description;
     document.getElementById("recommendation-link").href=film.link;
     document.getElementById("recommendation").style.backgroundImage=
-        `linear-gradient(90deg,#08080d 5%,rgba(8,8,13,.85) 45%,rgba(8,8,13,.15)),
-         linear-gradient(0deg,#08080d,transparent 45%),url("${film.image}")`;
+        `linear-gradient(90deg,#100609 5%,rgba(16,6,9,.85) 45%,rgba(16,6,9,.15)),
+         linear-gradient(0deg,#100609,transparent 45%),url("${film.image}")`;
 }
 showRandomRecommendation();
 
@@ -782,6 +846,7 @@ document.getElementById("surprise-button").addEventListener("click",()=>{
 });
 
 const search=document.getElementById("search");
+const searchResults=document.getElementById("search-results");
 const filterButtons=document.querySelectorAll(".filter-btn");
 const sortSelect=document.getElementById("sort-select");
 let activeFilter="all";
@@ -794,22 +859,58 @@ function allMainCards(){
     return [...document.querySelectorAll("#film-grid .movie-card, #series-grid .movie-card")];
 }
 
+function closeSearchResults(){
+    searchResults.classList.remove("open");
+    search.setAttribute("aria-expanded","false");
+}
+
+function renderSearchResults(){
+    const query=normalizeText(search.value.trim());
+    searchResults.innerHTML="";
+    if(!query){closeSearchResults();return;}
+
+    const matches=allMainCards().filter(card=>
+        normalizeText(card.innerText).includes(query)
+    ).slice(0,10);
+
+    if(!matches.length){
+        searchResults.innerHTML='<div class="search-no-results">Nu am găsit niciun rezultat.</div>';
+    }else{
+        matches.forEach(card=>{
+            const link=document.createElement("a");
+            link.className="search-result";
+            link.href=cardKey(card);
+            link.setAttribute("role","option");
+
+            const img=document.createElement("img");
+            const originalImage=card.querySelector("img");
+            img.src=originalImage?originalImage.getAttribute("src"):"";
+            img.alt="";
+
+            const copy=document.createElement("span");
+            copy.className="search-result-copy";
+            const title=document.createElement("strong");
+            title.textContent=card.querySelector("h3")?.textContent||"Titlu";
+            const details=document.createElement("small");
+            details.textContent=card.querySelector("p")?.textContent||"";
+            copy.append(title,details);
+            link.append(img,copy);
+            searchResults.appendChild(link);
+        });
+    }
+
+    searchResults.classList.add("open");
+    search.setAttribute("aria-expanded","true");
+}
+
 function filterContent(){
-    const value=normalizeText(search.value.trim());
-
     allMainCards().forEach(card=>{
-        const title=normalizeText(card.innerText);
         const categories=(card.dataset.category||"").toLowerCase();
-        const matchesSearch=title.includes(value);
         const matchesCategory=activeFilter==="all"||categories.split(/\s+/).includes(activeFilter);
-        card.style.display=matchesSearch&&matchesCategory?"":"none";
+        card.style.display=matchesCategory?"":"none";
     });
-
     updateEmptyMessages();
-
-    document.querySelectorAll("#marvel-row .movie-card").forEach(card=>{
-        card.style.display=normalizeText(card.innerText).includes(value)?"":"none";
-    });
+    renderSearchResults();
 }
 
 function updateEmptyMessages(){
@@ -824,6 +925,13 @@ function updateEmptyMessages(){
 }
 
 search.addEventListener("input",filterContent);
+search.addEventListener("focus",renderSearchResults);
+document.addEventListener("click",event=>{
+    if(!event.target.closest(".search-wrap")) closeSearchResults();
+});
+document.addEventListener("keydown",event=>{
+    if(event.key==="Escape") closeSearchResults();
+});
 
 filterButtons.forEach(button=>{
     button.addEventListener("click",()=>{
@@ -1076,16 +1184,5 @@ fillRail("marvel-row",[
     "filme/the-incredible-hulk.html"
 ]);
 
-/* Aplică și căutarea după titlurile din rândul Marvel */
-search.addEventListener("input",()=>{
-    const query=normalizeText(search.value.trim());
 
-    document.querySelectorAll("#marvel-row .movie-card").forEach(card=>{
-        card.style.display=
-            normalizeText(card.innerText).includes(query)?"":"none";
-    });
-});
 </script>
-
-</body>
-</html>
