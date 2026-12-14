@@ -260,6 +260,81 @@ footer{border-top-color:#51202a}
     header{gap:12px}
 }
 
+
+/* DECORAȚIUNI DE CRĂCIUN */
+body {
+    background: radial-gradient(ellipse at 50% 0%, rgba(35, 91, 55, .18), transparent 45%), #08080d;
+}
+.christmas-garland {
+    height: 24px; position: relative; z-index: 99;
+    background:
+        radial-gradient(circle, #ffdf75 0 3px, transparent 4px) 0 7px/58px 18px repeat-x,
+        radial-gradient(circle, #ff5364 0 3px, transparent 4px) 29px 13px/58px 18px repeat-x,
+        linear-gradient(to bottom, transparent 0 8px, #1d6b3b 8px 11px, transparent 12px);
+    filter: drop-shadow(0 2px 5px #e6b94c55);
+}
+.christmas-garland::before,.christmas-garland::after {
+    content: "✦"; position: absolute; top: 3px; color: #f5d477; font-size: 13px;
+}
+.christmas-garland::before { left: 8%; }
+.christmas-garland::after { right: 8%; }
+.holiday-banner {
+    padding: 10px 15px; text-align: center; color: #ffe8ad;
+    font-size: 12px; font-weight: bold; letter-spacing: 1.5px;
+    background: linear-gradient(90deg, #173b27, #7d1827, #173b27);
+    border-bottom: 1px solid #d5ad50; text-shadow: 0 1px 5px #000;
+}
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid #6c2730; }
+.hero::after {
+    content: "🎄"; position: absolute; right: 6%; bottom: 12px;
+    font-size: clamp(75px, 13vw, 155px); opacity: .78;
+    filter: drop-shadow(0 0 18px #e5c15b55); pointer-events: none;
+    animation: tree-glow 3s ease-in-out infinite alternate;
+}
+@keyframes tree-glow {
+    from { transform: translateY(0) scale(1); filter: drop-shadow(0 0 10px #e5c15b33); }
+    to { transform: translateY(-7px) scale(1.035); filter: drop-shadow(0 0 24px #e5c15b88); }
+}
+.hero-content { position: relative; z-index: 1; }
+.label {
+    display: inline-block; padding: 8px 12px; border: 1px solid #d5ad50;
+    border-radius: 20px; background: #651b28aa; color: #ffe29a;
+    box-shadow: 0 0 18px #d5ad5033;
+}
+.button { border: 1px solid #e8c66c; box-shadow: 0 4px 16px #a51f3155; }
+.section h2,.utility-section h2,.netflix-section h2 { text-shadow: 0 2px 12px #a52b3c44; }
+.filter-btn.active { box-shadow: 0 0 14px #bd263866; }
+.movie-card:hover .poster { box-shadow: 0 0 18px #d6ad5544; }
+.poster { border: 1px solid #ffffff12; }
+.poster-badge.recent { border: 1px solid #a9e7bd; }
+footer { background: linear-gradient(180deg, transparent, #17090d); position: relative; }
+.snowfall { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 120; }
+.snowflake {
+    position: absolute; top: -25px; color: #fff; opacity: .8;
+    text-shadow: 0 0 7px #cceaff; animation: snow-fall linear infinite;
+}
+.snowflake:nth-child(1) { left: 4%; animation-duration: 13s; animation-delay: -2s; font-size: 13px; }
+.snowflake:nth-child(2) { left: 13%; animation-duration: 17s; animation-delay: -8s; font-size: 18px; }
+.snowflake:nth-child(3) { left: 24%; animation-duration: 12s; animation-delay: -5s; font-size: 11px; }
+.snowflake:nth-child(4) { left: 37%; animation-duration: 19s; animation-delay: -11s; font-size: 16px; }
+.snowflake:nth-child(5) { left: 49%; animation-duration: 14s; animation-delay: -3s; font-size: 12px; }
+.snowflake:nth-child(6) { left: 61%; animation-duration: 18s; animation-delay: -9s; font-size: 17px; }
+.snowflake:nth-child(7) { left: 73%; animation-duration: 15s; animation-delay: -6s; font-size: 12px; }
+.snowflake:nth-child(8) { left: 86%; animation-duration: 20s; animation-delay: -13s; font-size: 18px; }
+.snowflake:nth-child(9) { left: 95%; animation-duration: 16s; animation-delay: -4s; font-size: 14px; }
+@keyframes snow-fall {
+    0% { transform: translate3d(0, -30px, 0) rotate(0deg); }
+    50% { transform: translate3d(35px, 55vh, 0) rotate(180deg); }
+    100% { transform: translate3d(-20px, 110vh, 0) rotate(360deg); }
+}
+@media (max-width: 650px) {
+    .hero::after { right: 3%; bottom: 5px; font-size: 75px; opacity: .55; }
+    .holiday-banner { font-size: 10px; letter-spacing: .8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .snowflake,.hero::after { animation: none !important; }
+}
+
 </style>
 </head>
 
@@ -281,6 +356,9 @@ footer{border-top-color:#51202a}
         <div class="search-results" id="search-results" role="listbox" aria-label="Rezultatele căutării"></div>
     </div>
 </header>
+
+<div class="christmas-garland" aria-hidden="true"></div>
+<div class="holiday-banner">🎄 EDIȚIE SPECIALĂ DE CRĂCIUN · FILME, MAGIE ȘI POVEȘTI DE IARNĂ 🎅</div>
 
 <div class="quick-links">
     <a href="https://www.tiktok.com/@deseneanimate047" target="_blank" rel="noopener">🎵 TikTok</a>
@@ -1191,6 +1269,15 @@ fillRail("marvel-row",[
     "filme/iron-man-2.html",
     "filme/the-incredible-hulk.html"
 ]);
-
-
 </script>
+
+<div class="snowfall" aria-hidden="true">
+    <span class="snowflake">❄</span><span class="snowflake">❄</span>
+    <span class="snowflake">❅</span><span class="snowflake">❄</span>
+    <span class="snowflake">❅</span><span class="snowflake">❄</span>
+    <span class="snowflake">❅</span><span class="snowflake">❄</span>
+    <span class="snowflake">❅</span>
+</div>
+
+</body>
+</html>
