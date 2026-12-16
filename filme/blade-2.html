@@ -3,47 +3,203 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blade II (2002) – Desene Animate</title>
+<title>Blade II (2002) | DeseneAnimate+</title>
+
 <style>
-body {
-    margin: 0;
-    background: #08080d;
-    color: white;
-    font-family: Arial, sans-serif;
-    text-align: center;
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    padding:20px;
+    background:radial-gradient(ellipse at top,#300b12 0%,#10090c 45%,#050507 100%);
+    color:white;
+    font-family:Arial,sans-serif;
+    overflow-x:hidden;
 }
-header {
-    padding: 20px;
-    background: #101010;
+
+header{padding:15px;text-align:left}
+
+header a{
+    color:#ccc;
+    text-decoration:none;
+    font-weight:bold;
 }
-a {
-    color: #d98cff;
-    text-decoration: none;
+
+header a:hover{color:#e33b4b}
+
+.logo{
+    text-align:center;
+    margin:35px 0 5px;
+    font-size:65px;
+    font-weight:900;
+    letter-spacing:12px;
+    color:#eee;
+    text-shadow:0 0 12px #b51e2d,0 0 35px #8c101d;
 }
-.player {
-    width: 90%;
-    max-width: 1000px;
-    margin: 30px auto;
-    aspect-ratio: 16 / 9;
+
+.subtitle{
+    text-align:center;
+    color:#a83240;
+    letter-spacing:7px;
+    font-size:12px;
 }
-iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
+
+.container{
+    max-width:1000px;
+    margin:35px auto;
+    text-align:center;
+}
+
+h1{
+    color:#eee;
+    font-size:30px;
+    text-shadow:0 0 12px #b51e2d;
+}
+
+.description{
+    color:#bbb;
+    font-size:16px;
+    line-height:1.7;
+    margin:20px auto 28px;
+    max-width:750px;
+}
+
+.player{
+    position:relative;
+    width:100%;
+    padding-top:56.25%;
+    background:#000;
+    border-radius:12px;
+    overflow:hidden;
+    border:2px solid #a51d2d;
+    box-shadow:0 0 15px #b51e2d,0 0 35px #640d19;
+    animation:glow 3s ease-in-out infinite alternate;
+}
+
+.player iframe{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    border:0;
+}
+
+.back{
+    display:inline-block;
+    margin-top:30px;
+    padding:13px 25px;
+    background:linear-gradient(135deg,#9d1828,#480912);
+    color:white;
+    border:1px solid #d13a49;
+    border-radius:7px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.back:hover{
+    background:#c32438;
+    box-shadow:0 0 18px #c32438;
+}
+
+.info{
+    margin-top:30px;
+    padding:22px;
+    text-align:left;
+    background:linear-gradient(135deg,#1b1013,#09090b);
+    border:1px solid #64202a;
+    border-radius:10px;
+}
+
+.info h2{color:#d43b4b}
+.info p{color:#bbb;line-height:1.7}
+
+.particles{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+}
+
+.particles i{
+    position:absolute;
+    bottom:-10px;
+    width:3px;
+    height:3px;
+    border-radius:50%;
+    background:#d52b3c;
+    box-shadow:0 0 8px #f22;
+    animation:rise 9s linear infinite;
+}
+
+.particles i:nth-child(1){left:10%;animation-delay:0s}
+.particles i:nth-child(2){left:30%;animation-delay:3s}
+.particles i:nth-child(3){left:50%;animation-delay:1s}
+.particles i:nth-child(4){left:70%;animation-delay:5s}
+.particles i:nth-child(5){left:90%;animation-delay:2s}
+
+@keyframes rise{
+    from{transform:translateY(0);opacity:0}
+    20%{opacity:.7}
+    to{transform:translateY(-110vh);opacity:0}
+}
+
+@keyframes glow{
+    from{box-shadow:0 0 12px #9d1828}
+    to{box-shadow:0 0 30px #d52b3c,0 0 45px #640d19}
+}
+
+@media(max-width:600px){
+    .logo{font-size:42px;letter-spacing:7px}
+    h1{font-size:25px}
 }
 </style>
 </head>
+
 <body>
 
+<div class="particles">
+    <i></i><i></i><i></i><i></i><i></i>
+</div>
+
 <header>
-    <a href="../index.html">← Înapoi la catalog</a>
-    <h1>Blade II (2002)</h1>
+    <a href="../index.html">← Înapoi la DeseneAnimate+</a>
 </header>
 
-<div class="player">
-    <iframe src="https://bysejikuar.com/e/e7qhjorpkblh/blade-ii-2002-film-online"
-    allowfullscreen></iframe>
-</div>
+<div class="logo">BLADE</div>
+<div class="subtitle">VAMPIRE HUNTER EDITION</div>
+
+<main class="container">
+
+    <h1>Blade II (2002)</h1>
+
+    <p class="description">
+        Blade este nevoit să formeze o alianță neașteptată
+        cu un grup de vampiri pentru a înfrunta o nouă amenințare:
+        Reapers, creaturi periculoase care îi vânează atât pe oameni,
+        cât și pe vampiri.
+    </p>
+
+    <div class="player">
+        <iframe
+            src="https://bysejikuar.com/e/e7qhjorpkblh/blade-ii-2002-film-online"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <div class="info">
+        <h2>Despre film</h2>
+        <p><strong>An:</strong> 2002</p>
+        <p><strong>Univers:</strong> Marvel / New Line Cinema</p>
+        <p><strong>Gen:</strong> Acțiune · Fantastic · Horror</p>
+        <p><strong>Regizor:</strong> Guillermo del Toro</p>
+        <p><strong>Personaje principale:</strong> Blade, Whistler, Nyssa, Reinhardt</p>
+        <p><strong>Durată:</strong> 117 minute</p>
+    </div>
+
+    <a href="../index.html" class="back">← Înapoi la filme</a>
+
+</main>
 
 </body>
 </html>
+```
