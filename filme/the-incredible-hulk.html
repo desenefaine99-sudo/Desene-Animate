@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ro">
 <head>
@@ -6,28 +7,140 @@
 <title>The Incredible Hulk (2008) | DeseneAnimate+</title>
 
 <style>
-*{box-sizing:border-box}
-body{
+*{
+    box-sizing:border-box;
     margin:0;
-    background:#08080d;
+    padding:0;
+}
+
+body{
+    background:#080808;
     color:white;
     font-family:Arial,sans-serif;
+    overflow-x:hidden;
 }
+
+/* FUNDAL MARVEL */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at 50% 20%,#65000055,transparent 45%),
+        linear-gradient(135deg,#080808,#160606,#080808);
+    z-index:-2;
+}
+
+body::after{
+    content:"MARVEL";
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) rotate(-12deg);
+    font-size:clamp(100px,25vw,300px);
+    font-weight:1000;
+    color:#ffffff08;
+    z-index:-1;
+    pointer-events:none;
+}
+
+/* HEADER */
 header{
-    padding:20px;
-    background:#101010;
+    padding:20px 6%;
+    background:linear-gradient(90deg,#150000,#850000,#150000);
+    border-bottom:3px solid #e50914;
+    box-shadow:0 0 25px #e5091466;
+    position:relative;
+    z-index:2;
 }
+
 header a{
-    color:#d98cff;
+    color:white;
     text-decoration:none;
     font-weight:bold;
+    font-size:18px;
 }
+
+header a:hover{
+    color:#ff5555;
+}
+
+/* LOGO */
+.marvel-logo{
+    width:max-content;
+    margin:30px auto 10px;
+    padding:10px 22px;
+    background:#e50914;
+    color:white;
+    font-size:32px;
+    font-weight:1000;
+    letter-spacing:3px;
+    border:3px solid white;
+    box-shadow:0 0 20px #e50914;
+    animation:logoGlow 2s infinite alternate;
+}
+
+@keyframes logoGlow{
+    from{box-shadow:0 0 10px #e50914}
+    to{box-shadow:0 0 30px #ff3333}
+}
+
+/* LINIE DECORATIVA */
+.marvel-line{
+    height:4px;
+    background:linear-gradient(90deg,transparent,#e50914,#ff7777,#e50914,transparent);
+    box-shadow:0 0 15px #e50914;
+}
+
+/* PARTICULE */
+.particles{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:5;
+    background-image:
+        radial-gradient(2px 2px at 30px 50px,#ff3333 50%,transparent),
+        radial-gradient(2px 2px at 150px 120px,#ffffff 50%,transparent),
+        radial-gradient(3px 3px at 250px 200px,#e50914 50%,transparent);
+    background-size:300px 250px;
+    animation:particles 15s linear infinite;
+    opacity:.5;
+}
+
+@keyframes particles{
+    from{background-position:0 0}
+    to{background-position:100px 500px}
+}
+
+/* CONTAINER */
 .container{
     max-width:1100px;
     margin:30px auto;
     padding:15px;
+    position:relative;
+    z-index:1;
 }
-h1{text-align:center}
+
+/* TITLU */
+h1{
+    text-align:center;
+    font-size:clamp(25px,5vw,38px);
+    margin:25px 0;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    text-shadow:0 0 15px #e5091480;
+}
+
+.subtitle{
+    text-align:center;
+    color:#ff5555;
+    letter-spacing:5px;
+    font-size:12px;
+    margin-top:-15px;
+    margin-bottom:30px;
+}
+
+/* PLAYER */
 .player{
     position:relative;
     width:100%;
@@ -35,7 +148,19 @@ h1{text-align:center}
     background:#000;
     border-radius:12px;
     overflow:hidden;
+    border:2px solid #e50914;
+    box-shadow:
+        0 0 15px #e5091477,
+        0 0 40px #e5091433;
+    transition:.3s;
 }
+
+.player:hover{
+    box-shadow:
+        0 0 25px #e50914,
+        0 0 60px #e5091466;
+}
+
 .player iframe{
     position:absolute;
     inset:0;
@@ -43,17 +168,65 @@ h1{text-align:center}
     height:100%;
     border:0;
 }
+
+/* INFORMATII */
+.info{
+    margin-top:30px;
+    padding:22px;
+    background:linear-gradient(135deg,#171717,#260606);
+    border-left:4px solid #e50914;
+    border-radius:10px;
+    box-shadow:0 5px 25px #0008;
+}
+
+.info h2{
+    color:#ff4444;
+    margin-bottom:12px;
+}
+
+.info p{
+    color:#ccc;
+    line-height:1.7;
+}
+
+/* FOOTER */
+footer{
+    margin-top:50px;
+    padding:25px;
+    text-align:center;
+    background:#101010;
+    border-top:2px solid #e50914;
+    color:#888;
+    font-size:13px;
+}
+
+footer span{
+    color:#e50914;
+    font-weight:bold;
+}
+
+@media(max-width:600px){
+    .marvel-logo{font-size:25px}
+    .container{margin:15px auto}
+}
 </style>
 </head>
 
 <body>
 
+<div class="particles"></div>
+
 <header>
     <a href="../index.html">← Înapoi la DeseneAnimate+</a>
 </header>
 
+<div class="marvel-logo">MARVEL</div>
+<div class="marvel-line"></div>
+
 <div class="container">
+
     <h1>The Incredible Hulk (2008)</h1>
+    <p class="subtitle">MARVEL CINEMATIC UNIVERSE</p>
 
     <div class="player">
         <iframe
@@ -61,7 +234,25 @@ h1{text-align:center}
             allowfullscreen>
         </iframe>
     </div>
+
+    <div class="info">
+        <h2>⚡ Despre film</h2>
+        <p>
+            Bruce Banner încearcă să găsească un remediu pentru
+            transformările sale în Hulk, în timp ce este urmărit
+            de forțe care vor să-i folosească puterea.
+        </p>
+        <p><strong>An:</strong> 2008</p>
+        <p><strong>Univers:</strong> Marvel Cinematic Universe</p>
+        <p><strong>Personaj principal:</strong> Bruce Banner / Hulk</p>
+    </div>
+
 </div>
+
+<footer>
+    © 2026 DeseneAnimate+ · <span>MARVEL</span> Edition
+</footer>
 
 </body>
 </html>
+```
