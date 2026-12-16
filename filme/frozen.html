@@ -1,0 +1,218 @@
+```html
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frozen | DeseneAnimate+</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    background:#071722;
+    color:white;
+    font-family:Arial,sans-serif;
+    overflow-x:hidden;
+}
+
+header{
+    padding:20px 6%;
+    background:linear-gradient(90deg,#123b58,#176b85,#123b58);
+    border-bottom:2px solid #b9eaff;
+    box-shadow:0 3px 20px #0008;
+    position:relative;
+    z-index:2;
+}
+
+header a{
+    color:white;
+    text-decoration:none;
+    font-size:24px;
+    font-weight:bold;
+}
+
+header span{color:#b9eaff}
+
+.lights{
+    height:12px;
+    background:repeating-linear-gradient(
+        90deg,#b9eaff 0 12px,transparent 12px 25px,
+        #fff 25px 37px,transparent 37px 50px
+    );
+    filter:drop-shadow(0 0 5px #b9eaff);
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{opacity:.5}
+    to{opacity:1}
+}
+
+.snow{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:5;
+    background-image:
+        radial-gradient(3px 3px at 20px 30px,white 50%,transparent),
+        radial-gradient(2px 2px at 100px 80px,white 50%,transparent),
+        radial-gradient(3px 3px at 180px 150px,white 50%,transparent),
+        radial-gradient(2px 2px at 250px 40px,white 50%,transparent);
+    background-size:300px 200px;
+    animation:snowfall 10s linear infinite;
+    opacity:.7;
+}
+
+@keyframes snowfall{
+    from{background-position:0 0}
+    to{background-position:100px 600px}
+}
+
+.container{
+    max-width:1100px;
+    margin:35px auto;
+    padding:0 20px;
+    position:relative;
+    z-index:1;
+}
+
+.back{
+    display:inline-block;
+    color:#b9eaff;
+    text-decoration:none;
+    margin-bottom:20px;
+    transition:.3s;
+}
+
+.back:hover{
+    color:white;
+    transform:translateX(-4px);
+}
+
+.player{
+    width:100%;
+    aspect-ratio:16/9;
+    background:#000;
+    border:2px solid #b9eaff;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 0 25px #83dfff40;
+}
+
+.player iframe{
+    width:100%;
+    height:100%;
+    border:none;
+}
+
+h1{
+    margin:25px 0 10px;
+    font-size:30px;
+    color:#b9eaff;
+}
+
+.meta{
+    color:#aaa;
+    margin-bottom:20px;
+}
+
+.description{
+    color:#ddd;
+    line-height:1.7;
+    margin-bottom:30px;
+}
+
+.info{
+    background:linear-gradient(135deg,#102d40,#171717);
+    padding:22px;
+    border-radius:12px;
+    border-left:4px solid #70cfff;
+    border-top:1px solid #b9eaff;
+    box-shadow:0 5px 20px #0005;
+}
+
+.info h2{
+    margin-bottom:15px;
+    color:#b9eaff;
+}
+
+.info p{
+    margin:10px 0;
+    color:#ccc;
+}
+
+.info strong{color:white}
+
+footer{
+    text-align:center;
+    padding:25px;
+    color:#aaa;
+    margin-top:40px;
+    background:#101820;
+    border-top:1px solid #b9eaff;
+}
+
+@media(max-width:600px){
+    h1{font-size:25px}
+    header a{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="snow"></div>
+
+<header>
+    <a href="../index.html">DeseneAnimate<span>+</span></a>
+</header>
+
+<div class="lights"></div>
+
+<div class="container">
+
+    <a class="back" href="../index.html#filme">← Înapoi la filme</a>
+
+    <div class="player">
+        <iframe
+            src="https://bysejikuar.com/e/urmlz4llvz3c"
+            frameborder="0"
+            marginwidth="0"
+            marginheight="0"
+            scrolling="no"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <h1>❄️ Frozen: Regatul de gheață</h1>
+
+    <p class="meta">2013 · Animație · Aventură · Familie · Fantastic</p>
+
+    <p class="description">
+        Elsa are puterea magică de a controla gheața și zăpada,
+        dar într-o zi își pierde controlul și acoperă regatul Arendelle
+        într-o iarnă nesfârșită. Sora ei, Anna, pornește într-o călătorie
+        pentru a o găsi și pentru a salva regatul, alături de Kristoff,
+        renul Sven și omul de zăpadă Olaf.
+    </p>
+
+    <div class="info">
+        <h2>❄️ Informații despre film</h2>
+        <p><strong>Titlu original:</strong> Frozen</p>
+        <p><strong>An:</strong> 2013</p>
+        <p><strong>Gen:</strong> Animație, Aventură, Familie, Fantastic</p>
+        <p><strong>Regizori:</strong> Chris Buck și Jennifer Lee</p>
+        <p><strong>Personaje principale:</strong> Elsa, Anna, Olaf, Kristoff și Sven</p>
+        <p><strong>Durată:</strong> 102 minute</p>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 DeseneAnimate+ · Toate drepturile rezervate
+</footer>
+
+</body>
+</html>
+```
