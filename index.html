@@ -335,6 +335,27 @@ footer { background: linear-gradient(180deg, transparent, #17090d); position: re
     .snowflake,.hero::after { animation: none !important; }
 }
 
+
+/* Notificare de recomandare de la site */
+.site-notification{
+    position:fixed;right:22px;bottom:22px;z-index:300;
+    width:min(340px,calc(100vw - 32px));padding:16px 42px 16px 16px;
+    background:linear-gradient(135deg,#21172c,#111019);
+    border:1px solid #a34ee0;border-radius:12px;
+    box-shadow:0 8px 30px #0009,0 0 18px #a34ee044;
+    color:#fff;text-decoration:none;display:block;
+    animation:notification-in .45s ease both;
+}
+.site-notification strong{display:block;color:#c88aff;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.site-notification span{font-size:15px;font-weight:bold}
+.site-notification small{display:block;color:#aaa;margin-top:5px;font-size:12px}
+.notification-close{
+    position:absolute;right:10px;top:8px;border:0;background:transparent;
+    color:#bbb;font-size:21px;cursor:pointer;padding:2px 6px
+}
+.site-notification:hover{border-color:#d49cff;transform:translateY(-3px)}
+@keyframes notification-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
 </style>
 </head>
 
@@ -819,32 +840,7 @@ footer { background: linear-gradient(180deg, transparent, #17090d); position: re
     <p class="empty-message" id="empty-series">Nu am găsit niciun serial.</p>
 </section>
 
-<section class="section" id="top-desen">
-    <h2>⭐ Recomandări populare</h2>
-    <div class="movie-grid" id="recommendations-grid">
 
-        <a href="filme/toystory1.html" class="movie-card">
-            <div class="poster"><img src="postere/toystory1.jpg" alt="Toy Story"></div>
-            <h3>Toy Story</h3><p>Recomandare · 1995</p>
-        </a>
-
-        <a href="filme/hotel3.html" class="movie-card">
-            <div class="poster"><img src="postere/hotel3.jpg" alt="Hotel Transylvania 3"></div>
-            <h3>Hotel Transylvania 3</h3><p>Recomandare · 2018</p>
-        </a>
-
-        <a href="filme/coco.html" class="movie-card">
-            <div class="poster"><img src="postere/coco.jpg" alt="Coco"></div>
-            <h3>Coco</h3><p>Recomandare · 2017</p>
-        </a>
-
-        <a href="filme/scooby.html" class="movie-card">
-            <div class="poster"><img src="postere/scooby.jpg" alt="Scooby-Doo pe Insula Zombie"></div>
-            <h3>Scooby-Doo pe Insula Zombie</h3><p>Recomandare · 1998</p>
-        </a>
-
-    </div>
-</section>
 
 <section class="section" id="noutati">
     <h2>🆕 De descoperit</h2>
@@ -861,6 +857,13 @@ footer { background: linear-gradient(180deg, transparent, #17090d); position: re
         </a>
 </div>
 </section>
+
+<a class="site-notification" id="site-notification" href="filme/klaus.html" role="status" aria-live="polite">
+    <button class="notification-close" id="notification-close" aria-label="Închide notificarea">×</button>
+    <strong>🔔 DeseneAnimate+ · Recomandare</strong>
+    <span>Recomandare: Klaus</span>
+    <small>Descoperă filmul și intră în atmosfera Crăciunului.</small>
+</a>
 
 <footer>
     <strong style="color:#ff5364;">DeseneAnimate+</strong>
@@ -889,17 +892,6 @@ const recommendations = [...document.querySelectorAll("#film-grid .movie-card")]
         link
     };
 });
-
-// Afișează toate filmele și în secțiunea „Recomandări populare”.
-const recommendationsGrid = document.getElementById("recommendations-grid");
-if (recommendationsGrid) {
-    recommendationsGrid.innerHTML = "";
-    document.querySelectorAll("#film-grid .movie-card").forEach(card => {
-        const clone = card.cloneNode(true);
-        clone.style.display = "";
-        recommendationsGrid.appendChild(clone);
-    });
-}
 
 function showRandomRecommendation(){
     if (!recommendations.length) return;
@@ -1257,6 +1249,11 @@ fillRail("marvel-row",[
     "filme/iron-man-2.html",
     "filme/the-incredible-hulk.html"
 ]);
+document.getElementById("notification-close")?.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    document.getElementById("site-notification")?.remove();
+});
 </script>
 
 <div class="snowfall" aria-hidden="true">
