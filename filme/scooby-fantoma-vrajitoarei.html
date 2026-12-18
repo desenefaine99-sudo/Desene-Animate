@@ -1,86 +1,184 @@
-  <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ro">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scooby-Doo și fantoma vrăjitoarei (1999)</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scooby-Doo și fantoma vrăjitoarei (1999) | DeseneAnimate+</title>
 
-    <style>
-        * { box-sizing: border-box; }
+<style>
+*{box-sizing:border-box}
 
-        body {
-            margin: 0;
-            background: #080808;
-            color: white;
-            font-family: Arial, sans-serif;
-        }
+body{
+    margin:0;
+    background:radial-gradient(circle at top,#123c35,#071a20 65%,#050b10);
+    color:white;
+    font-family:Arial,sans-serif;
+    overflow-x:hidden;
+}
 
-        header {
-            background: #111;
-            padding: 18px 6%;
-            border-bottom: 2px solid #e50914;
-        }
+header{
+    padding:20px 6%;
+    background:#09251f;
+    border-bottom:2px solid #65c947;
+}
 
-        header a {
-            color: white;
-            text-decoration: none;
-            font-size: 22px;
-            font-weight: bold;
-        }
+header a{
+    color:#ffe16b;
+    text-decoration:none;
+    font-size:22px;
+    font-weight:bold;
+}
 
-        main {
-            max-width: 1100px;
-            margin: 35px auto;
-            padding: 20px;
-        }
+.container{
+    max-width:1100px;
+    margin:35px auto;
+    padding:20px;
+}
 
-        .back {
-            color: #e50914;
-            text-decoration: none;
-        }
+.back{
+    display:inline-block;
+    color:#ffe16b;
+    text-decoration:none;
+    padding:11px 18px;
+    border:1px solid #65c947;
+    border-radius:8px;
+    transition:.3s;
+}
 
-        h1 { margin-top: 25px; }
+.back:hover{
+    background:#65c947;
+    color:#071a20;
+    box-shadow:0 0 15px #65c947;
+}
 
-        .video {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            margin-top: 25px;
-            background: #000;
-            border-radius: 10px;
-            overflow: hidden;
-        }
+.logo{
+    text-align:center;
+    margin:30px 0 5px;
+    font-size:45px;
+    font-weight:900;
+    letter-spacing:4px;
+    color:#ffe16b;
+    text-shadow:3px 3px #176d43,0 0 18px #65c947;
+}
 
-        iframe {
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
+.subtitle{
+    text-align:center;
+    color:#65c947;
+    letter-spacing:5px;
+    font-size:12px;
+}
 
-        .description {
-            background: #151515;
-            padding: 20px;
-            border-radius: 10px;
-            margin-top: 25px;
-            line-height: 1.6;
-        }
+.label{
+    color:#65c947;
+    font-size:13px;
+    font-weight:bold;
+    letter-spacing:3px;
+    margin-top:30px;
+}
 
-        .label {
-            color: #e50914;
-            font-size: 13px;
-            font-weight: bold;
-        }
-    </style>
+h1{
+    font-size:32px;
+    color:#ffe16b;
+    text-shadow:0 0 12px #65c947;
+}
+
+.video{
+    position:relative;
+    width:100%;
+    aspect-ratio:16/9;
+    margin-top:25px;
+    background:#000;
+    border-radius:12px;
+    overflow:hidden;
+    border:3px solid #65c947;
+    box-shadow:0 0 18px #65c947,0 0 35px #174c3b;
+    animation:glow 3s infinite alternate;
+}
+
+.video iframe{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    border:0;
+}
+
+.description{
+    background:linear-gradient(135deg,#123b30,#0a2028);
+    padding:22px;
+    border-radius:12px;
+    margin-top:25px;
+    border:1px solid #65c947;
+    line-height:1.7;
+}
+
+.description h2{
+    color:#ffe16b;
+    margin-top:0;
+}
+
+.description p{color:#d5e5dc}
+
+.paw{
+    position:fixed;
+    bottom:-50px;
+    font-size:25px;
+    opacity:.13;
+    pointer-events:none;
+    animation:float 12s linear infinite;
+    z-index:-1;
+}
+
+.paw:nth-child(1){left:10%;animation-delay:0s}
+.paw:nth-child(2){left:35%;animation-delay:3s}
+.paw:nth-child(3){left:60%;animation-delay:6s}
+.paw:nth-child(4){left:85%;animation-delay:2s}
+
+@keyframes float{
+    from{transform:translateY(0) rotate(0deg);opacity:0}
+    20%{opacity:.15}
+    to{transform:translateY(-110vh) rotate(40deg);opacity:0}
+}
+
+@keyframes glow{
+    from{box-shadow:0 0 12px #397d43}
+    to{box-shadow:0 0 28px #65c947,0 0 40px #176d43}
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    color:#8ca99a;
+    margin-top:40px;
+    border-top:1px solid #24533d;
+    font-size:13px;
+}
+
+@media(max-width:600px){
+    .logo{font-size:34px}
+    h1{font-size:25px}
+    .container{padding:14px}
+}
+</style>
 </head>
 
 <body>
 
+<div class="paw">🐾</div>
+<div class="paw">🐾</div>
+<div class="paw">🐾</div>
+<div class="paw">🐾</div>
+
 <header>
-    <a href="index.html">DeseneAnimate+</a>
+    <a href="../index.html">DeseneAnimate+</a>
 </header>
 
-<main>
-    <a class="back" href="index.html">← Înapoi la filme</a>
+<div class="logo">SCOOBY-DOO!</div>
+<div class="subtitle">MYSTERY INC. · MYSTERY EDITION</div>
+
+<main class="container">
+
+    <a class="back" href="../index.html#filme">← Înapoi la filme</a>
 
     <p class="label">FILM DE ANIMAȚIE · 1999</p>
 
@@ -95,14 +193,21 @@
     </div>
 
     <div class="description">
-        <h2>Despre film</h2>
+        <h2>🔎 Despre film</h2>
         <p>
             Scooby-Doo și gașca Mystery Inc. ajung într-o aventură misterioasă,
             unde descoperă secrete înfricoșătoare și întâlnesc o fantomă
-            care le pune curajul la încercare.
+            care le pune curajul la încercare. Împreună, prietenii încearcă
+            să dezlege misterul și să afle adevărul din spatele apariției.
         </p>
     </div>
+
 </main>
+
+<footer>
+    SCOOBY-DOO MYSTERY EDITION · DESENEANIMATE+ © 2026
+</footer>
 
 </body>
 </html>
+```
