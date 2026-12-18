@@ -3,23 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Trick or Treat Scooby-Doo! | DeseneAnimate+</title>
 
 <style>
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
 body {
-    margin: 0;
-    background: #141414;
+    background: radial-gradient(circle at top, #281333, #100b16 65%);
     color: white;
     font-family: Arial, sans-serif;
+    overflow-x: hidden;
     animation: fadeIn .7s ease;
 }
 
@@ -28,293 +25,218 @@ body {
     to { opacity: 1; }
 }
 
-@keyframes slideUp {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+    100% { transform: translateY(0); }
 }
 
-@keyframes playerAppear {
-    from {
-        opacity: 0;
-        transform: scale(.97);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
+@keyframes glow {
+    0%, 100% { text-shadow: 0 0 10px #ff7900, 0 0 25px #ff4500; }
+    50% { text-shadow: 0 0 22px #ff9d32, 0 0 40px #ff4500; }
 }
 
 header {
-    padding: 22px 5%;
-    background: #101010;
-    position: relative;
-    z-index: 10;
+    padding: 22px 6%;
+    background: #100b16;
+    border-bottom: 2px solid #ff7900;
+    box-shadow: 0 3px 25px rgba(255,100,0,.2);
 }
 
 header a {
-    color: #e50914;
-    font-size: 27px;
-    font-weight: bold;
+    color: #ff8c22;
     text-decoration: none;
-}
-
-.hero {
-    min-height: 570px;
-    padding: 90px 7%;
-    display: flex;
-    align-items: center;
-    background:
-        linear-gradient(90deg, #141414 5%, rgba(20,20,20,.85) 45%, transparent 100%),
-        linear-gradient(0deg, #141414, transparent 65%),
-        url("postere/trickortreat.jpg") center 30% / cover no-repeat;
-}
-
-.hero-content {
-    max-width: 650px;
-    animation: slideUp .8s ease;
-}
-
-.label {
-    color: #e50914;
-    font-size: 13px;
+    font-size: 25px;
     font-weight: bold;
-    letter-spacing: 3px;
+    letter-spacing: 1px;
 }
 
-.hero h1 {
-    font-size: clamp(38px, 6vw, 65px);
-    margin: 18px 0;
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 35px auto;
 }
 
-.metadata {
-    color: #ccc;
-    font-size: 15px;
-    margin: 20px 0;
-}
-
-.description {
-    color: #ddd;
-    font-size: 16px;
-    line-height: 1.8;
-}
-
-.buttons {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-top: 25px;
-}
-
-.button {
+.back {
+    color: #ff9a32;
+    text-decoration: none;
     display: inline-block;
-    padding: 14px 24px;
-    border-radius: 4px;
-    background: white;
-    color: black;
-    text-decoration: none;
-    font-weight: bold;
-    transition: .2s;
-    border: none;
-    cursor: pointer;
-}
-
-.button:hover {
-    background: #ddd;
-    transform: translateY(-2px);
-}
-
-.button.secondary {
-    background: rgba(100,100,100,.7);
-    color: white;
-}
-
-.button.secondary:hover {
-    background: rgba(130,130,130,.8);
-}
-
-.content {
-    max-width: 1150px;
-    margin: 45px auto;
-    padding: 0 30px;
-}
-
-h2 {
-    font-size: 26px;
     margin-bottom: 25px;
 }
 
-.player-section {
-    margin-bottom: 65px;
-    animation: slideUp .7s ease;
+.back:hover {
+    color: #ffd08a;
 }
 
-.player-buttons {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 20px;
+.logo {
+    text-align: center;
+    margin: 15px 0 35px;
 }
 
-.player-button {
-    padding: 12px 22px;
-    border: 1px solid #555;
-    border-radius: 5px;
-    background: #292929;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-    transition: .25s;
+.logo h2 {
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: #ff8c22;
+    animation: glow 3s infinite;
 }
 
-.player-button:hover,
-.player-button.active {
-    background: #e50914;
-    border-color: #e50914;
-    transform: translateY(-2px);
+.logo p {
+    color: #c58be0;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-top: 8px;
 }
 
-.continue-button {
+.badge {
     display: inline-block;
-    margin-bottom: 20px;
-    padding: 11px 18px;
-    border: none;
-    border-radius: 5px;
-    background: #444;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-    transition: .2s;
+    color: #ff9a32;
+    border: 1px solid #ff7900;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
 }
 
-.continue-button:hover {
-    background: #666;
+h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+    animation: glow 3s infinite;
 }
 
-.player {
-    position: relative;
+.year {
+    color: #c58be0;
+    margin-bottom: 22px;
+}
+
+.video-container {
     width: 100%;
-    padding-top: 56.25%;
+    aspect-ratio: 16 / 9;
     background: #000;
+    border: 2px solid #ff7900;
+    border-radius: 12px;
     overflow: hidden;
-    border-radius: 7px;
-    animation: playerAppear .5s ease;
+    box-shadow: 0 0 15px #ff7900, 0 0 35px rgba(255,100,0,.3);
 }
 
-.player iframe {
-    position: absolute;
+iframe {
     width: 100%;
     height: 100%;
-    top: 0;
-    left: 0;
     border: 0;
 }
 
-.info-section {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 50px;
-    padding-bottom: 40px;
-    border-bottom: 1px solid #333;
+.description {
+    margin-top: 28px;
+    padding: 25px;
+    background: linear-gradient(135deg, #25152e, #15101c);
+    border: 1px solid #75432b;
+    border-radius: 12px;
+    line-height: 1.8;
+    color: #ddd;
+    box-shadow: 0 5px 25px rgba(0,0,0,.3);
 }
 
-.info-description {
-    color: #bbb;
-    line-height: 1.9;
-    font-size: 15px;
+.description h2 {
+    color: #ff9a32;
+    margin-bottom: 12px;
 }
 
-.info-list p {
-    color: #aaa;
-    margin: 0 0 18px;
-    font-size: 14px;
+.info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
 }
 
-.info-list strong {
-    color: white;
+.info span {
+    background: rgba(255,121,0,.1);
+    border: 1px solid rgba(255,121,0,.4);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: #ffc477;
 }
 
 footer {
     text-align: center;
-    padding: 35px;
-    color: #777;
-    border-top: 1px solid #292929;
+    padding: 30px;
     margin-top: 60px;
+    border-top: 1px solid #4b2b35;
+    color: #b17a4e;
+    letter-spacing: 2px;
+    font-size: 12px;
 }
 
-.back {
-    display: inline-block;
-    margin-top: 35px;
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
+.pumpkin {
+    position: fixed;
+    font-size: 25px;
+    opacity: .15;
+    pointer-events: none;
+    animation: float 5s ease-in-out infinite;
+    z-index: -1;
 }
 
-.back:hover {
-    color: #e50914;
+.pumpkin.one {
+    top: 20%;
+    left: 3%;
 }
 
-@media(max-width: 700px) {
-    .hero {
-        min-height: 480px;
-        padding: 60px 7%;
-    }
+.pumpkin.two {
+    top: 65%;
+    right: 4%;
+    animation-delay: 2s;
+}
 
-    .content {
-        padding: 0 17px;
-    }
-
-    .info-section {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .buttons {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .button {
-        text-align: center;
-    }
-
-    .player-buttons {
-        flex-direction: column;
-    }
-
-    .player-button {
-        width: 100%;
-    }
+@media(max-width:600px) {
+    h1 { font-size: 27px; }
+    .logo h2 { font-size: 35px; }
+    .container { width: 94%; }
 }
 </style>
 </head>
 
 <body>
 
+<div class="pumpkin one">🎃</div>
+<div class="pumpkin two">🦇</div>
+
 <header>
-    <a href="index.html">DeseneAnimate+</a>
+    <a href="../index.html">DeseneAnimate+</a>
 </header>
 
-<!-- PREZENTAREA FILMULUI -->
+<main class="container">
 
-<section class="hero">
+    <a class="back" href="../index.html#filme">
+        ← Înapoi la filme
+    </a>
 
-    <div class="hero-content">
+    <div class="logo">
+        <h2>HALLOWEEN</h2>
+        <p>SPOOKY MOVIE EDITION</p>
+    </div>
 
-        <div class="label">FILM DE ANIMAȚIE</div>
+    <div class="badge">🎃 HALLOWEEN SPECIAL</div>
 
-        <h1>Trick or Treat Scooby-Doo!</h1>
+    <h1>Trick or Treat Scooby-Doo!</h1>
 
-        <div class="metadata">
-            2022 · Animație · Mister · Comedie · 77 min
-        </div>
+    <p class="year">
+        2022 · Animație · Mister · Comedie · 77 min
+    </p>
 
-        <p class="description">
+    <div class="video-container">
+        <iframe
+            src="https://bysejikuar.com/e/bnvq7mfy6m8k"
+            allowfullscreen
+            allow="autoplay; fullscreen; picture-in-picture">
+        </iframe>
+    </div>
+
+    <div class="description">
+
+        <h2>Despre film</h2>
+
+        <p>
             Halloween-ul se apropie, iar Scooby-Doo și gașca Mystery Inc.
             se pregătesc pentru o nouă aventură. Când aparițiile misterioase
             și costumele înfricoșătoare dau peste cap lucrurile, prietenii
@@ -323,174 +245,22 @@ footer {
             chiar ceea ce pare!
         </p>
 
-        <div class="buttons">
-
-            <a href="#vizionare" class="button">
-                ▶ Redă filmul
-            </a>
-
-            <a href="#despre" class="button secondary">
-                ℹ Mai multe informații
-            </a>
-
+        <div class="info">
+            <span>🎬 2022</span>
+            <span>🎨 Animație</span>
+            <span>🕵️ Mister</span>
+            <span>😂 Comedie</span>
+            <span>⏱️ 77 minute</span>
+            <span>🎃 Halloween</span>
         </div>
 
     </div>
 
-</section>
-
-<main class="content">
-
-    <!-- PLAYER VIDEO -->
-
-    <section class="player-section" id="vizionare">
-
-        <h2>Vizionare</h2>
-
-        <div class="player-buttons">
-
-            <button class="player-button" id="toonButton"
-                onclick="changePlayer('toon')">
-                ▶ ToonPlay
-            </button>
-
-            <button class="player-button" id="filemoonButton"
-                onclick="changePlayer('filemoon')">
-                ▶ FileMoon
-            </button>
-
-        </div>
-
-        <button class="continue-button" onclick="continueWatching()">
-            ▶ Continuă vizionarea
-        </button>
-
-        <div class="player">
-
-            <iframe
-                id="videoPlayer"
-                src="https://www.canva.com/design/DAHarwxA8jM/_wAEECvy_A-bC9n4rLhr-Q/watch?embed"
-                allowfullscreen>
-            </iframe>
-
-        </div>
-
-    </section>
-
-    <!-- DESPRE FILM -->
-
-    <section id="despre">
-
-        <h2>Despre film</h2>
-
-        <div class="info-section">
-
-            <div>
-
-                <p class="info-description">
-                    Trick or Treat Scooby-Doo! este un film de animație
-                    din universul Scooby-Doo, lansat în 2022.
-
-                    <br><br>
-
-                    Scooby-Doo, Shaggy, Fred, Daphne și Velma pornesc
-                    într-o nouă investigație care îi poartă într-o
-                    aventură plină de suspans și umor.
-
-                    <br><br>
-
-                    Cu o atmosferă specifică Halloween-ului, personaje
-                    misterioase și multe momente neașteptate, filmul
-                    aduce împreună misterul și comedia într-o poveste
-                    perfectă pentru fanii echipei Mystery Inc.
-                </p>
-
-            </div>
-
-            <div class="info-list">
-
-                <p><strong>Titlu:</strong><br>
-                Trick or Treat Scooby-Doo!</p>
-
-                <p><strong>Anul lansării:</strong><br>
-                2022</p>
-
-                <p><strong>Durată:</strong><br>
-                Aproximativ 77 minute</p>
-
-                <p><strong>Gen:</strong><br>
-                Animație, Mister, Comedie</p>
-
-                <p><strong>Univers:</strong><br>
-                Scooby-Doo</p>
-
-                <p><strong>Producție:</strong><br>
-                Warner Bros. Animation</p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <a href="index.html" class="back">
-        ← Înapoi la toate filmele
-    </a>
-
 </main>
 
 <footer>
-    DeseneAnimate+ © 2026
-    <br><br>
-    Platformă dedicată animațiilor.
+    HALLOWEEN EDITION · DESENEANIMATE+
 </footer>
-
-<script>
-
-const players = {
-    toon: "https://www.canva.com/design/DAHarwxA8jM/_wAEECvy_A-bC9n4rLhr-Q/watch?embed",
-    filemoon: "https://bysejikuar.com/e/bnvq7mfy6m8k"
-};
-
-const storageKey = "trickortreatPlayer";
-
-function changePlayer(type) {
-
-    const iframe = document.getElementById("videoPlayer");
-
-    if (!players[type]) return;
-
-    iframe.src = players[type];
-
-    localStorage.setItem(storageKey, type);
-
-    document.getElementById("toonButton").classList.toggle(
-        "active", type === "toon"
-    );
-
-    document.getElementById("filemoonButton").classList.toggle(
-        "active", type === "filemoon"
-    );
-}
-
-function continueWatching() {
-
-    const savedPlayer = localStorage.getItem(storageKey) || "toon";
-
-    changePlayer(savedPlayer);
-
-    document.getElementById("vizionare").scrollIntoView({
-        behavior: "smooth"
-    });
-}
-
-// Încarcă ultimul player ales
-
-const savedPlayer = localStorage.getItem(storageKey) || "toon";
-
-changePlayer(savedPlayer);
-
-</script>
 
 </body>
 </html>
