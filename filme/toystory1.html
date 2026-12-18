@@ -1,10 +1,9 @@
-```html
 <!DOCTYPE html>
 <html lang="ro">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Toy Story (1995) | Desene Faine</title>
+<title>Toy Story (1995) | PIXAR EDITION</title>
 
 <style>
 * {
@@ -14,22 +13,45 @@
 }
 
 body {
-  background: #080808;
+  background: radial-gradient(circle at top, #123b68, #071426 55%, #030811);
   color: white;
   font-family: Arial, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "✦       ★          ✧       ✦       ★";
+  position: fixed;
+  inset: 0;
+  color: rgba(255,215,100,.35);
+  font-size: 30px;
+  letter-spacing: 35px;
+  line-height: 100px;
+  white-space: pre-wrap;
+  pointer-events: none;
+  animation: stars 12s linear infinite;
+  z-index: -1;
+}
+
+@keyframes stars {
+  from { transform: translateY(-100px); }
+  to { transform: translateY(100vh); }
 }
 
 header {
-  background: #111;
+  background: rgba(3,12,25,.9);
   padding: 22px 6%;
-  border-bottom: 1px solid #292929;
+  border-bottom: 2px solid #e8bd54;
+  box-shadow: 0 3px 25px rgba(0,190,255,.2);
 }
 
 header a {
-  color: #e50914;
+  color: #ffd76a;
   text-decoration: none;
-  font-size: 24px;
-  font-weight: bold;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 2px;
 }
 
 .container {
@@ -39,19 +61,46 @@ header a {
 }
 
 .back {
-  color: #bbb;
+  color: #8ddfff;
   text-decoration: none;
   display: inline-block;
   margin-bottom: 25px;
+  transition: .3s;
+}
+
+.back:hover {
+  color: #ffd76a;
+}
+
+.brand {
+  text-align: center;
+  margin: 10px 0 30px;
+}
+
+.brand h2 {
+  font-size: 52px;
+  font-weight: 900;
+  letter-spacing: 8px;
+  color: #fff;
+  text-shadow: 0 0 12px #00bfff, 0 0 30px #0077ff;
+}
+
+.brand p {
+  color: #ffd76a;
+  letter-spacing: 5px;
+  font-size: 12px;
+  margin-top: 8px;
 }
 
 h1 {
-  font-size: 34px;
+  font-size: 38px;
   margin-bottom: 8px;
+  color: #fff;
+  text-shadow: 0 0 15px rgba(0,180,255,.5);
 }
 
 .year {
-  color: #aaa;
+  color: #9bdfff;
   margin-bottom: 22px;
 }
 
@@ -59,9 +108,13 @@ h1 {
   width: 100%;
   aspect-ratio: 16 / 9;
   background: #000;
-  border-radius: 10px;
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 10px 35px rgba(0,0,0,.5);
+  border: 2px solid #36cfff;
+  box-shadow:
+    0 0 12px #00aaff,
+    0 0 30px rgba(0,170,255,.5),
+    0 15px 40px rgba(0,0,0,.6);
 }
 
 iframe {
@@ -71,21 +124,49 @@ iframe {
 }
 
 .description {
-  margin-top: 25px;
-  padding: 22px;
-  background: #151515;
-  border-radius: 8px;
-  line-height: 1.6;
-  color: #ccc;
+  margin-top: 30px;
+  padding: 25px;
+  background: linear-gradient(135deg, rgba(12,40,70,.95), rgba(8,22,42,.95));
+  border: 1px solid rgba(255,215,100,.5);
+  border-radius: 12px;
+  line-height: 1.7;
+  color: #d6eaff;
+  box-shadow: 0 5px 25px rgba(0,0,0,.3);
 }
 
 .description h2 {
-  color: white;
-  margin-bottom: 10px;
+  color: #ffd76a;
+  margin-bottom: 12px;
+}
+
+.info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.info span {
+  background: rgba(0,170,255,.13);
+  border: 1px solid rgba(0,190,255,.4);
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  color: #bceaff;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #ffd76a;
+  font-size: 12px;
+  letter-spacing: 3px;
+  opacity: .8;
 }
 
 @media(max-width:600px) {
-  h1 { font-size: 26px; }
+  h1 { font-size: 28px; }
+  .brand h2 { font-size: 38px; }
   .container { width: 94%; }
 }
 </style>
@@ -99,10 +180,15 @@ iframe {
 
 <main class="container">
 
-  <a class="back" href="../index.html">← Înapoi la pagina principală</a>
+  <a class="back" href="../index.html#filme">← Înapoi la filme</a>
+
+  <div class="brand">
+    <h2>PIXAR</h2>
+    <p>ANIMATION STUDIOS · MOVIE EDITION</p>
+  </div>
 
   <h1>Toy Story</h1>
-  <p class="year">1995 · Film de animație</p>
+  <p class="year">1995 · Animație · Aventură · Comedie</p>
 
   <div class="video-container">
     <iframe
@@ -119,10 +205,21 @@ iframe {
       atunci când apare Buzz Lightyear, o nouă jucărie spectaculoasă.
       Împreună, cei doi pornesc într-o aventură neașteptată.
     </p>
+
+    <div class="info">
+      <span>🎬 Anul: 1995</span>
+      <span>🏢 Pixar</span>
+      <span>🎨 Animație</span>
+      <span>⭐ Aventură</span>
+      <span>⏱️ 81 minute</span>
+    </div>
   </div>
 
 </main>
 
+<footer>
+  PIXAR EDITION · DESENE FAINE
+</footer>
+
 </body>
 </html>
-```
