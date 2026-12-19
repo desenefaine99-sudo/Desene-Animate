@@ -1,693 +1,1077 @@
 <!DOCTYPE html>
-
 <html lang="ro">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b16">
+
 <title>Hotel Transylvania (2012) | DeseneAnimate+</title>
 
 <style>
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    background: #080808;
+    background: radial-gradient(circle at top, #281333, #100b16 70%);
     color: white;
     font-family: Arial, sans-serif;
+    overflow-x: hidden;
 }
 
 header {
-    height: 75px;
-    display: flex;
-    align-items: center;
-    padding: 0 6%;
-    background: #080808;
+    position: relative;
+    z-index: 10;
+    padding: 22px 5%;
+    background: #100b16;
+    border-bottom: 2px solid #ff7900;
+    box-shadow: 0 3px 20px rgba(255,121,0,.2);
 }
 
-.logo {
-    color: #e50914;
+header a {
+    color: #ff8c22;
     font-size: 27px;
     font-weight: bold;
     text-decoration: none;
-}
-
-.back {
-    margin-left: auto;
-    color: white;
-    text-decoration: none;
-}
-
-.back:hover {
-    color: #e50914;
+    text-shadow: 0 0 12px rgba(255,121,0,.5);
 }
 
 .hero {
-    min-height: 570px;
-    padding: 100px 7%;
+    min-height: 590px;
+    padding: 90px 7%;
     display: flex;
     align-items: center;
+    position: relative;
     background:
-        linear-gradient(90deg, #080808 5%, rgba(8,8,8,.85) 45%, rgba(8,8,8,.2)),
-        linear-gradient(0deg, #080808, transparent 45%),
-        url("postere/hotel.jpg") center/cover no-repeat;
+        linear-gradient(90deg, #100b16 5%, rgba(16,11,22,.88) 45%, transparent),
+        linear-gradient(0deg, #100b16, transparent 65%),
+        url("../postere/hotel.jpg") center 30% / cover no-repeat;
+    animation: fadeIn 1s ease;
 }
 
 .hero-content {
-    max-width: 650px;
+    max-width: 680px;
+    animation: slideUp .8s ease;
 }
 
 .label {
-    color: #e50914;
+    color: #ff7900;
+    font-size: 13px;
     font-weight: bold;
-    letter-spacing: 3px;
-    margin-bottom: 15px;
+    letter-spacing: 4px;
 }
 
-h1 {
-    font-size: clamp(38px, 6vw, 65px);
-    margin-bottom: 20px;
+.hero h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    margin: 18px 0;
+    color: #ff9a32;
+    text-shadow: 0 0 15px #ff7900, 0 0 30px #a43d00;
+    animation: titleGlow 3s infinite;
 }
 
-.hero-info {
-    color: #ccc;
-    margin-bottom: 20px;
+.metadata {
+    color: #c58be0;
     font-size: 15px;
+    margin: 20px 0;
 }
 
-.hero p {
-    line-height: 1.8;
+.description {
     color: #eee;
-    font-size: 17px;
+    font-size: 16px;
+    line-height: 1.8;
 }
 
 .buttons {
     display: flex;
     gap: 12px;
-    margin-top: 28px;
     flex-wrap: wrap;
+    margin-top: 25px;
 }
 
-.btn {
-    padding: 13px 25px;
+.button {
+    display: inline-block;
+    padding: 14px 24px;
     border-radius: 5px;
+    background: #ff7900;
+    color: white;
     text-decoration: none;
     font-weight: bold;
-    background: #e50914;
-    color: white;
+    transition: .3s;
+    box-shadow: 0 0 12px rgba(255,121,0,.25);
 }
 
-.btn.secondary {
-    background: #333;
+.button:hover {
+    background: #ff9a32;
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(255,121,0,.5);
 }
 
-.btn:hover {
-    opacity: .8;
+.button.secondary {
+    background: #512c59;
+    border: 1px solid #75432b;
 }
 
-.container {
-    padding: 45px 7%;
+.button.secondary:hover {
+    background: #704078;
 }
 
-.section-title {
+.content {
+    max-width: 1200px;
+    margin: 45px auto;
+    padding: 0 30px;
+}
+
+section {
+    scroll-margin-top: 25px;
+}
+
+h2 {
+    color: #ff9a32;
     font-size: 27px;
-    margin-bottom: 22px;
-    border-left: 4px solid #e50914;
-    padding-left: 13px;
+    margin-bottom: 25px;
+    padding-left: 14px;
+    border-left: 4px solid #ff7900;
+    text-shadow: 0 0 12px rgba(255,121,0,.25);
 }
 
-.description {
-    color: #ccc;
+.section {
+    margin-bottom: 65px;
+}
+
+.about-text {
+    color: #ddd;
     line-height: 1.9;
-    font-size: 16px;
-    max-width: 1100px;
+    font-size: 15px;
+    margin-bottom: 20px;
 }
 
-.description p {
-    margin-bottom: 17px;
-}
-
-.info-grid {
+.info-section {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 15px;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    padding: 25px;
+    background: linear-gradient(135deg, #25152e, #15101c);
+    border: 1px solid #75432b;
+    border-radius: 10px;
 }
 
-.info-card {
-    background: #171717;
-    padding: 20px;
-    border-radius: 9px;
-    border: 1px solid #292929;
+.info-description {
+    color: #ddd;
+    line-height: 1.9;
+    font-size: 15px;
 }
 
-.info-card h3 {
-    color: #e50914;
+.info-list p {
+    color: #ccc;
+    margin: 0 0 18px;
     font-size: 14px;
-    margin-bottom: 9px;
-}
-
-.info-card p {
-    color: #eee;
     line-height: 1.6;
 }
 
-.cast-grid {
+.info-list strong {
+    color: #ff9a32;
+}
+
+.details {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 13px;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 15px;
+    margin: 25px 0;
 }
 
-.cast-card {
-    background: #171717;
+.details > div {
+    padding: 20px;
+    background: linear-gradient(135deg, #25152e, #17101e);
+    border: 1px solid #75432b;
     border-radius: 8px;
-    padding: 16px;
-    border-left: 3px solid #e50914;
+    transition: .3s;
 }
 
-.cast-card strong {
+.details > div:hover {
+    border-color: #ff7900;
+    transform: translateY(-3px);
+    box-shadow: 0 0 15px rgba(255,121,0,.2);
+}
+
+.details strong {
     display: block;
-    margin-bottom: 6px;
+    color: #ff9a32;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
 }
 
-.cast-card span {
-    color: #aaa;
+.details p {
+    color: #eee;
     font-size: 14px;
+    line-height: 1.6;
 }
 
-.video-box {
-    width: 100%;
-    max-width: 1100px;
-    margin: auto;
-    aspect-ratio: 16 / 9;
-    background: #151515;
-    border-radius: 10px;
-    overflow: hidden;
+.player-section {
+    margin-bottom: 70px;
 }
 
-.video-box iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-}
-
-.player-options {
+.player-buttons {
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
-    margin: 0 auto 15px;
-    max-width: 1100px;
-}
-.player-btn {
-    padding: 12px 23px;
-    background: #222;
-    border: 1px solid #444;
-    color: #fff;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: bold;
-    transition: .25s;
-}
-.player-btn:hover { background: #383838; transform: translateY(-2px); }
-.player-btn.active { background: #e50914; border-color: #e50914; }
-.video-box iframe { opacity: 1; transition: opacity .25s ease; }
-.player-status {
-    max-width: 1100px;
-    margin: 12px auto 0;
-    color: #aaa;
-    font-size: 13px;
-}
-.continue-box {
-    max-width: 1100px;
-    margin: 18px auto 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    flex-wrap: wrap;
-    padding: 17px;
-    background: #1c1c1c;
-    border-radius: 9px;
-    border-left: 4px solid #e50914;
-}
-.continue-text { color: #ccc; font-size: 14px; line-height: 1.6; }
-.continue-text strong { color: #fff; font-size: 16px; }
-.continue-btn {
-    background: #e50914;
-    border: none;
-    color: white;
-    padding: 12px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
-}
-.continue-btn:hover { background: #ff2631; }
-@media(max-width: 650px) {
-    .player-btn { flex: 1; padding: 11px 10px; }
+    margin-bottom: 18px;
 }
 
-.note {
-    color: #999;
+.player-btn {
+    padding: 13px 25px;
+    background: #25152e;
+    color: white;
+    border: 2px solid #75432b;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.player-btn.active {
+    background: #ff7900;
+    border-color: #ff7900;
+    box-shadow: 0 0 15px rgba(255,121,0,.4);
+}
+
+.continue-btn {
+    display: inline-block;
+    padding: 12px 22px;
+    margin-bottom: 20px;
+    background: #512c59;
+    color: white;
+    border: 1px solid #75432b;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.continue-btn:hover {
+    background: #704078;
+    transform: translateY(-2px);
+}
+
+.player {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    background: #000;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 2px solid #ff7900;
+    box-shadow: 0 0 18px rgba(255,121,0,.5),
+                0 0 35px rgba(255,121,0,.2);
+    animation: playerAppear .5s ease;
+}
+
+.player iframe {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    border: 0;
+}
+
+.player-info {
+    color: #c58be0;
     font-size: 13px;
-    line-height: 1.7;
-    margin-top: 20px;
+    margin-top: 14px;
+}
+
+.cast-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 20px 0 35px;
+}
+
+.cast-list div {
+    background: linear-gradient(110deg, #25152e, #17101e);
+    border-left: 3px solid #ff7900;
+    padding: 17px;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    transition: .3s;
+}
+
+.cast-list div:hover {
+    border-left-color: #c58be0;
+    transform: translateY(-3px);
+}
+
+.cast-list span {
+    color: #c58be0;
+    font-size: 13px;
+}
+
+.cast-list strong {
+    color: white;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 13px 22px;
+    color: white;
+    background: #512c59;
+    border: 1px solid #75432b;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.back:hover {
+    background: #ff7900;
+    border-color: #ff7900;
+    transform: translateY(-3px);
 }
 
 footer {
     text-align: center;
-    padding: 30px;
-    background: #111;
-    color: #888;
-    font-size: 13px;
+    padding: 35px;
+    color: #ff9a32;
+    border-top: 1px solid #75432b;
+    background: #100b16;
+    margin-top: 60px;
+    letter-spacing: 2px;
+    font-size: 12px;
 }
 
-@media(max-width: 650px) {
+.pumpkin {
+    position: fixed;
+    font-size: 30px;
+    opacity: .13;
+    pointer-events: none;
+    z-index: -1;
+    animation: float 5s ease-in-out infinite;
+}
+
+.pumpkin.one {
+    top: 20%;
+    left: 3%;
+}
+
+.pumpkin.two {
+    top: 65%;
+    right: 4%;
+    animation-delay: 2s;
+}
+
+.bat {
+    position: fixed;
+    top: 40%;
+    right: 8%;
+    font-size: 28px;
+    opacity: .13;
+    pointer-events: none;
+    z-index: -1;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes playerAppear {
+    from {
+        opacity: .5;
+        transform: scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes titleGlow {
+    0%, 100% {
+        text-shadow: 0 0 12px #ff7900, 0 0 25px #a43d00;
+    }
+    50% {
+        text-shadow: 0 0 22px #ff9a32, 0 0 40px #ff4500;
+    }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-17px); }
+}
+
+@media(max-width: 700px) {
     .hero {
-        min-height: 520px;
-        padding: 70px 6%;
+        min-height: 480px;
+        padding: 70px 7%;
+        background-position: 60% center;
     }
 
-    .container {
-        padding: 35px 6%;
+    .hero h1 {
+        font-size: 40px;
     }
 
-    header {
-        padding: 0 5%;
+    .hero .description {
+        font-size: 14px;
     }
 
-    .logo {
-        font-size: 22px;
+    .content {
+        padding: 0 17px;
+    }
+
+    .info-section {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .button {
+        text-align: center;
+    }
+
+    .player-btn {
+        padding: 12px 19px;
+    }
+
+    .cast-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
     }
 }
 </style>
-
 </head>
 
 <body>
 
+<div class="pumpkin one">🎃</div>
+<div class="pumpkin two">🎃</div>
+<div class="bat">🦇</div>
+
 <header>
-    <a href="index.html" class="logo">DeseneAnimate+</a>
-    <a href="index.html" class="back">← Înapoi</a>
+    <a href="../index.html">DeseneAnimate+</a>
 </header>
 
+<!-- PREZENTAREA FILMULUI -->
+
 <section class="hero">
+
     <div class="hero-content">
-        <div class="label">FILM DE ANIMAȚIE</div>
+
+        <div class="label">🎃 HALLOWEEN SPECIAL</div>
+
         <h1>Hotel Transylvania</h1>
 
-    <div class="hero-info">
-        2012 • 91 minute • Animație • Comedie • Aventură
-    </div>
-
-    <p>
-        Într-un hotel ascuns de lumea oamenilor, Dracula își adună
-        prietenii monștri pentru a sărbători ziua de naștere a fiicei
-        sale, Mavis. Totul se schimbă atunci când un tânăr om ajunge
-        din greșeală la hotel!
-    </p>
-
-    <div class="buttons">
-        <a href="#vizionare" class="btn">▶ Vizionare</a>
-        <a href="#poveste" class="btn secondary">Mai multe informații</a>
-    </div>
-</div>
-
-</section>
-
-<section class="container" id="poveste">
-    <h2 class="section-title">Despre film</h2>
-
-<div class="description">
-    <p>
-        Hotel Transylvania este o animație plină de umor și aventură,
-        care ne prezintă o lume în care monștrii legendari au propriul
-        lor refugiu. Hotelul Transylvania, deținut de contele Dracula,
-        este un loc spectaculos în care vampirii, vârcolacii, mumiile
-        și alte creaturi fantastice se pot bucura de liniște, departe
-        de oameni.
-    </p>
-
-    <p>
-        Dracula a construit acest hotel pentru a-și proteja fiica,
-        Mavis, de pericolele lumii oamenilor. Pentru el, siguranța
-        acesteia este cea mai importantă, iar regulile hotelului sunt
-        foarte stricte: oamenii nu au voie să intre.
-    </p>
-
-    <p>
-        Cu ocazia împlinirii vârstei de 118 ani a lui Mavis, Dracula
-        organizează o petrecere impresionantă și își invită cei mai
-        apropiați prieteni. Printre oaspeți se numără Frankenstein
-        și soția sa, Eunice, vârcolacul Wayne și familia lui,
-        Omul Invizibil Griffin și Mumia Murray.
-    </p>
-
-    <p>
-        Mavis este nerăbdătoare să descopere lumea din afara hotelului.
-        Ea visează să călătorească și să cunoască oameni, însă Dracula
-        încearcă să o convingă că lumea exterioară este periculoasă.
-        Diferența dintre dorința lui Mavis și grija exagerată a
-        tatălui său creează numeroase situații amuzante.
-    </p>
-
-    <p>
-        Situația se complică atunci când Jonathan, un tânăr călător,
-        ajunge din întâmplare la hotel. Apariția lui îi surprinde pe
-        toți monștrii, iar Dracula trebuie să găsească rapid o
-        soluție pentru a păstra secretul existenței hotelului.
-    </p>
-
-    <p>
-        Jonathan este fascinat de locul neobișnuit și de locuitorii
-        săi, iar întâlnirea cu Mavis devine începutul unei legături
-        speciale. Dracula încearcă să controleze situația, însă
-        lucrurile nu merg deloc conform planului.
-    </p>
-
-    <p>
-        Pe parcursul filmului, personajele descoperă că diferențele
-        dintre oameni și monștri nu sunt atât de importante pe cât
-        credeau. Povestea vorbește despre familie, prietenie,
-        încredere și curajul de a descoperi lumea.
-    </p>
-
-    <p>
-        Hotel Transylvania combină personaje clasice din poveștile
-        cu monștri cu un stil modern de animație, multă comedie și
-        momente emoționante. Este o aventură potrivită pentru întreaga
-        familie.
-    </p>
-</div>
-
-</section>
-
-<!-- PLAYERUL FILMULUI – ÎNAINTE DE INFORMAȚIILE GENERALE -->
-
-<section class="container" id="vizionare">
-    <h2 class="section-title">Vizionare – Hotel Transylvania (2012)</h2>
-
-    <div class="player-options">
-        <button class="player-btn active" id="canvaBtn" onclick="changePlayer('canva')">ToonPlay</button>
-        <button class="player-btn" id="filemoonBtn" onclick="changePlayer('filemoon')">FILEMOON</button>
-    </div>
-
-    <div class="video-box">
-        <iframe id="videoFrame"
-            src="https://www.canva.com/design/DAHaikTHkQA/A9E-HD3jB1R3oNl5fsOYjw/watch?embed"
-            allowfullscreen allow="fullscreen" loading="eager"
-            title="Hotel Transylvania (2012)"></iframe>
-    </div>
-
-    <div class="player-status" id="playerStatus">Player activ: Canva</div>
-
-    <div class="continue-box">
-        <div class="continue-text">
-            <strong>Continuă vizionarea</strong><br>
-            Revino rapid la secțiunea de vizionare.
+        <div class="metadata">
+            2012 · 91 minute · Animație · Comedie · Aventură
         </div>
-        <button class="continue-btn" onclick="continueWatching()">▶ Continuă</button>
-    </div>
-</section>
 
-<section class="container">
-    <h2 class="section-title">Informații generale</h2>
+        <p class="description">
+            Dracula își deschide porțile hotelului său pentru
+            cei mai cunoscuți monștri din lume, cu ocazia
+            aniversării fiicei sale, Mavis. Totul pare perfect
+            până când un tânăr om ajunge din greșeală în hotel
+            și îi dă peste cap planurile contelui.
+        </p>
 
-<div class="info-grid">
-    <div class="info-card">
-        <h3>TITLU ORIGINAL</h3>
-        <p>Hotel Transylvania</p>
-    </div>
+        <div class="buttons">
 
-    <div class="info-card">
-        <h3>TITLU ÎN ROMÂNĂ</h3>
-        <p>Hotel Transilvania</p>
-    </div>
+            <a href="#vizionare" class="button">
+                ▶ Redă filmul
+            </a>
 
-    <div class="info-card">
-        <h3>ANUL LANSĂRII</h3>
-        <p>2012</p>
-    </div>
+            <a href="#despre" class="button secondary">
+                ℹ Mai multe informații
+            </a>
 
-    <div class="info-card">
-        <h3>PREMIERA INTERNAȚIONALĂ</h3>
-        <p>28 septembrie 2012</p>
-    </div>
+        </div>
 
-    <div class="info-card">
-        <h3>PREMIERA ÎN ROMÂNIA</h3>
-        <p>19 octombrie 2012</p>
     </div>
-
-    <div class="info-card">
-        <h3>DURATĂ</h3>
-        <p>91 de minute</p>
-    </div>
-
-    <div class="info-card">
-        <h3>ȚARA</h3>
-        <p>Statele Unite ale Americii</p>
-    </div>
-
-    <div class="info-card">
-        <h3>LIMBA ORIGINALĂ</h3>
-        <p>Engleză</p>
-    </div>
-
-    <div class="info-card">
-        <h3>FORMAT</h3>
-        <p>Animație 3D</p>
-    </div>
-
-    <div class="info-card">
-        <h3>GENURI</h3>
-        <p>Animație, Comedie, Aventură, Familie</p>
-    </div>
-
-    <div class="info-card">
-        <h3>CLASIFICARE</h3>
-        <p>PG</p>
-    </div>
-
-    <div class="info-card">
-        <h3>SERIA</h3>
-        <p>Hotel Transylvania – Filmul 1</p>
-    </div>
-</div>
 
 </section>
 
-<section class="container">
-    <h2 class="section-title">Regie și scenariu</h2>
+<main class="content">
 
-<div class="info-grid">
-    <div class="info-card">
-        <h3>REGIZOR</h3>
-        <p>Genndy Tartakovsky</p>
-    </div>
+    <!-- PLAYER VIDEO -->
 
-    <div class="info-card">
-        <h3>SCENARIU</h3>
-        <p>Peter Baynham și Robert Smigel</p>
-    </div>
+    <section class="player-section" id="vizionare">
 
-    <div class="info-card">
-        <h3>POVESTE</h3>
-        <p>Todd Durham, Dan Hageman și Kevin Hageman</p>
-    </div>
+        <h2>🎃 Vizionare – Hotel Transylvania (2012)</h2>
 
-    <div class="info-card">
-        <h3>PRODUCĂTOR</h3>
-        <p>Michelle Murdocca</p>
-    </div>
+        <div class="player-buttons">
 
-    <div class="info-card">
-        <h3>PRODUCĂTORI EXECUTIVI</h3>
-        <p>Adam Sandler, Robert Smigel și Allen Covert</p>
-    </div>
+            <button class="player-btn active" id="filemoonBtn">
+                ▶ FileMoon
+            </button>
 
-    <div class="info-card">
-        <h3>MUZICĂ</h3>
-        <p>Mark Mothersbaugh</p>
-    </div>
-</div>
+        </div>
 
-</section>
+        <button class="continue-btn" onclick="continueWatching()">
+            ▶ Continuă vizionarea
+        </button>
 
-<section class="container">
-    <h2 class="section-title">Studiouri și producție</h2>
+        <div class="player">
 
-<div class="info-grid">
-    <div class="info-card">
-        <h3>STUDIO DE ANIMAȚIE</h3>
-        <p>Sony Pictures Animation</p>
-    </div>
+            <iframe
+                id="videoPlayer"
+                src="https://bysejikuar.com/e/5mdw7jkkjpnp"
+                allowfullscreen
+                allow="fullscreen"
+                loading="lazy"
+                title="Hotel Transylvania (2012)">
+            </iframe>
 
-    <div class="info-card">
-        <h3>ANIMAȚIE ȘI EFECTE VIZUALE</h3>
-        <p>Sony Pictures Imageworks</p>
-    </div>
+        </div>
 
-    <div class="info-card">
-        <h3>PREZENTAT DE</h3>
-        <p>Columbia Pictures</p>
-    </div>
+        <p class="player-info">
+            Player disponibil: FileMoon.
+        </p>
 
-    <div class="info-card">
-        <h3>DISTRIBUITOR INTERNAȚIONAL</h3>
-        <p>Sony Pictures Releasing</p>
-    </div>
+    </section>
 
-    <div class="info-card">
-        <h3>DISTRIBUITOR ÎN ROMÂNIA</h3>
-        <p>InterComFilm Distribution</p>
-    </div>
-</div>
+    <!-- DESPRE FILM -->
 
-</section>
+    <section class="section" id="despre">
 
-<section class="container">
-    <h2 class="section-title">Distribuție vocală originală</h2>
+        <h2>Despre film</h2>
 
-<div class="cast-grid">
-    <div class="cast-card"><strong>Adam Sandler</strong><span>Contele Dracula</span></div>
-    <div class="cast-card"><strong>Andy Samberg</strong><span>Jonathan</span></div>
-    <div class="cast-card"><strong>Selena Gomez</strong><span>Mavis</span></div>
-    <div class="cast-card"><strong>Kevin James</strong><span>Frankenstein</span></div>
-    <div class="cast-card"><strong>Fran Drescher</strong><span>Eunice</span></div>
-    <div class="cast-card"><strong>Steve Buscemi</strong><span>Wayne</span></div>
-    <div class="cast-card"><strong>Molly Shannon</strong><span>Wanda</span></div>
-    <div class="cast-card"><strong>David Spade</strong><span>Griffin</span></div>
-    <div class="cast-card"><strong>CeeLo Green</strong><span>Murray</span></div>
-    <div class="cast-card"><strong>Jon Lovitz</strong><span>Quasimodo</span></div>
-    <div class="cast-card"><strong>Brian George</strong><span>Armura</span></div>
-    <div class="cast-card"><strong>Luenell</strong><span>Capetele micșorate</span></div>
-</div>
+        <div class="info-section">
 
-</section>
+            <div class="info-description">
 
-<section class="container">
-    <h2 class="section-title">Dublaj în limba română</h2>
+                <p>
+                    Hotel Transylvania este un film de animație
+                    lansat în 2012, produs de Sony Pictures Animation.
+                    Povestea prezintă un hotel special, construit
+                    de contele Dracula pentru a oferi monștrilor
+                    un loc sigur, departe de oameni.
+                </p>
 
-<div class="cast-grid">
-    <div class="cast-card">
-        <strong>Claudiu Bleonț</strong>
-        <span>Dracula</span>
-    </div>
+                <br>
 
-    <div class="cast-card">
-        <strong>Gabriel Spahiu</strong>
-        <span>Rol vocal – creditare de verificat</span>
-    </div>
+                <p>
+                    Dracula este proprietarul hotelului și tatăl
+                    lui Mavis. El încearcă să o protejeze de lumea
+                    oamenilor și face tot posibilul ca aceasta
+                    să nu ajungă în situații periculoase.
+                </p>
 
-    <div class="cast-card">
-        <strong>Anca Sigartău</strong>
-        <span>Rol vocal – creditare de verificat</span>
-    </div>
-</div>
+                <br>
 
-<p class="note">
-    Lista distribuției românești este parțială. Rolurile trebuie
-    confruntate cu genericul versiunii dublate înainte de publicare.
-</p>
+                <p>
+                    Pentru aniversarea lui Mavis, Dracula organizează
+                    o petrecere impresionantă și își invită prietenii:
+                    Frankenstein, Wayne, Murray, Griffin și multe
+                    alte creaturi fantastice.
+                </p>
 
-</section>
+                <br>
 
-<section class="container">
-    <h2 class="section-title">Personaje principale</h2>
+                <p>
+                    Mavis își dorește însă să descopere lumea
+                    din afara hotelului. Curiozitatea ei crește
+                    atunci când îl întâlnește pe Jonathan,
+                    un tânăr călător care ajunge accidental
+                    în hotelul monștrilor.
+                </p>
 
-<div class="info-grid">
-    <div class="info-card">
-        <h3>DRACULA</h3>
-        <p>Proprietarul hotelului și tatăl lui Mavis. Este protector, grijuliu și uneori exagerat de strict.</p>
-    </div>
+                <br>
 
-    <div class="info-card">
-        <h3>MAVIS</h3>
-        <p>Fiica lui Dracula. Este curioasă, curajoasă și își dorește să descopere lumea din afara hotelului.</p>
-    </div>
+                <p>
+                    Apariția lui Jonathan îl pune pe Dracula
+                    într-o situație dificilă. Acesta încearcă
+                    să ascundă faptul că un om a intrat în hotel,
+                    pentru a nu strica petrecerea și pentru
+                    a păstra secretul locului.
+                </p>
 
-    <div class="info-card">
-        <h3>JONATHAN</h3>
-        <p>Un tânăr călător care ajunge accidental la hotel și provoacă o mulțime de situații neașteptate.</p>
-    </div>
+                <br>
 
-    <div class="info-card">
-        <h3>FRANKENSTEIN</h3>
-        <p>Unul dintre cei mai buni prieteni ai lui Dracula și unul dintre invitații speciali ai hotelului.</p>
-    </div>
+                <p>
+                    Jonathan este fascinat de hotel și de
+                    locuitorii săi. Între el și Mavis se dezvoltă
+                    o prietenie care îl face pe Dracula să-și
+                    regândească regulile și temerile.
+                </p>
 
-    <div class="info-card">
-        <h3>WAYNE</h3>
-        <p>Un vârcolac și un prieten al lui Dracula, care vine la petrecere împreună cu familia sa.</p>
-    </div>
+                <br>
 
-    <div class="info-card">
-        <h3>MURRAY</h3>
-        <p>Mumia veselă și energică, unul dintre invitații petrecerii lui Mavis.</p>
-    </div>
-</div>
+                <p>
+                    Filmul combină umorul, aventura și personajele
+                    clasice din poveștile cu monștri cu o poveste
+                    despre familie, acceptare, prietenie și
+                    dorința de a descoperi lumea.
+                </p>
 
-</section>
+            </div>
 
-<section class="container">
-    <h2 class="section-title">Curiozități</h2>
+            <div class="info-list">
 
-<div class="description">
-    <p>• Filmul este regizat de Genndy Tartakovsky.</p>
-    <p>• Hotelul este un refugiu pentru monștrii din întreaga lume.</p>
-    <p>• Mavis împlinește 118 ani în poveste.</p>
-    <p>• Filmul combină personaje inspirate din poveștile clasice cu monștri cu umor modern.</p>
-    <p>• Este primul film din seria Hotel Transylvania.</p>
-</div>
+                <p>
+                    <strong>Titlu original:</strong><br>
+                    Hotel Transylvania
+                </p>
 
-</section>
+                <p>
+                    <strong>Titlu românesc:</strong><br>
+                    Hotel Transilvania
+                </p>
+
+                <p>
+                    <strong>Anul lansării:</strong><br>
+                    2012
+                </p>
+
+                <p>
+                    <strong>Durată:</strong><br>
+                    91 minute
+                </p>
+
+                <p>
+                    <strong>Gen:</strong><br>
+                    Animație, Comedie, Aventură, Familie
+                </p>
+
+                <p>
+                    <strong>Regizor:</strong><br>
+                    Genndy Tartakovsky
+                </p>
+
+                <p>
+                    <strong>Producție:</strong><br>
+                    Sony Pictures Animation
+                </p>
+
+                <p>
+                    <strong>Distribuție:</strong><br>
+                    Columbia Pictures
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- INFORMAȚII GENERALE -->
+
+    <section class="section">
+
+        <h2>Informații generale</h2>
+
+        <div class="details">
+
+            <div>
+                <strong>TITLU ORIGINAL</strong>
+                <p>Hotel Transylvania</p>
+            </div>
+
+            <div>
+                <strong>TITLU ROMÂNESC</strong>
+                <p>Hotel Transilvania</p>
+            </div>
+
+            <div>
+                <strong>ANUL LANSĂRII</strong>
+                <p>2012</p>
+            </div>
+
+            <div>
+                <strong>PREMIERA INTERNAȚIONALĂ</strong>
+                <p>28 septembrie 2012</p>
+            </div>
+
+            <div>
+                <strong>PREMIERA ÎN ROMÂNIA</strong>
+                <p>19 octombrie 2012</p>
+            </div>
+
+            <div>
+                <strong>DURATĂ</strong>
+                <p>91 de minute</p>
+            </div>
+
+            <div>
+                <strong>ȚARA</strong>
+                <p>Statele Unite ale Americii</p>
+            </div>
+
+            <div>
+                <strong>LIMBA ORIGINALĂ</strong>
+                <p>Engleză</p>
+            </div>
+
+            <div>
+                <strong>FORMAT</strong>
+                <p>Animație 3D</p>
+            </div>
+
+            <div>
+                <strong>GENURI</strong>
+                <p>Animație, Comedie, Aventură, Familie</p>
+            </div>
+
+            <div>
+                <strong>CLASIFICARE</strong>
+                <p>PG</p>
+            </div>
+
+            <div>
+                <strong>SERIA</strong>
+                <p>Hotel Transylvania – Filmul 1</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- REGIE ȘI SCENARIU -->
+
+    <section class="section">
+
+        <h2>Regie și scenariu</h2>
+
+        <div class="details">
+
+            <div>
+                <strong>REGIZOR</strong>
+                <p>Genndy Tartakovsky</p>
+            </div>
+
+            <div>
+                <strong>SCENARIU</strong>
+                <p>Peter Baynham și Robert Smigel</p>
+            </div>
+
+            <div>
+                <strong>POVESTE</strong>
+                <p>Todd Durham, Dan Hageman și Kevin Hageman</p>
+            </div>
+
+            <div>
+                <strong>PRODUCĂTOR</strong>
+                <p>Michelle Murdocca</p>
+            </div>
+
+            <div>
+                <strong>PRODUCĂTORI EXECUTIVI</strong>
+                <p>Adam Sandler, Robert Smigel și Allen Covert</p>
+            </div>
+
+            <div>
+                <strong>MUZICĂ</strong>
+                <p>Mark Mothersbaugh</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- STUDIORI -->
+
+    <section class="section">
+
+        <h2>Studiouri și producție</h2>
+
+        <div class="details">
+
+            <div>
+                <strong>STUDIO DE ANIMAȚIE</strong>
+                <p>Sony Pictures Animation</p>
+            </div>
+
+            <div>
+                <strong>ANIMAȚIE</strong>
+                <p>Sony Pictures Imageworks</p>
+            </div>
+
+            <div>
+                <strong>PREZENTAT DE</strong>
+                <p>Columbia Pictures</p>
+            </div>
+
+            <div>
+                <strong>DISTRIBUITOR</strong>
+                <p>Sony Pictures Releasing</p>
+            </div>
+
+            <div>
+                <strong>PRODUCȚIE</strong>
+                <p>Sony Pictures Animation</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- DISTRIBUȚIE VOCALĂ ORIGINALĂ -->
+
+    <section class="section">
+
+        <h2>Distribuție vocală originală</h2>
+
+        <div class="cast-list">
+
+            <div>
+                <span>Contele Dracula</span>
+                <strong>Adam Sandler</strong>
+            </div>
+
+            <div>
+                <span>Jonathan</span>
+                <strong>Andy Samberg</strong>
+            </div>
+
+            <div>
+                <span>Mavis</span>
+                <strong>Selena Gomez</strong>
+            </div>
+
+            <div>
+                <span>Frankenstein</span>
+                <strong>Kevin James</strong>
+            </div>
+
+            <div>
+                <span>Eunice</span>
+                <strong>Fran Drescher</strong>
+            </div>
+
+            <div>
+                <span>Wayne</span>
+                <strong>Steve Buscemi</strong>
+            </div>
+
+            <div>
+                <span>Wanda</span>
+                <strong>Molly Shannon</strong>
+            </div>
+
+            <div>
+                <span>Griffin</span>
+                <strong>David Spade</strong>
+            </div>
+
+            <div>
+                <span>Murray</span>
+                <strong>CeeLo Green</strong>
+            </div>
+
+            <div>
+                <span>Quasimodo</span>
+                <strong>Jon Lovitz</strong>
+            </div>
+
+            <div>
+                <span>Armura</span>
+                <strong>Brian George</strong>
+            </div>
+
+            <div>
+                <span>Capetele micșorate</span>
+                <strong>Luenell</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- DUBLAJ ROMÂNESC -->
+
+    <section class="section">
+
+        <h2>Dublaj în limba română</h2>
+
+        <div class="cast-list">
+
+            <div>
+                <span>Contele Dracula</span>
+                <strong>Claudiu Bleonț</strong>
+            </div>
+
+            <div>
+                <span>Mavis</span>
+                <strong>Anca Sigartău</strong>
+            </div>
+
+            <div>
+                <span>Alte roluri vocale</span>
+                <strong>Gabriel Spahiu</strong>
+            </div>
+
+        </div>
+
+        <p class="about-text">
+            Notă: distribuția vocală românească poate fi completată
+            pe măsură ce creditele dublajului sunt verificate.
+        </p>
+
+    </section>
+
+    <!-- PERSONAJE -->
+
+    <section class="section">
+
+        <h2>Personaje principale</h2>
+
+        <div class="details">
+
+            <div>
+                <strong>DRACULA</strong>
+                <p>
+                    Proprietarul hotelului și tatăl lui Mavis.
+                    Încearcă să-și protejeze fiica și să țină
+                    oamenii departe de hotel.
+                </p>
+            </div>
+
+            <div>
+                <strong>MAVIS</strong>
+                <p>
+                    Fiica lui Dracula. Este curioasă și își dorește
+                    să descopere lumea din afara hotelului.
+                </p>
+            </div>
+
+            <div>
+                <strong>JONATHAN</strong>
+                <p>
+                    Un tânăr călător care ajunge din întâmplare
+                    în hotel și schimbă planurile lui Dracula.
+                </p>
+            </div>
+
+            <div>
+                <strong>FRANKENSTEIN</strong>
+                <p>
+                    Unul dintre cei mai apropiați prieteni
+                    ai lui Dracula.
+                </p>
+            </div>
+
+            <div>
+                <strong>WAYNE</strong>
+                <p>
+                    Un vârcolac și unul dintre invitații
+                    petrecerii organizate de Dracula.
+                </p>
+            </div>
+
+            <div>
+                <strong>MURRAY</strong>
+                <p>
+                    O mumie veselă, prietenă cu Dracula
+                    și invitată la hotel.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CURIOZITĂȚI -->
+
+    <section class="section">
+
+        <h2>Curiozități despre film</h2>
+
+        <div class="details">
+
+            <div>
+                <strong>PRIMUL FILM</strong>
+                <p>
+                    Hotel Transylvania este primul film
+                    din seria cu același nume.
+                </p>
+            </div>
+
+            <div>
+                <strong>REGIZOR</strong>
+                <p>
+                    Filmul a fost regizat de Genndy Tartakovsky,
+                    cunoscut și pentru alte producții animate.
+                </p>
+            </div>
+
+            <div>
+                <strong>PERSONAJE CLASICE</strong>
+                <p>
+                    Povestea reunește personaje inspirate
+                    din universul monștrilor clasici.
+                </p>
+            </div>
+
+            <div>
+                <strong>CONTINUĂRI</strong>
+                <p>
+                    Succesul filmului a dus la apariția
+                    mai multor continuări.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ÎNAPOI LA FILME -->
+
+    <a href="../index.html#filme" class="back">
+        ← Înapoi la filme
+    </a>
+
+</main>
 
 <footer>
-    DeseneAnimate+ © 2026 | Materialele aparțin proprietarilor lor.
+    HALLOWEEN EDITION · DESENEANIMATE+
+    <br><br>
+    DeseneAnimate+ © 2026
+    <br>
+    Materialele aparțin proprietarilor lor.
 </footer>
+
 <script>
-const players = {
-    canva: "https://www.canva.com/design/DAHaikTHkQA/A9E-HD3jB1R3oNl5fsOYjw/watch?embed",
-    filemoon: "https://bysejikuar.com/e/5mdw7jkkjpnp"
-};
-
-function changePlayer(name) {
-    const frame = document.getElementById("videoFrame");
-    const status = document.getElementById("playerStatus");
-
-    if (!frame || !players[name]) return;
-
-    frame.src = players[name];
-
-    localStorage.setItem("hotelTransylvania2012Player", name);
-
-    status.textContent = "Player activ: " +
-        (name === "filemoon" ? "FileMoon" : "Canva");
-
-    document.getElementById("canvaBtn").classList.toggle(
-        "active", name === "canva"
-    );
-
-    document.getElementById("filemoonBtn").classList.toggle(
-        "active", name === "filemoon"
-    );
-}
-
 function continueWatching() {
     document.getElementById("vizionare").scrollIntoView({
         behavior: "smooth"
     });
 }
-
-window.addEventListener("DOMContentLoaded", function () {
-    const savedPlayer = localStorage.getItem(
-        "hotelTransylvania2012Player"
-    );
-
-    if (savedPlayer && players[savedPlayer]) {
-        changePlayer(savedPlayer);
-    }
-});
 </script>
+
+</body>
+</html>
