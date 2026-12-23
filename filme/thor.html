@@ -6,402 +6,215 @@
 <title>Thor (2011) | DeseneAnimate+</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    padding:20px;
+    background:radial-gradient(circle at top,#24090d,#080808 60%);
+    color:white;
+    font-family:Arial,sans-serif;
+    overflow-x:hidden;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: radial-gradient(circle at top, #26354d 0%, #101722 45%, #080b11 100%);
-    color: #fff;
-    overflow-x: hidden;
+header{
+    padding:15px;
+    text-align:left;
 }
 
-header {
-    background: rgba(5, 9, 16, 0.96);
-    padding: 20px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 2px solid #d6a84b;
-    box-shadow: 0 0 20px rgba(214,168,75,.25);
+header a{
+    color:#ddd;
+    text-decoration:none;
+    font-weight:bold;
 }
 
-.logo {
-    color: #e8bd62;
-    font-size: 25px;
-    font-weight: bold;
-    text-decoration: none;
-    text-shadow: 0 0 12px rgba(232,189,98,.5);
+header a:hover{color:#ed2939}
+
+.logo{
+    text-align:center;
+    margin:30px 0 5px;
+    font-size:42px;
+    font-weight:900;
+    letter-spacing:4px;
+    color:white;
+    text-shadow:0 0 15px #e62429;
+    animation:logoGlow 3s infinite alternate;
 }
 
-.back {
-    color: white;
-    text-decoration: none;
-    background: #26354d;
-    border: 1px solid #d6a84b;
-    padding: 10px 18px;
-    border-radius: 6px;
-    transition: .3s;
+.logo span{
+    background:#e62429;
+    padding:5px 12px;
 }
 
-.back:hover {
-    background: #d6a84b;
-    color: #111;
+.subtitle{
+    text-align:center;
+    color:#aaa;
+    letter-spacing:5px;
+    font-size:11px;
 }
 
-.hero {
-    min-height: 480px;
-    padding: 70px 8%;
-    display: flex;
-    align-items: center;
-    background:
-        linear-gradient(90deg, rgba(5,9,16,.98), rgba(5,9,16,.75), rgba(5,9,16,.3)),
-        url("../postere/thor-2011.jpg") center/cover no-repeat;
-    border-bottom: 2px solid #d6a84b;
+.container{
+    max-width:1000px;
+    margin:35px auto;
+    text-align:center;
 }
 
-.hero-content {
-    max-width: 650px;
+h1{
+    color:#eee;
+    font-size:29px;
+    text-shadow:0 0 12px #e62429;
 }
 
-.label {
-    color: #e8bd62;
-    letter-spacing: 4px;
-    font-size: 13px;
-    font-weight: bold;
+.description{
+    color:#ccc;
+    margin:20px auto 25px;
+    line-height:1.7;
 }
 
-h1 {
-    font-size: clamp(42px, 7vw, 75px);
-    margin: 18px 0;
-    color: #f5d58b;
-    text-shadow: 0 0 20px rgba(214,168,75,.5);
+.player{
+    position:relative;
+    width:100%;
+    padding-top:56.25%;
+    background:#000;
+    border-radius:12px;
+    overflow:hidden;
+    border:2px solid #e62429;
+    box-shadow:0 0 18px #e62429,0 0 35px #8b1015;
+    animation:playerGlow 3s infinite alternate;
 }
 
-.meta {
-    color: #d4d8df;
-    margin-bottom: 20px;
-    line-height: 1.8;
+.player iframe{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    border:0;
 }
 
-.description {
-    line-height: 1.8;
-    color: #e0e3e8;
-    font-size: 16px;
+.back{
+    display:inline-block;
+    margin-top:30px;
+    padding:12px 24px;
+    background:#e62429;
+    color:white;
+    text-decoration:none;
+    border-radius:7px;
+    font-weight:bold;
+    transition:.3s;
 }
 
-.buttons {
-    display: flex;
-    gap: 15px;
-    margin-top: 28px;
-    flex-wrap: wrap;
+.back:hover{
+    background:#a80f18;
+    box-shadow:0 0 18px #e62429;
 }
 
-.btn {
-    padding: 13px 23px;
-    border-radius: 5px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: .3s;
+.info{
+    margin-top:30px;
+    padding:22px;
+    text-align:left;
+    background:linear-gradient(135deg,#191919,#090909);
+    border:1px solid #8e171d;
+    border-radius:10px;
 }
 
-.btn-main {
-    background: linear-gradient(135deg, #d6a84b, #f3d58c);
-    color: #111;
+.info h2{color:#ed2939}
+.info p{color:#ccc;line-height:1.7}
+
+.particles{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
 }
 
-.btn-secondary {
-    border: 1px solid #d6a84b;
-    color: #f3d58c;
+.particles i{
+    position:absolute;
+    bottom:-10px;
+    width:3px;
+    height:3px;
+    background:#ed2939;
+    border-radius:50%;
+    box-shadow:0 0 8px #ed2939;
+    animation:rise 9s linear infinite;
 }
 
-.btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 0 18px rgba(214,168,75,.35);
+.particles i:nth-child(1){left:10%;animation-delay:0s}
+.particles i:nth-child(2){left:30%;animation-delay:2s}
+.particles i:nth-child(3){left:50%;animation-delay:4s}
+.particles i:nth-child(4){left:70%;animation-delay:1s}
+.particles i:nth-child(5){left:90%;animation-delay:3s}
+
+@keyframes rise{
+    from{transform:translateY(0);opacity:0}
+    20%{opacity:.7}
+    to{transform:translateY(-110vh);opacity:0}
 }
 
-.container {
-    width: 88%;
-    max-width: 1150px;
-    margin: 45px auto;
+@keyframes playerGlow{
+    from{box-shadow:0 0 12px #8b1015}
+    to{box-shadow:0 0 30px #e62429,0 0 45px #8b1015}
 }
 
-.section-title {
-    color: #f0ca78;
-    font-size: 27px;
-    margin-bottom: 22px;
-    border-left: 4px solid #d6a84b;
-    padding-left: 14px;
+@keyframes logoGlow{
+    from{text-shadow:0 0 8px #e62429}
+    to{text-shadow:0 0 25px #e62429,0 0 40px #a80f18}
 }
 
-.card {
-    background: linear-gradient(135deg, rgba(34,48,68,.9), rgba(13,20,31,.95));
-    border: 1px solid rgba(214,168,75,.35);
-    border-radius: 12px;
-    padding: 25px;
-    margin-bottom: 25px;
-    box-shadow: 0 5px 25px rgba(0,0,0,.25);
-}
-
-.card p {
-    color: #d9dce2;
-    line-height: 1.9;
-    margin-bottom: 12px;
-}
-
-.player {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border: 2px solid #d6a84b;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 0 25px rgba(214,168,75,.2);
-    background: #000;
-}
-
-.player iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-}
-
-.info-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 15px;
-}
-
-.info-item {
-    background: rgba(5,10,18,.65);
-    border: 1px solid rgba(214,168,75,.25);
-    padding: 17px;
-    border-radius: 8px;
-}
-
-.info-item strong {
-    display: block;
-    color: #e8bd62;
-    margin-bottom: 8px;
-}
-
-.info-item span {
-    color: #dce1e8;
-    line-height: 1.5;
-}
-
-.cast-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 15px;
-}
-
-.cast-item {
-    padding: 18px;
-    background: rgba(5,10,18,.65);
-    border: 1px solid rgba(214,168,75,.25);
-    border-radius: 8px;
-}
-
-.cast-item strong {
-    color: #f0ca78;
-    display: block;
-    margin-bottom: 7px;
-}
-
-.cast-item span {
-    color: #cbd2dc;
-}
-
-footer {
-    text-align: center;
-    padding: 28px 15px;
-    background: #070b12;
-    border-top: 1px solid #d6a84b;
-    color: #aeb7c4;
-    font-size: 13px;
-}
-
-@media(max-width: 600px) {
-    header {
-        padding: 17px 5%;
-    }
-
-    .hero {
-        padding: 55px 6%;
-        min-height: 440px;
-        background-position: 60% center;
-    }
-
-    .container {
-        width: 92%;
-    }
+@media(max-width:600px){
+    .logo{font-size:30px}
+    h1{font-size:24px}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <a href="../index.html" class="logo">DESENEANIMATE+</a>
-    <a href="../index.html#filme" class="back">← Înapoi la filme</a>
-</header>
-
-<section class="hero">
-    <div class="hero-content">
-        <div class="label">MARVEL CINEMATIC UNIVERSE</div>
-        <h1>THOR</h1>
-        <div class="meta">2011 • 115 minute • Acțiune • Aventură • Fantastic</div>
-
-        <p class="description">
-            Thor, prințul puternic al Asgardului, este pe cale să devină rege.
-            Însă aroganța sa declanșează un conflict care îl trimite pe Pământ,
-            unde trebuie să învețe ce înseamnă cu adevărat să fii demn de putere.
-        </p>
-
-        <div class="buttons">
-            <a href="#vizionare" class="btn btn-main">▶ Vizionare film</a>
-            <a href="#poveste" class="btn btn-secondary">Despre film</a>
-        </div>
-    </div>
-</section>
-
-<div class="container" id="poveste">
-    <h2 class="section-title">Despre film</h2>
-
-    <div class="card">
-        <p>
-            <strong>Thor</strong> este un film cu supereroi din 2011, produs
-            de Marvel Studios și bazat pe personajul Marvel cu același nume.
-        </p>
-
-        <p>
-            Thor este fiul lui Odin și moștenitorul tronului din Asgard.
-            În ziua în care urmează să fie încoronat, acesta încalcă ordinele
-            tatălui său și provoacă un conflict cu giganții de gheață.
-        </p>
-
-        <p>
-            Ca pedeapsă, Odin îl trimite pe Pământ și îi ia puterile.
-            Acolo, Thor o întâlnește pe Jane Foster și începe să înțeleagă
-            responsabilitatea și sacrificiul.
-        </p>
-
-        <p>
-            Între timp, Loki descoperă secrete despre originile sale și
-            încearcă să preia controlul asupra Asgardului.
-        </p>
-
-        <p>
-            Filmul introduce Asgardul în universul cinematografic Marvel
-            și contribuie la formarea poveștii care va duce la apariția
-            Răzbunătorilor.
-        </p>
-    </div>
+<div class="particles">
+    <i></i><i></i><i></i><i></i><i></i>
 </div>
 
-<div class="container" id="vizionare">
-    <h2 class="section-title">Vizionare – Thor (2011)</h2>
+<header>
+    <a href="../index.html">← Înapoi la DeseneAnimate+</a>
+</header>
+
+<div class="logo"><span>MARVEL</span></div>
+<div class="subtitle">CINEMATIC UNIVERSE</div>
+
+<main class="container">
+
+    <h1>Thor (2011)</h1>
+
+    <p class="description">
+        Thor, prințul Asgardului, este pe cale să devină rege.
+        După ce provoacă un conflict cu giganții de gheață,
+        Odin îl trimite pe Pământ și îi ia puterile.
+        Acolo, Thor trebuie să învețe ce înseamnă să fie
+        un adevărat erou și să-și câștige din nou demnitatea.
+    </p>
 
     <div class="player">
         <iframe
             src="https://bysejikuar.com/e/agdaqi91u4qt/thor-2011-film-online-video"
-            allowfullscreen
-            scrolling="no">
+            allowfullscreen>
         </iframe>
     </div>
-</div>
 
-<div class="container">
-    <h2 class="section-title">Informații despre film</h2>
-
-    <div class="card">
-        <div class="info-grid">
-            <div class="info-item"><strong>Titlu original</strong><span>Thor</span></div>
-            <div class="info-item"><strong>Titlu românesc</strong><span>Thor</span></div>
-            <div class="info-item"><strong>Anul lansării</strong><span>2011</span></div>
-            <div class="info-item"><strong>Data lansării SUA</strong><span>6 mai 2011</span></div>
-            <div class="info-item"><strong>Durată</strong><span>115 minute</span></div>
-            <div class="info-item"><strong>Țara</strong><span>Statele Unite ale Americii</span></div>
-            <div class="info-item"><strong>Limba originală</strong><span>Engleză</span></div>
-            <div class="info-item"><strong>Genuri</strong><span>Acțiune, Aventură, Fantastic</span></div>
-            <div class="info-item"><strong>Univers</strong><span>Marvel Cinematic Universe</span></div>
-            <div class="info-item"><strong>Faza MCU</strong><span>Faza întâi</span></div>
-            <div class="info-item"><strong>Clasificare</strong><span>PG-13</span></div>
-            <div class="info-item"><strong>Distribuitor</strong><span>Paramount Pictures</span></div>
-        </div>
+    <div class="info">
+        <h2>Despre film</h2>
+        <p><strong>An:</strong> 2011</p>
+        <p><strong>Univers:</strong> Marvel Cinematic Universe</p>
+        <p><strong>Faza MCU:</strong> Faza întâi</p>
+        <p><strong>Gen:</strong> Acțiune · Aventură · Fantastic</p>
+        <p><strong>Regizor:</strong> Kenneth Branagh</p>
+        <p><strong>Personaje principale:</strong> Thor, Loki, Jane Foster, Odin, Heimdall</p>
+        <p><strong>Actor principal:</strong> Chris Hemsworth</p>
+        <p><strong>Durată:</strong> 115 minute</p>
+        <p><strong>Studio:</strong> Marvel Studios</p>
     </div>
-</div>
 
-<div class="container">
-    <h2 class="section-title">Regie și scenariu</h2>
+    <a href="../index.html#filme" class="back">← Înapoi la filme</a>
 
-    <div class="card">
-        <div class="info-grid">
-            <div class="info-item"><strong>Regizor</strong><span>Kenneth Branagh</span></div>
-            <div class="info-item"><strong>Scenariu</strong><span>Ashley Edward Miller, Zack Stentz și Don Payne</span></div>
-            <div class="info-item"><strong>Poveste</strong><span>J. Michael Straczynski și Mark Protosevich</span></div>
-            <div class="info-item"><strong>Muzică</strong><span>Patrick Doyle</span></div>
-            <div class="info-item"><strong>Producător</strong><span>Kevin Feige</span></div>
-            <div class="info-item"><strong>Studio</strong><span>Marvel Studios</span></div>
-        </div>
-    </div>
-</div>
-
-<div class="container">
-    <h2 class="section-title">Distribuție – Personaje</h2>
-
-    <div class="card">
-        <div class="cast-grid">
-            <div class="cast-item"><strong>Chris Hemsworth</strong><span>Thor</span></div>
-            <div class="cast-item"><strong>Natalie Portman</strong><span>Jane Foster</span></div>
-            <div class="cast-item"><strong>Tom Hiddleston</strong><span>Loki</span></div>
-            <div class="cast-item"><strong>Anthony Hopkins</strong><span>Odin</span></div>
-            <div class="cast-item"><strong>Stellan Skarsgård</strong><span>Erik Selvig</span></div>
-            <div class="cast-item"><strong>Kat Dennings</strong><span>Darcy Lewis</span></div>
-            <div class="cast-item"><strong>Idris Elba</strong><span>Heimdall</span></div>
-            <div class="cast-item"><strong>Jaimie Alexander</strong><span>Sif</span></div>
-            <div class="cast-item"><strong>Colm Feore</strong><span>Laufey</span></div>
-            <div class="cast-item"><strong>Clark Gregg</strong><span>Agent Phil Coulson</span></div>
-            <div class="cast-item"><strong>Ray Stevenson</strong><span>Volstagg</span></div>
-            <div class="cast-item"><strong>Joshua Dallas</strong><span>Fandral</span></div>
-        </div>
-    </div>
-</div>
-
-<div class="container">
-    <h2 class="section-title">Personaje principale</h2>
-
-    <div class="card">
-        <div class="info-grid">
-            <div class="info-item"><strong>Thor</strong><span>Prințul Asgardului, trimis pe Pământ pentru a învăța responsabilitatea.</span></div>
-            <div class="info-item"><strong>Loki</strong><span>Fratele adoptiv al lui Thor, care ascunde ambiții și secrete.</span></div>
-            <div class="info-item"><strong>Jane Foster</strong><span>O cercetătoare care îl întâlnește pe Thor pe Pământ.</span></div>
-            <div class="info-item"><strong>Odin</strong><span>Regele Asgardului și tatăl lui Thor și Loki.</span></div>
-            <div class="info-item"><strong>Heimdall</strong><span>Gardianul podului Bifröst.</span></div>
-            <div class="info-item"><strong>Erik Selvig</strong><span>Un om de știință care o ajută pe Jane.</span></div>
-        </div>
-    </div>
-</div>
-
-<div class="container">
-    <h2 class="section-title">Curiozități MCU</h2>
-
-    <div class="card">
-        <p>⚡ Thor este al patrulea film lansat în Marvel Cinematic Universe.</p>
-        <p>⚡ Filmul prezintă pentru prima dată Asgardul în MCU.</p>
-        <p>⚡ Tom Hiddleston îl interpretează pe Loki, unul dintre cei mai cunoscuți antagoniști Marvel.</p>
-        <p>⚡ Hawkeye apare pentru scurt timp în film.</p>
-        <p>⚡ Povestea continuă în filmul The Avengers (2012).</p>
-        <p>⚡ Filmul face parte din Faza întâi a MCU.</p>
-    </div>
-</div>
-
-<footer>
-    DESENEANIMATE+ © 2026 | Materialele aparțin proprietarilor lor.
-</footer>
+</main>
 
 </body>
 </html>
