@@ -3,387 +3,512 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hotel Transylvania 2 | DeseneAnimate+</title>
+<title>Hotel Transylvania 2 | Halloween Edition | DeseneAnimate+</title>
 
 <style>
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
 }
 
 body {
-  background: #141414;
-  color: #fff;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  height: 70px;
-  padding: 0 5%;
-  display: flex;
-  align-items: center;
-  background: #080808;
-}
-
-.logo {
-  color: #e50914;
-  font-size: 27px;
-  font-weight: bold;
-  text-decoration: none;
-}
-
-.hero {
-  min-height: 500px;
-  padding: 80px 7%;
-  display: flex;
-  align-items: center;
-  background:
-    linear-gradient(to right, #141414 10%, rgba(20,20,20,.75) 55%, rgba(20,20,20,.2)),
-    linear-gradient(to top, #141414, transparent 45%),
-    url("postere/hotel2.jpg") center/cover no-repeat;
-  animation: fadeIn 1s ease;
-}
-
-.hero-content {
-  max-width: 650px;
-  animation: slideUp .8s ease;
-}
-
-.label {
-  color: #e50914;
-  font-weight: bold;
-  letter-spacing: 2px;
-  margin-bottom: 15px;
-}
-
-h1 {
-  font-size: 48px;
-  margin-bottom: 18px;
-}
-
-.meta {
-  color: #ccc;
-  margin-bottom: 20px;
-  line-height: 1.8;
-}
-
-.description {
-  color: #ddd;
-  font-size: 17px;
-  line-height: 1.7;
-  margin-bottom: 25px;
-}
-
-.button {
-  display: inline-block;
-  background: #e50914;
-  color: white;
-  padding: 13px 24px;
-  border-radius: 4px;
-  text-decoration: none;
-  font-weight: bold;
-  transition: .3s;
-  border: none;
-  cursor: pointer;
-}
-
-.button:hover {
-  background: #b20710;
-  transform: scale(1.05);
-}
-
-.section {
-  padding: 35px 7%;
-  animation: fadeIn 1s ease;
-}
-
-h2 {
-  font-size: 25px;
-  margin-bottom: 22px;
-}
-
-.player-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.player-btn {
-  padding: 12px 25px;
-  border: 2px solid #444;
-  background: #222;
-  color: white;
-  border-radius: 5px;
-  cursor: pointer;
-  font-weight: bold;
-  transition: .3s;
-}
-
-.player-btn:hover {
-  border-color: #e50914;
-  transform: translateY(-3px);
-}
-
-.player-btn.active {
-  background: #e50914;
-  border-color: #e50914;
-}
-
-.continue-btn {
-  display: inline-block;
-  padding: 12px 22px;
-  background: #333;
-  color: white;
-  border: 1px solid #555;
-  border-radius: 5px;
-  cursor: pointer;
-  font-weight: bold;
-  margin-bottom: 20px;
-  transition: .3s;
-}
-
-.continue-btn:hover {
-  background: #444;
-  transform: translateY(-2px);
-}
-
-.player {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #000;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 5px 25px rgba(0,0,0,.5);
-  animation: playerAppear .5s ease;
-}
-
-.player iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
-}
-
-.player-info {
-  color: #999;
-  font-size: 13px;
-  margin-top: 12px;
-}
-
-.details {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 25px;
-  color: #ccc;
-  line-height: 1.8;
-}
-
-.details strong {
-  color: #fff;
-}
-
-.back {
-  display: inline-block;
-  color: #ccc;
-  text-decoration: none;
-  margin-top: 25px;
-  transition: .3s;
-}
-
-.back:hover {
-  color: #e50914;
-}
-
-footer {
-  padding: 25px;
-  text-align: center;
-  color: #777;
-  background: #080808;
-  margin-top: 40px;
+    background: radial-gradient(circle at top, #281333, #100b16 65%);
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+    animation: fadeIn 1s ease;
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 0 0 10px #ff7900, 0 0 25px #ff4500;
+    }
+    50% {
+        text-shadow: 0 0 22px #ff9d32, 0 0 40px #ff4500;
+    }
 }
 
 @keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-@keyframes playerAppear {
-  from {
-    opacity: 0;
-    transform: scale(.97);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+header {
+    padding: 22px 5%;
+    background: #100b16;
+    border-bottom: 2px solid #ff7900;
+    box-shadow: 0 3px 25px rgba(255,100,0,.2);
+    position: relative;
+    z-index: 10;
 }
 
-@media (max-width: 600px) {
-  h1 {
-    font-size: 34px;
-  }
+header a {
+    color: #ff8c22;
+    font-size: 27px;
+    font-weight: bold;
+    text-decoration: none;
+}
 
-  .hero {
-    padding: 60px 6%;
-    min-height: 450px;
-  }
+.hero {
+    min-height: 570px;
+    padding: 90px 7%;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, #100b16 5%, rgba(16,11,22,.88) 45%, transparent 100%),
+        linear-gradient(0deg, #100b16, transparent 65%),
+        url("../postere/hotel2.jpg") center 30% / cover no-repeat;
+    animation: fadeIn 1s ease;
+}
 
-  .section {
-    padding: 30px 5%;
-  }
+.hero-content {
+    max-width: 650px;
+    animation: slideUp .8s ease;
+}
 
-  .player-buttons {
-    gap: 8px;
-  }
+.label {
+    color: #ff8c22;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
 
-  .player-btn {
-    padding: 11px 18px;
-  }
+.hero h1 {
+    font-size: clamp(40px, 6vw, 65px);
+    margin: 18px 0;
+    color: #ff9a32;
+    animation: glow 3s infinite;
+}
+
+.metadata {
+    color: #c58be0;
+    font-size: 15px;
+    margin: 20px 0;
+}
+
+.description {
+    color: #ddd;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.button {
+    display: inline-block;
+    padding: 14px 24px;
+    border-radius: 5px;
+    background: #ff7900;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.button:hover {
+    background: #ff9d32;
+    transform: translateY(-3px);
+}
+
+.button.secondary {
+    background: rgba(100,50,100,.7);
+    border: 1px solid #75432b;
+}
+
+.button.secondary:hover {
+    background: #512c59;
+}
+
+.content {
+    max-width: 1150px;
+    margin: 45px auto;
+    padding: 0 30px;
+}
+
+h2 {
+    font-size: 26px;
+    margin-bottom: 25px;
+    color: #ff9a32;
+}
+
+.player-section {
+    margin-bottom: 65px;
+}
+
+.player-box {
+    padding: 15px;
+    background: linear-gradient(135deg, #25152e, #15101c);
+    border: 2px solid #ff7900;
+    border-radius: 12px;
+    box-shadow: 0 0 15px #ff7900,
+                0 0 35px rgba(255,100,0,.3);
+    animation: slideUp .5s ease;
+}
+
+.player {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    background: #000;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.player iframe {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    border: 0;
+}
+
+.player-info {
+    color: #c58be0;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.continue-box {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 17px;
+    background: rgba(16,11,22,.8);
+    border-radius: 9px;
+    border-left: 4px solid #ff7900;
+    transition: .3s;
+}
+
+.continue-box:hover {
+    background: #25152e;
+}
+
+.continue-text {
+    color: #ccc;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.continue-text strong {
+    color: white;
+    font-size: 16px;
+}
+
+.continue-btn {
+    background: #ff7900;
+    border: none;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.continue-btn:hover {
+    background: #ff9d32;
+    transform: scale(1.04);
+}
+
+.info-section {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 50px;
+    padding: 25px;
+    background: linear-gradient(135deg, #25152e, #15101c);
+    border: 1px solid #75432b;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0,0,0,.3);
+}
+
+.info-description {
+    color: #ddd;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.info-list p {
+    color: #c58be0;
+    margin: 0 0 18px;
+    font-size: 14px;
+}
+
+.info-list strong {
+    color: #ff9a32;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 35px;
+    color: #ff9a32;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back:hover {
+    color: #ffd08a;
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    color: #b17a4e;
+    border-top: 1px solid #4b2b35;
+    margin-top: 60px;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.pumpkin {
+    position: fixed;
+    font-size: 30px;
+    opacity: .15;
+    pointer-events: none;
+    animation: float 5s ease-in-out infinite;
+    z-index: -1;
+}
+
+.pumpkin.one {
+    top: 20%;
+    left: 3%;
+}
+
+.pumpkin.two {
+    top: 65%;
+    right: 4%;
+    animation-delay: 2s;
+}
+
+@media(max-width: 700px) {
+    .hero {
+        min-height: 480px;
+        padding: 60px 7%;
+    }
+
+    .content {
+        padding: 0 17px;
+    }
+
+    .info-section {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .button {
+        text-align: center;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<div class="pumpkin one">🎃</div>
+<div class="pumpkin two">🦇</div>
+
 <header>
-  <a href="index.html" class="logo">DeseneAnimate+</a>
+    <a href="../index.html">DeseneAnimate+</a>
 </header>
 
 <section class="hero">
-  <div class="hero-content">
-    <div class="label">RECOMANDAREA NOASTRĂ</div>
 
-    <h1>Hotel Transylvania 2</h1>
+    <div class="hero-content">
 
-    <div class="meta">
-      2015 · Animație · Comedie · Familie · 89 min
+        <div class="label">🎃 HALLOWEEN SPECIAL</div>
+
+        <h1>Hotel Transylvania 2</h1>
+
+        <div class="metadata">
+            2015 · Animație · Comedie · Familie · 89 min
+        </div>
+
+        <p class="description">
+            Dracula este încântat de venirea pe lume a nepotului său, Dennis.
+            Dar există o problemă: băiețelul nu pare să aibă deloc trăsături
+            de vampir. Dracula pornește într-o aventură alături de prietenii
+            săi pentru a descoperi dacă Dennis are totuși sângele de monstru
+            al familiei.
+        </p>
+
+        <div class="buttons">
+            <a href="#vizionare" class="button">▶ Redă filmul</a>
+            <a href="#despre" class="button secondary">ℹ Mai multe informații</a>
+        </div>
+
     </div>
 
-    <p class="description">
-      Dracula este încântat de venirea pe lume a nepotului său, Dennis.
-      Dar există o problemă: băiețelul nu pare să aibă deloc trăsături
-      de vampir. Dracula pornește într-o aventură alături de prietenii
-      săi pentru a descoperi dacă Dennis are totuși sângele de monstru
-      al familiei.
-    </p>
-
-    <a href="#vizionare" class="button">▶ Vizionare</a>
-  </div>
 </section>
 
-<section class="section" id="vizionare">
+<main class="content">
 
-  <h2>Urmărește filmul</h2>
+    <section class="player-section" id="vizionare">
 
-  <div class="player-buttons">
-    <button class="player-btn active" id="canvaBtn" onclick="changePlayer('canva')">
-      ToonPlay
-    </button>
+        <h2>🎃 Vizionare</h2>
 
-    <button class="player-btn" id="filemoonBtn" onclick="changePlayer('filemoon')">
-      FILEMOON
-    </button>
-  </div>
+        <div class="player-box">
 
-  <button class="continue-btn" onclick="continueWatching()">
-    ▶ Continuă vizionarea
-  </button>
+            <div class="player">
 
-  <div class="player" id="playerBox">
-    <iframe
-      id="videoPlayer"
-      src="https://www.canva.com/design/DAHaoIYSA58/n-_HEfgp7NHLM_nae6RL-g/watch?embed"
-      allowfullscreen
-      loading="lazy">
-    </iframe>
-  </div>
+                <iframe
+                    id="videoPlayer"
+                    src="https://bysejikuar.com/e/m0s2g2pn01ui"
+                    allowfullscreen
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    loading="lazy"
+                    title="Hotel Transylvania 2">
+                </iframe>
 
-  <p class="player-info">
-    Alege playerul preferat pentru a urmări filmul.
-  </p>
+            </div>
 
-</section>
+            <p class="player-info">
+                ▶ Hotel Transylvania 2 · Player FileMoon
+            </p>
 
-<section class="section">
+            <div class="continue-box">
 
-  <h2>Despre film</h2>
+                <div class="continue-text">
+                    <strong>Continuă vizionarea</strong><br>
+                    Revino rapid la playerul filmului.
+                </div>
 
-  <div class="details">
-    <p><strong>Titlu:</strong><br>Hotel Transylvania 2</p>
+                <button class="continue-btn" onclick="continueWatching()">
+                    ▶ Continuă
+                </button>
 
-    <p><strong>Anul lansării:</strong><br>2015</p>
+            </div>
 
-    <p><strong>Regizor:</strong><br>Genndy Tartakovsky</p>
+        </div>
 
-    <p><strong>Studio:</strong><br>Sony Pictures Animation</p>
+    </section>
 
-    <p><strong>Gen:</strong><br>Animație, Comedie, Familie</p>
+    <section id="despre">
 
-    <p><strong>Durată:</strong><br>89 de minute</p>
-  </div>
+        <h2>Despre film</h2>
 
-  <a href="index.html" class="back">
-    ← Înapoi la pagina principală
-  </a>
+        <div class="info-section">
 
-</section>
+            <div>
+
+                <p class="info-description">
+                    Hotel Transylvania 2 este al doilea film din seria
+                    Hotel Transylvania, lansat în anul 2015.
+
+                    <br><br>
+
+                    Dracula este foarte fericit când fiica sa Mavis
+                    și Johnny au un băiețel pe nume Dennis. Totuși,
+                    bunicul începe să-și facă griji deoarece nepotul
+                    său nu pare să aibă puteri de vampir.
+
+                    <br><br>
+
+                    Pentru a descoperi adevărata natură a lui Dennis,
+                    Dracula pornește într-o aventură alături de
+                    prietenii săi monștri.
+
+                    <br><br>
+
+                    Filmul aduce mult umor, aventură și momente
+                    emoționante despre familie și acceptare.
+                </p>
+
+            </div>
+
+            <div class="info-list">
+
+                <p>
+                    <strong>Titlu:</strong><br>
+                    Hotel Transylvania 2
+                </p>
+
+                <p>
+                    <strong>Anul lansării:</strong><br>
+                    2015
+                </p>
+
+                <p>
+                    <strong>Durată:</strong><br>
+                    89 de minute
+                </p>
+
+                <p>
+                    <strong>Gen:</strong><br>
+                    Animație, Comedie, Familie
+                </p>
+
+                <p>
+                    <strong>Regizor:</strong><br>
+                    Genndy Tartakovsky
+                </p>
+
+                <p>
+                    <strong>Producție:</strong><br>
+                    Sony Pictures Animation
+                </p>
+
+                <p>
+                    <strong>Distribuție:</strong><br>
+                    Sony Pictures Releasing
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <a href="../index.html#filme" class="back">
+        ← Înapoi la toate filmele
+    </a>
+
+</main>
 
 <footer>
-  DeseneAnimate+ © 2026
+    HALLOWEEN EDITION · DESENEANIMATE+
 </footer>
 
 <script>
-const players = {
-  canva: "https://www.canva.com/design/DAHaoIYSA58/n-_HEfgp7NHLM_nae6RL-g/watch?embed",
-
-  filemoon: "https://bysejikuar.com/e/m0s2g2pn01ui"
-};
-
-const videoPlayer = document.getElementById("videoPlayer");
-const canvaBtn = document.getElementById("canvaBtn");
-const filemoonBtn = document.getElementById("filemoonBtn");
-
-let currentPlayer = localStorage.getItem("hotel2Player") || "canva";
-
-function changePlayer(player) {
-  if (!players[player]) return;
-
-  currentPlayer = player;
-
-  videoPlayer.src = players[player];
-
-  localStorage.setItem("hotel2Player", player);
-
-  canvaBtn.classList.toggle("active", player === "canva");
-  filemoonBtn.classList.toggle("active", player === "filemoon");
-}
-
 function continueWatching() {
-  document.getElementById("vizionare").scrollIntoView({
-    behavior: "smooth"
-  });
-
-  changePlayer(currentPlayer);
+    document.getElementById("vizionare").scrollIntoView({
+        behavior: "smooth"
+    });
 }
-
-// Restaurăm ultimul player selectat.
-changePlayer(currentPlayer);
 </script>
 
 </body>
