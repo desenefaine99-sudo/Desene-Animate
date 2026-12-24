@@ -3,90 +3,148 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mia și eu – Sezonul 3 Episodul 2</title>
+<title>Mia și Eu – S3E2: Sosirea elfilor insecte | DeseneAnimate+</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
 body {
-    margin: 0;
-    padding: 30px 15px;
-    background: linear-gradient(135deg, #071b2c, #102d46, #164c63);
+    background: #08080d;
     color: white;
     font-family: Arial, sans-serif;
-    text-align: center;
 }
 
-.container { max-width: 950px; margin: auto; }
+header {
+    padding: 20px 6%;
+    background: #111116;
+    border-bottom: 2px solid #e50914;
+}
 
-.logo {
-    color: #70eaff;
-    font-size: 42px;
+header a {
+    color: #e50914;
+    text-decoration: none;
+    font-size: 25px;
     font-weight: bold;
-    text-shadow: 0 0 15px #00cfff;
 }
 
-.subtitle {
-    color: #b8eaff;
-    margin-bottom: 30px;
-    letter-spacing: 3px;
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
 }
 
-h1 { font-size: 25px; color: #ffe58a; margin-bottom: 20px; }
+h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.info {
+    color: #aaa;
+    margin-bottom: 25px;
+}
 
 .player {
+    position: relative;
     width: 100%;
-    aspect-ratio: 16 / 9;
-    border: 3px solid #55dfff;
-    border-radius: 15px;
+    padding-top: 56.25%;
     overflow: hidden;
-    box-shadow: 0 0 25px #00bfff80;
+    border-radius: 12px;
+    background: #000;
+    box-shadow: 0 5px 25px #000;
 }
 
-.player iframe { width: 100%; height: 100%; border: 0; }
+.player iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
 
-.description {
-    margin-top: 25px;
-    padding: 22px;
-    background: #ffffff12;
-    border: 1px solid #55dfff55;
+.details {
+    margin-top: 30px;
+    padding: 25px;
+    background: #15151d;
     border-radius: 12px;
-    text-align: left;
     line-height: 1.7;
 }
 
-.description h2 { color: #ffe58a; margin-top: 0; }
+.details h2 {
+    color: #e50914;
+    margin-bottom: 12px;
+}
 
-.back {
-    display: inline-block;
+.episode-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
     margin-top: 25px;
-    padding: 12px 25px;
-    background: #16a9ce;
+}
+
+.episode-nav a {
+    background: #e50914;
     color: white;
+    padding: 12px 18px;
+    border-radius: 7px;
     text-decoration: none;
-    border-radius: 25px;
     font-weight: bold;
 }
 
-.back:hover { background: #087caa; }
+.episode-nav a:hover {
+    background: #ff3039;
+}
+
+footer {
+    text-align: center;
+    color: #888;
+    padding: 30px 15px;
+    margin-top: 40px;
+    border-top: 1px solid #292929;
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 25px;
+    }
+
+    .episode-nav {
+        flex-direction: column;
+    }
+
+    .episode-nav a {
+        text-align: center;
+    }
+}
 </style>
 </head>
 
 <body>
-<div class="container">
 
-    <div class="logo">MIA ȘI EU</div>
-    <div class="subtitle">SEZONUL 3 · EPISOADE</div>
+<header>
+    <a href="../../../index.html">DeseneAnimate+</a>
+</header>
 
-    <h1>EP. 2 – Sosirea elfilor insecte</h1>
+<main class="container">
+
+    <h1>🦄 Sosirea elfilor insecte</h1>
+    <p class="info">Mia și Eu · Sezonul 3 · Episodul 2</p>
 
     <div class="player">
-        <iframe src="https://bysejikuar.com/e/ba58y00eskwl"
-        allowfullscreen></iframe>
+        <iframe
+            src="https://bysejikuar.com/e/ba58y00eskwl"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
     </div>
 
-    <div class="description">
+    <section class="details">
         <h2>Despre episod</h2>
+
         <p>
             În Centopia apare o nouă amenințare: Dax și ajutoarele sale,
             Hoppers. Aceștia aduc o plantă malefică numită Vița Nopții,
@@ -94,10 +152,26 @@ h1 { font-size: 25px; color: #ffe58a; margin-bottom: 20px; }
             al Pantheei. Mia și prietenii ei trebuie să găsească o cale
             de a opri pericolul înainte ca întreaga Centopie să fie afectată.
         </p>
-    </div>
 
-    <a class="back" href="../meandmia.html">← Înapoi la Me and Mia</a>
+        <p style="margin-top: 12px;">
+            <strong>Serial:</strong> Mia și Eu<br>
+            <strong>Sezon:</strong> 3<br>
+            <strong>Episod:</strong> 2
+        </p>
+    </section>
 
-</div>
+    <nav class="episode-nav">
+        <a href="episod1.html">← Episodul anterior</a>
+        <a href="../index.html#sezonul3">← Înapoi la episoade</a>
+        <a href="../index.html">⌂ Înapoi la serial</a>
+        <a href="episod3.html">Episodul următor →</a>
+    </nav>
+
+</main>
+
+<footer>
+    DeseneAnimate+ · Mia și Eu
+</footer>
+
 </body>
 </html>
