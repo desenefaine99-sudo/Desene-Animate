@@ -1,10 +1,9 @@
-```html
 <!DOCTYPE html>
 <html lang="ro">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Un indiciu pentru Scooby-Doo | Scooby-Doo</title>
+<title>Un indiciu pentru Scooby-Doo | DeseneAnimate+</title>
 
 <style>
 * {
@@ -13,43 +12,53 @@
 
 body {
     margin: 0;
-    background: #101010;
+    background: #08080d;
     color: white;
     font-family: Arial, sans-serif;
 }
 
 header {
-    padding: 22px 5%;
-    background: linear-gradient(to bottom, #000, transparent);
+    padding: 20px 6%;
+    background: #111116;
+    border-bottom: 3px solid #e50914;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
-header a {
+.logo {
     color: #e50914;
-    text-decoration: none;
-    font-size: 22px;
+    font-size: 24px;
     font-weight: bold;
+    text-decoration: none;
+}
+
+header a:last-child {
+    color: white;
+    text-decoration: none;
+}
+
+header a:last-child:hover {
+    color: #e50914;
 }
 
 main {
-    max-width: 1200px;
+    max-width: 1100px;
     margin: 35px auto;
     padding: 0 20px;
 }
 
-.back {
-    color: #bbb;
-    text-decoration: none;
-    display: inline-block;
-    margin-bottom: 20px;
-}
-
 h1 {
-    font-size: 34px;
+    font-size: 30px;
+    text-align: center;
     margin-bottom: 10px;
 }
 
 .info {
     color: #aaa;
+    text-align: center;
     margin-bottom: 25px;
 }
 
@@ -59,33 +68,64 @@ h1 {
     background: #000;
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 5px 25px #000;
 }
 
-iframe {
+.player iframe {
     width: 100%;
     height: 100%;
     border: 0;
 }
 
 .description {
-    margin-top: 30px;
+    margin-top: 25px;
+    padding: 22px;
+    background: #15151d;
+    border-radius: 12px;
     line-height: 1.7;
     color: #ccc;
 }
 
-button {
-    background: #e50914;
-    color: white;
-    border: 0;
-    padding: 12px 20px;
-    border-radius: 6px;
-    cursor: pointer;
-    margin-top: 20px;
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
 }
 
-button:hover {
-    background: #b80710;
+.navigation a {
+    display: inline-block;
+    background: #e50914;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.navigation a:hover {
+    background: #ff3039;
+    transform: translateY(-2px);
+}
+
+footer {
+    margin-top: 45px;
+    padding: 20px;
+    background: #111116;
+    color: #888;
+    text-align: center;
+}
+
+@media(max-width: 500px) {
+    h1 {
+        font-size: 23px;
+    }
+
+    .navigation a {
+        width: 100%;
+        text-align: center;
+    }
 }
 </style>
 </head>
@@ -93,14 +133,17 @@ button:hover {
 <body>
 
 <header>
-    <a href="../../../index.html">🎬 Desene Animate</a>
+    <a class="logo" href="../../../index.html">DeseneAnimate+</a>
+    <a href="../index.html">← Înapoi la Scooby-Doo</a>
 </header>
 
 <main>
-    <a class="back" href="../index.html">← Înapoi la Scooby-Doo</a>
 
     <h1>Un indiciu pentru Scooby-Doo</h1>
-    <div class="info">Scooby-Doo, Where Are You! · Sezonul 1 · Episodul 2</div>
+
+    <div class="info">
+        Scooby-Doo, Where Are You! · Sezonul 1 · Episodul 2
+    </div>
 
     <div class="player">
         <iframe
@@ -115,11 +158,18 @@ button:hover {
         iar prietenii lor încearcă să descopere adevărul din spatele misterului.
     </div>
 
-    <button onclick="window.location.href='../index.html'">
-        Înapoi la episoade
-    </button>
+    <div class="navigation">
+        <a href="episod1.html">⏮ Episodul anterior</a>
+        <a href="../index.html">← Toate episoadele</a>
+        <a href="../../../index.html">⌂ Pagina principală</a>
+        <a href="episod3.html">Episodul următor ⏭</a>
+    </div>
+
 </main>
+
+<footer>
+    © DeseneAnimate+ · Scooby-Doo
+</footer>
 
 </body>
 </html>
-```
