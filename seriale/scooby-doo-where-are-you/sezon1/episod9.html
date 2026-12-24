@@ -1,139 +1,178 @@
-```html
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Scooby-Doo – Episodul 9: Culmea din culise</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Culmea din culise | Scooby-Doo</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-    body {
-      background: #080808;
-      color: white;
-      font-family: Arial, sans-serif;
-      min-height: 100vh;
-    }
+body {
+    margin: 0;
+    background: #08080d;
+    color: white;
+    font-family: Arial, sans-serif;
+}
 
-    header {
-      padding: 22px 6%;
-      background: #111;
-      border-bottom: 1px solid #292929;
-    }
+header {
+    padding: 20px 6%;
+    background: #111116;
+    border-bottom: 2px solid #e50914;
+}
 
-    header a {
-      color: #e50914;
-      text-decoration: none;
-      font-size: 24px;
-      font-weight: bold;
-    }
+header a {
+    color: #e50914;
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: bold;
+}
 
-    .container {
-      width: 88%;
-      max-width: 1200px;
-      margin: 35px auto;
-    }
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
 
-    .back {
-      display: inline-block;
-      color: #bbb;
-      text-decoration: none;
-      margin-bottom: 25px;
-    }
+.back {
+    color: #bbb;
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 20px;
+}
 
-    .back:hover {
-      color: white;
-    }
+.back:hover {
+    color: #e50914;
+}
 
+h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.info {
+    color: #999;
+    margin-bottom: 25px;
+}
+
+.player {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px #000;
+}
+
+iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.description {
+    margin-top: 30px;
+    padding: 22px;
+    background: #15151d;
+    border-radius: 10px;
+    line-height: 1.7;
+    color: #ccc;
+}
+
+.description h2 {
+    color: #e50914;
+    margin-bottom: 10px;
+    font-size: 21px;
+}
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.navigation a {
+    display: inline-block;
+    background: #e50914;
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.navigation a:hover {
+    background: #ff3039;
+}
+
+footer {
+    margin-top: 50px;
+    padding: 22px;
+    text-align: center;
+    background: #111116;
+    color: #777;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
     h1 {
-      font-size: 32px;
-      margin-bottom: 10px;
+        font-size: 27px;
     }
 
-    .episode-number {
-      color: #e50914;
-      font-weight: bold;
-      margin-bottom: 20px;
+    .navigation {
+        flex-direction: column;
     }
 
-    .video-container {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 10px 35px rgba(0,0,0,.5);
+    .navigation a {
+        text-align: center;
     }
-
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    .description {
-      margin-top: 25px;
-      background: #151515;
-      padding: 22px;
-      border-radius: 8px;
-      line-height: 1.6;
-      color: #ccc;
-    }
-
-    .description h2 {
-      color: white;
-      margin-bottom: 10px;
-      font-size: 21px;
-    }
-
-    @media (max-width: 600px) {
-      h1 {
-        font-size: 25px;
-      }
-
-      .container {
-        width: 94%;
-      }
-    }
-  </style>
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <a href="../../../index.html">DESENE FAINE</a>
-  </header>
+<header>
+    <a href="../../../index.html">🎬 Desene Animate+</a>
+</header>
 
-  <main class="container">
+<main class="container">
 
-    <a class="back" href="../index.html">← Înapoi la episoade</a>
+    <a class="back" href="../index.html">← Înapoi la Scooby-Doo</a>
 
-    <p class="episode-number">SCOOBY-DOO, WHERE ARE YOU! · SEZONUL 1</p>
+    <h1>Culmea din culise</h1>
+    <div class="info">Scooby-Doo, Where Are You! · Sezonul 1 · Episodul 9</div>
 
-    <h1>Episodul 9 – Culmea din culise</h1>
-
-    <div class="video-container">
-      <iframe
-        src="../../../player.html?video=https%3A%2F%2Fcartoonix.ro%2Fapi%2Fmedia%2Fvideos%2FScooby-Doo%2520Unde%2520Esti%2520Tu%2F9.%2520Culmea%2520din%2520culise%2520(Scooby-Doo%252C%2520Unde%2520e%25C8%2599ti%2520tu!).mp4&title=Culmea%20din%20culise"
-        allowfullscreen>
-      </iframe>
+    <div class="player">
+        <iframe
+            src="../../../player.html?video=https%3A%2F%2Fcartoonix.ro%2Fapi%2Fmedia%2Fvideos%2FScooby-Doo%2520Unde%2520Esti%2520Tu%2F9.%2520Culmea%2520din%2520culise%2520(Scooby-Doo%252C%2520Unde%2520e%25C8%2599ti%2520tu!).mp4&title=Culmea%20din%20culise"
+            allowfullscreen>
+        </iframe>
     </div>
 
     <div class="description">
-      <h2>Despre episod</h2>
-      <p>
-        Scooby și prietenii săi ajung în culisele unei noi aventuri,
-        unde misterele și surprizele nu întârzie să apară!
-      </p>
+        <h2>Despre episod</h2>
+        <p>
+            Scooby și prietenii săi ajung în culisele unei noi aventuri,
+            unde misterele și surprizele nu întârzie să apară!
+        </p>
     </div>
 
-  </main>
+    <nav class="navigation">
+        <a href="episod8.html">← Episodul anterior</a>
+        <a href="../index.html">Toate episoadele</a>
+        <a href="../../../index.html">Pagina principală</a>
+        <a href="episod10.html">Episodul următor →</a>
+    </nav>
+
+</main>
+
+<footer>
+    DeseneAnimate+ · Scooby-Doo
+</footer>
 
 </body>
 </html>
-```
