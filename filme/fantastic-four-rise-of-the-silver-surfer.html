@@ -6,98 +6,73 @@
 <title>Fantastic Four: Rise of the Silver Surfer (2007) | DeseneAnimate+</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-
-html{scroll-behavior:smooth}
+*{box-sizing:border-box}
 
 body{
-    background:radial-gradient(circle at top,#172b43,#080e18 65%,#03070d);
+    margin:0;
+    background:radial-gradient(circle at top,#261018 0%,#08080d 55%);
     color:white;
     font-family:Arial,sans-serif;
     overflow-x:hidden;
 }
 
 header{
-    padding:20px 6%;
-    background:#080d16;
-    border-bottom:2px solid #168bd2;
+    padding:20px;
+    background:linear-gradient(90deg,#090909,#250d13,#090909);
+    border-bottom:1px solid #9b263b;
 }
 
 header a{
-    color:#55baff;
+    color:#ddd;
     text-decoration:none;
-    font-size:22px;
     font-weight:bold;
+}
+
+header a:hover{color:#e64b60}
+
+.logo{
+    text-align:center;
+    margin:35px 0 10px;
+    font-size:34px;
+    font-weight:900;
+    letter-spacing:5px;
+    color:#ddd;
+    text-shadow:0 0 15px #a52b42;
+}
+
+.logo span{color:#b72b43}
+
+.subtitle{
+    text-align:center;
+    color:#999;
+    letter-spacing:4px;
+    font-size:12px;
 }
 
 .container{
     max-width:1100px;
-    margin:35px auto;
-    padding:20px;
-}
-
-.back{
-    display:inline-block;
-    color:#75caff;
-    text-decoration:none;
-    padding:11px 18px;
-    border:1px solid #168bd2;
-    border-radius:8px;
-    transition:.3s;
-}
-
-.back:hover{
-    background:#168bd2;
-    color:white;
-    box-shadow:0 0 15px #168bd2;
-}
-
-.logo{
-    text-align:center;
-    margin:30px 0 5px;
-    font-size:42px;
-    font-weight:900;
-    letter-spacing:4px;
-    color:#55baff;
-    text-shadow:3px 3px #063b68,0 0 18px #168bd2;
-}
-
-.subtitle{
-    text-align:center;
-    color:#9bdcff;
-    letter-spacing:5px;
-    font-size:12px;
-}
-
-.label{
-    color:#55baff;
-    font-size:13px;
-    font-weight:bold;
-    letter-spacing:3px;
-    margin-top:30px;
+    margin:30px auto;
+    padding:15px;
 }
 
 h1{
+    text-align:center;
     font-size:32px;
-    color:#e4f5ff;
-    text-shadow:0 0 12px #168bd2;
-    margin-top:10px;
+    margin:25px 0;
 }
 
-.video{
+.player{
     position:relative;
     width:100%;
-    aspect-ratio:16/9;
-    margin-top:25px;
+    padding-top:56.25%;
     background:#000;
     border-radius:12px;
     overflow:hidden;
-    border:3px solid #168bd2;
-    box-shadow:0 0 18px #168bd2,0 0 35px #102f55;
-    animation:glow 3s infinite alternate;
+    border:2px solid #9b263b;
+    box-shadow:0 0 25px #8c203c88;
 }
 
-.video iframe{
+.player iframe{
     position:absolute;
     inset:0;
     width:100%;
@@ -105,87 +80,117 @@ h1{
     border:0;
 }
 
-.description{
-    background:linear-gradient(135deg,#142c46,#0a1728);
-    padding:22px;
-    border-radius:12px;
+.info{
     margin-top:25px;
-    border:1px solid #168bd2;
-    line-height:1.7;
+    padding:22px;
+    background:linear-gradient(135deg,#171317,#0b0b0f);
+    border:1px solid #702235;
+    border-radius:12px;
 }
 
-.description h2{
-    color:#75caff;
+.info h2{
+    color:#d64b60;
     margin-top:0;
 }
 
-.description p{
-    color:#d5e5f2;
+.info p{
+    color:#ccc;
+    line-height:1.7;
 }
 
-footer{
+.info strong{color:#eee}
+
+.footer{
     text-align:center;
     padding:25px;
-    color:#8ca9bd;
-    margin-top:40px;
-    border-top:1px solid #24415e;
+    color:#777;
     font-size:13px;
+    letter-spacing:2px;
 }
 
-@keyframes glow{
-    from{box-shadow:0 0 12px #1265a0}
-    to{box-shadow:0 0 28px #168bd2,0 0 40px #063b68}
+.particles{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+    overflow:hidden;
+}
+
+.particles i{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:#c83b55;
+    border-radius:50%;
+    opacity:.5;
+    animation:float 9s linear infinite;
+}
+
+.particles i:nth-child(1){left:10%;animation-delay:0s}
+.particles i:nth-child(2){left:25%;animation-delay:2s}
+.particles i:nth-child(3){left:45%;animation-delay:4s}
+.particles i:nth-child(4){left:65%;animation-delay:1s}
+.particles i:nth-child(5){left:85%;animation-delay:3s}
+
+@keyframes float{
+    from{transform:translateY(100vh);opacity:0}
+    20%{opacity:.6}
+    to{transform:translateY(-20px);opacity:0}
 }
 
 @media(max-width:600px){
-    .logo{font-size:30px}
     h1{font-size:25px}
-    .container{padding:14px}
+    .logo{font-size:27px}
 }
 </style>
 </head>
 
 <body>
 
+<div class="particles">
+    <i></i><i></i><i></i><i></i><i></i>
+</div>
+
 <header>
-    <a href="../index.html">DeseneAnimate+</a>
+    <a href="../index.html">← Înapoi la DeseneAnimate+</a>
 </header>
 
-<div class="logo">FANTASTIC FOUR</div>
-<div class="subtitle">MARVEL FOX · FANTASTIC EDITION</div>
+<div class="logo">MARVEL <span>FOX</span></div>
+<div class="subtitle">CINEMATIC UNIVERSE</div>
 
-<main class="container">
+<div class="container">
 
-    <a class="back" href="../index.html#filme">← Înapoi la filme</a>
+    <h1>Fantastic Four: Rise of the Silver Surfer (2007)</h1>
 
-    <p class="label">MARVEL FOX · FILM · 2007</p>
-
-    <h1>Fantastic Four: Rise of the Silver Surfer</h1>
-
-    <div class="video">
+    <div class="player">
         <iframe
             src="https://bysejikuar.com/e/31wizt0iwv8w/fantastic-four-rise-of-the-silver-surfer-cei-4-fantastici-ascensiunea-lui-silver-surfer-2007-film-online-video"
-            allow="autoplay; fullscreen"
             allowfullscreen>
         </iframe>
     </div>
 
-    <div class="description">
-        <h2>🌌 Despre film</h2>
+    <div class="info">
+        <h2>Despre film</h2>
+
         <p>
             Cei Patru Fantastici se confruntă cu o nouă amenințare
             misterioasă atunci când Silver Surfer ajunge pe Pământ.
-            În timp ce planeta este pusă în pericol, echipa trebuie
+            În timp ce planeta este pusă în pericol, echipa încearcă
             să descopere cine se află în spatele apariției sale și
-            să găsească o cale de a salva omenirea.
+            cum poate opri amenințarea.
         </p>
+
+        <p><strong>An:</strong> 2007</p>
+        <p><strong>Univers:</strong> Marvel / 20th Century Fox</p>
+        <p><strong>Gen:</strong> Acțiune · SF · Aventură</p>
+        <p><strong>Regizor:</strong> Tim Story</p>
+        <p><strong>Personaje principale:</strong> Reed Richards, Sue Storm, Johnny Storm, Ben Grimm, Silver Surfer</p>
+        <p><strong>Durată:</strong> 92 minute</p>
     </div>
 
-</main>
+</div>
 
-<footer>
-    MARVEL FOX EDITION · DESENEANIMATE+ © 2026
-</footer>
+<div class="footer">MARVEL FOX EDITION · DESENEANIMATE+</div>
 
 </body>
 </html>
