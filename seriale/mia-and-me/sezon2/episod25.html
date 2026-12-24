@@ -1,114 +1,133 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Me and Mia – Episodul 25: Cea mai puternică echipă</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Me and Mia – Sezonul 2 Episodul 25</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<style>
+* { box-sizing: border-box; }
 
-        body {
-            margin: 0;
-            padding: 20px;
-            background: #08080d;
-            color: white;
-            font-family: Arial, sans-serif;
-        }
+body {
+    margin: 0;
+    padding: 20px;
+    background: #08080d;
+    color: white;
+    font-family: Arial, sans-serif;
+}
 
-        header {
-            text-align: center;
-            padding: 15px;
-        }
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
 
-        header a {
-            color: #d98cff;
-            text-decoration: none;
-            font-size: 25px;
-            font-weight: bold;
-        }
+h1 {
+    text-align: center;
+    color: #d98cff;
+}
 
-        .container {
-            max-width: 1000px;
-            margin: 30px auto;
-            text-align: center;
-        }
+.subtitle {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 25px;
+}
 
-        h1 {
-            color: #d98cff;
-            font-size: 28px;
-        }
+.player {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    background: black;
+    border-radius: 12px;
+    overflow: hidden;
+}
 
-        .description {
-            color: #ccc;
-            font-size: 16px;
-            margin-bottom: 25px;
-        }
+.player iframe {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    left: 0;
+    top: 0;
+}
 
-        .player {
-            position: relative;
-            width: 100%;
-            padding-top: 56.25%;
-            background: #000;
-            border-radius: 12px;
-            overflow: hidden;
-        }
+.details {
+    margin-top: 25px;
+    padding: 22px;
+    background: #15151f;
+    border-radius: 12px;
+    line-height: 1.7;
+}
 
-        .player iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
+.details h2 {
+    color: #d98cff;
+}
 
-        .back {
-            display: inline-block;
-            margin-top: 30px;
-            padding: 12px 22px;
-            background: #bd75ff;
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-            transition: 0.3s;
-        }
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
 
-        .back:hover {
-            background: #963de0;
-        }
-    </style>
+.back {
+    display: inline-block;
+    padding: 11px 20px;
+    background: #873bd1;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: .2s;
+}
+
+.back:hover {
+    background: #a45ae9;
+    transform: translateY(-2px);
+}
+
+@media(max-width: 500px) {
+    .navigation a {
+        width: 100%;
+        text-align: center;
+    }
+}
+</style>
 </head>
 
 <body>
+<div class="container">
 
-    <header>
-        <a href="../../../index.html">Desene Animate</a>
-    </header>
+<h1>Me and Mia</h1>
 
-    <main class="container">
+<div class="subtitle">
+Sezonul 2 · Episodul 25 – Cea mai puternică echipă
+</div>
 
-        <h1>Me and Mia – Episodul 25</h1>
+<div class="player">
+<iframe src="https://bysejikuar.com/e/ask28d0c7ypm"
+allowfullscreen scrolling="no"></iframe>
+</div>
 
-        <p class="description">
-            Cea mai puternică echipă
-        </p>
+<div class="details">
+<h2>Cea mai puternică echipă</h2>
 
-        <div class="player">
-            <iframe
-                src="https://bysejikuar.com/e/ask28d0c7ypm"
-                allowfullscreen>
-            </iframe>
-        </div>
+<p>
+Mia și prietenii ei descoperă că doar lucrând împreună
+pot depăși provocările și pot deveni cea mai puternică echipă.
+</p>
 
-        <a href="../meandmia.html" class="back">
-            ← Înapoi la episoade
-        </a>
+<p><strong>Serial:</strong> Me and Mia</p>
+<p><strong>Sezon:</strong> 2</p>
+<p><strong>Episod:</strong> 25</p>
+</div>
 
-    </main>
+<div class="navigation">
+    <a href="../index.html#sezonul2" class="back">← Înapoi la episoade</a>
+    <a href="../index.html" class="back">⌂ Înapoi la serial</a>
+    <a href="episod24.html" class="back">⏮ Episodul anterior</a>
+    <a href="episod26.html" class="back">Episodul următor ⏭</a>
+</div>
 
+</div>
 </body>
 </html>
