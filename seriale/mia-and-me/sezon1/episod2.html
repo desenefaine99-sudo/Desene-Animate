@@ -59,27 +59,6 @@
             margin-bottom: 22px;
         }
 
-        .buttons {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 18px;
-        }
-
-        .buttons button {
-            padding: 12px 20px;
-            border: 0;
-            border-radius: 8px;
-            background: #a34ee0;
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .buttons button.active {
-            background: #e044a5;
-        }
-
         .player {
             position: relative;
             width: 100%;
@@ -99,7 +78,7 @@
 
         .navigation {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             gap: 10px;
             flex-wrap: wrap;
             margin-top: 25px;
@@ -115,9 +94,15 @@
             font-weight: bold;
         }
 
-        .navigation a:hover,
-        .buttons button:hover {
+        .navigation a:hover {
             background: #bd75ff;
+        }
+
+        @media (max-width: 500px) {
+            .navigation a {
+                width: 100%;
+                text-align: center;
+            }
         }
     </style>
 </head>
@@ -143,20 +128,9 @@
             Centopia, iar Trompetușa ar putea fi singura lor speranță.
         </div>
 
-        <div class="buttons">
-            <button id="toonplayBtn" onclick="changePlayer('toonplay')">
-                ToonPlay
-            </button>
-
-            <button id="filemoonBtn" onclick="changePlayer('filemoon')">
-                FileMoon
-            </button>
-        </div>
-
         <div class="player">
             <iframe
-                id="videoPlayer"
-                src=""
+                src="https://bysejikuar.com/e/gyhgw8x0sm8b"
                 allowfullscreen
                 loading="lazy">
             </iframe>
@@ -164,35 +138,13 @@
 
         <div class="navigation">
             <a href="../index.html">← Înapoi la episoade</a>
-            <a href="episod3.html">Episodul următor →</a>
+            <a href="../../../index.html">⌂ Înapoi la serial</a>
+            <a href="episod1.html">⏮ Episodul anterior</a>
+            <a href="episod3.html">Episodul următor ⏭</a>
         </div>
 
     </div>
 </main>
-
-<script>
-    const players = {
-        toonplay: "https://www.canva.com/design/DAHauZj8zwo/z8HIDdAzWp4q_iVdKaBjIA/watch?embed",
-        filemoon: "https://bysejikuar.com/e/gyhgw8x0sm8b"
-    };
-
-    function changePlayer(name) {
-        document.getElementById("videoPlayer").src = players[name];
-
-        document.getElementById("toonplayBtn").classList.toggle(
-            "active", name === "toonplay"
-        );
-
-        document.getElementById("filemoonBtn").classList.toggle(
-            "active", name === "filemoon"
-        );
-
-        localStorage.setItem("miaAndMeEpisod2Player", name);
-    }
-
-    const savedPlayer = localStorage.getItem("miaAndMeEpisod2Player") || "toonplay";
-    changePlayer(savedPlayer);
-</script>
 
 </body>
 </html>
