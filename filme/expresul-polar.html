@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expresul Polar | DeseneAnimate+</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #07130e;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+header {
+    padding: 20px 6%;
+    text-align: center;
+    background: linear-gradient(90deg, #7b1010, #14532d, #7b1010);
+    border-bottom: 2px solid #d4af37;
+    box-shadow: 0 4px 20px rgba(212,175,55,.25);
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #ffd700;
+}
+
+.lights {
+    height: 12px;
+    background: repeating-linear-gradient(
+        90deg,
+        #c62828 0 12px,
+        #ffd700 12px 24px,
+        #168447 24px 36px
+    );
+    box-shadow: 0 0 12px #ffd700;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { opacity: .65; }
+    to { opacity: 1; }
+}
+
+.snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    background-image:
+        radial-gradient(3px 3px at 40px 60px, #fff 50%, transparent),
+        radial-gradient(2px 2px at 120px 150px, #fff 50%, transparent),
+        radial-gradient(3px 3px at 220px 250px, #fff 50%, transparent),
+        radial-gradient(2px 2px at 320px 80px, #fff 50%, transparent);
+    background-size: 350px 350px;
+    animation: snowfall 12s linear infinite;
+    opacity: .55;
+}
+
+@keyframes snowfall {
+    from { background-position: 0 -350px; }
+    to { background-position: 0 350px; }
+}
+
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.back {
+    display: inline-block;
+    color: #f5d76e;
+    text-decoration: none;
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+
+.back:hover {
+    color: #fff;
+}
+
+.player {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border: 2px solid #d4af37;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(212,175,55,.3);
+}
+
+.player iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+h1 {
+    color: #ffd700;
+    font-size: 34px;
+    margin: 25px 0 10px;
+}
+
+.meta {
+    color: #bbb;
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+.description {
+    color: #ddd;
+    line-height: 1.7;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.info {
+    background: linear-gradient(135deg, #102d20, #241010);
+    border-left: 4px solid #c62828;
+    border-top: 2px solid #d4af37;
+    border-radius: 10px;
+    padding: 22px;
+    margin-top: 25px;
+}
+
+.info h2 {
+    color: #ffd700;
+    margin-bottom: 12px;
+}
+
+.info p {
+    color: #ddd;
+    line-height: 1.7;
+}
+
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 50px;
+    background: #050d09;
+    border-top: 2px solid #d4af37;
+    color: #aaa;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .logo { font-size: 25px; }
+    h1 { font-size: 27px; }
+    .container { margin: 25px auto; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="snow"></div>
+
+<header>
+    <div class="logo">DeseneAnimate<span>+</span></div>
+</header>
+
+<div class="lights"></div>
+
+<main class="container">
+
+    <a href="../index.html#filme" class="back">← Înapoi la catalog</a>
+
+    <div class="player">
+        <iframe
+            src="https://bysejikuar.com/e/497mctaybw3p"
+            frameborder="0"
+            marginwidth="0"
+            marginheight="0"
+            scrolling="no"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <h1>Expresul Polar</h1>
+
+    <div class="meta">
+        2004 · Animație · Aventură · Familie · Fantastic · Crăciun
+    </div>
+
+    <p class="description">
+        În Ajunul Crăciunului, un băiat care începe să se îndoiască de existența lui Moș Crăciun
+        urcă la bordul unui tren misterios numit Expresul Polar. Călătoria magică spre Polul Nord
+        îi va aduce prieteni noi, aventuri neașteptate și o lecție importantă despre credință,
+        prietenie și spiritul Crăciunului.
+    </p>
+
+    <div class="info">
+        <h2>🎄 Despre film</h2>
+        <p>
+            Expresul Polar este un film animat de Crăciun regizat de Robert Zemeckis,
+            bazat pe cartea ilustrată scrisă de Chris Van Allsburg.
+            O poveste magică despre bucuria copilăriei și adevărata semnificație
+            a spiritului sărbătorilor.
+        </p>
+    </div>
+
+</main>
+
+<footer>
+    DESENEANIMATE+ · EDIȚIE SPECIALĂ DE CRĂCIUN © 2026
+</footer>
+
+</body>
+</html>
