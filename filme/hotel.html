@@ -1,540 +1,480 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
-  <title>Hotel Transylvania 4 | DeseneAnimate+</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b16">
+<title>Hotel Transylvania 4 | Halloween Edition | DeseneAnimate+</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: radial-gradient(circle at top, #281333, #100b16 65%);
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 0 0 10px #ff7900, 0 0 25px #ff4500;
     }
-
-    html {
-      scroll-behavior: smooth;
+    50% {
+        text-shadow: 0 0 22px #ff9d32, 0 0 40px #ff4500;
     }
+}
 
-    body {
-      background: #141414;
-      color: #fff;
-      font-family: Arial, sans-serif;
-      overflow-x: hidden;
-    }
-
-    header {
-      height: 70px;
-      padding: 0 5%;
-      display: flex;
-      align-items: center;
-      background: #080808;
-      position: relative;
-      z-index: 5;
-    }
-
-    .logo {
-      color: #e50914;
-      font-size: 27px;
-      font-weight: bold;
-      text-decoration: none;
-      transition: .3s;
-    }
-
-    .logo:hover {
-      transform: scale(1.04);
-    }
-
-    .hero {
-      min-height: 500px;
-      padding: 80px 7%;
-      display: flex;
-      align-items: center;
-      background:
-        linear-gradient(to right, #141414 10%, rgba(20,20,20,.75) 55%, rgba(20,20,20,.2)),
-        linear-gradient(to top, #141414, transparent 45%),
-        url("postere/hotel.jpg") center/cover no-repeat;
-      animation: heroAppear 1s ease;
-    }
-
-    @keyframes heroAppear {
-      from {
+@keyframes slideUp {
+    from {
         opacity: 0;
-        transform: translateY(15px);
-      }
-      to {
+        transform: translateY(25px);
+    }
+    to {
         opacity: 1;
         transform: translateY(0);
-      }
+    }
+}
+
+header {
+    padding: 22px 5%;
+    background: #100b16;
+    border-bottom: 2px solid #ff7900;
+    box-shadow: 0 3px 25px rgba(255,100,0,.2);
+    position: relative;
+    z-index: 10;
+}
+
+header a {
+    color: #ff8c22;
+    font-size: 27px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.hero {
+    min-height: 570px;
+    padding: 90px 7%;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, #100b16 5%, rgba(16,11,22,.88) 45%, transparent 100%),
+        linear-gradient(0deg, #100b16, transparent 65%),
+        url("../postere/hotel.jpg") center 30% / cover no-repeat;
+    animation: fadeIn 1s ease;
+}
+
+.hero-content {
+    max-width: 650px;
+    animation: slideUp .8s ease;
+}
+
+.label {
+    color: #ff8c22;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 65px);
+    margin: 18px 0;
+    color: #ff9a32;
+    animation: glow 3s infinite;
+}
+
+.metadata {
+    color: #c58be0;
+    font-size: 15px;
+    margin: 20px 0;
+}
+
+.description {
+    color: #ddd;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.button {
+    display: inline-block;
+    padding: 14px 24px;
+    border-radius: 5px;
+    background: #ff7900;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.button:hover {
+    background: #ff9d32;
+    transform: translateY(-3px);
+}
+
+.button.secondary {
+    background: rgba(100,50,100,.7);
+    border: 1px solid #75432b;
+}
+
+.button.secondary:hover {
+    background: #512c59;
+}
+
+.content {
+    max-width: 1150px;
+    margin: 45px auto;
+    padding: 0 30px;
+}
+
+h2 {
+    font-size: 26px;
+    margin-bottom: 25px;
+    color: #ff9a32;
+}
+
+.player-section {
+    margin-bottom: 65px;
+}
+
+.player-box {
+    background: linear-gradient(135deg, #25152e, #15101c);
+    padding: 15px;
+    border-radius: 12px;
+    border: 2px solid #ff7900;
+    box-shadow: 0 0 15px #ff7900,
+                0 0 35px rgba(255,100,0,.3);
+    animation: slideUp .5s ease;
+}
+
+.player {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    background: #000;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.player iframe {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    border: 0;
+}
+
+.player-status {
+    color: #c58be0;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.continue-box {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 17px;
+    background: rgba(16,11,22,.8);
+    border-radius: 9px;
+    border-left: 4px solid #ff7900;
+    transition: .3s;
+}
+
+.continue-box:hover {
+    background: #25152e;
+}
+
+.continue-text {
+    color: #ccc;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.continue-text strong {
+    color: white;
+    font-size: 16px;
+}
+
+.continue-btn {
+    background: #ff7900;
+    border: none;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.continue-btn:hover {
+    background: #ff9d32;
+    transform: scale(1.04);
+}
+
+.info-section {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 50px;
+    padding: 25px;
+    background: linear-gradient(135deg, #25152e, #15101c);
+    border: 1px solid #75432b;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0,0,0,.3);
+}
+
+.info-description {
+    color: #ddd;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.info-list p {
+    color: #c58be0;
+    margin: 0 0 18px;
+    font-size: 14px;
+}
+
+.info-list strong {
+    color: #ff9a32;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 35px;
+    color: #ff9a32;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back:hover {
+    color: #ffd08a;
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    color: #b17a4e;
+    border-top: 1px solid #4b2b35;
+    margin-top: 60px;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.pumpkin {
+    position: fixed;
+    font-size: 30px;
+    opacity: .15;
+    pointer-events: none;
+    animation: float 5s ease-in-out infinite;
+    z-index: -1;
+}
+
+.pumpkin.one {
+    top: 20%;
+    left: 3%;
+}
+
+.pumpkin.two {
+    top: 65%;
+    right: 4%;
+    animation-delay: 2s;
+}
+
+@media(max-width: 700px) {
+    .hero {
+        min-height: 480px;
+        padding: 60px 7%;
     }
 
-    .hero-content {
-      max-width: 650px;
+    .content {
+        padding: 0 17px;
     }
 
-    .label {
-      color: #e50914;
-      font-weight: bold;
-      letter-spacing: 2px;
-      margin-bottom: 15px;
+    .info-section {
+        grid-template-columns: 1fr;
+        gap: 20px;
     }
-
-    h1 {
-      font-size: 48px;
-      margin-bottom: 18px;
-    }
-
-    .meta {
-      color: #ccc;
-      margin-bottom: 20px;
-      line-height: 1.8;
-    }
-
-    .description {
-      color: #ddd;
-      font-size: 17px;
-      line-height: 1.7;
-      margin-bottom: 25px;
+    
+    .buttons {
+        flex-direction: column;
+        align-items: flex-start;
     }
 
     .button {
-      display: inline-block;
-      background: #e50914;
-      color: white;
-      padding: 13px 24px;
-      border-radius: 5px;
-      text-decoration: none;
-      font-weight: bold;
-      border: none;
-      cursor: pointer;
-      transition: .3s;
+        text-align: center;
     }
-
-    .button:hover {
-      background: #ff2631;
-      transform: translateY(-3px);
-      box-shadow: 0 8px 25px rgba(229,9,20,.3);
-    }
-
-    .section {
-      padding: 35px 7%;
-    }
-
-    h2 {
-      font-size: 25px;
-      margin-bottom: 22px;
-    }
-
-    /* PLAYER */
-
-    .player-box {
-      background: #080808;
-      padding: 15px;
-      border-radius: 12px;
-      border: 1px solid #292929;
-      box-shadow: 0 10px 35px rgba(0,0,0,.4);
-      animation: playerAppear .7s ease;
-    }
-
-    @keyframes playerAppear {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .player-options {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 15px;
-      flex-wrap: wrap;
-    }
-
-    .player-btn {
-      padding: 12px 23px;
-      background: #222;
-      border: 1px solid #444;
-      color: #fff;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: bold;
-      transition: .3s;
-    }
-
-    .player-btn:hover {
-      background: #383838;
-      transform: translateY(-2px);
-    }
-
-    .player-btn.active {
-      background: #e50914;
-      border-color: #e50914;
-      box-shadow: 0 4px 15px rgba(229,9,20,.25);
-    }
-
-    .player {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000;
-      border-radius: 8px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .player iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-      opacity: 1;
-      transition: opacity .3s ease;
-    }
-
-    .player-status {
-      color: #aaa;
-      font-size: 13px;
-      margin-top: 12px;
-    }
-
-    .continue-box {
-      margin-top: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      flex-wrap: wrap;
-      padding: 17px;
-      background: #1c1c1c;
-      border-radius: 9px;
-      border-left: 4px solid #e50914;
-      transition: .3s;
-    }
-
-    .continue-box:hover {
-      background: #252525;
-    }
-
-    .continue-text {
-      color: #ccc;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    .continue-text strong {
-      color: white;
-      font-size: 16px;
-    }
-
-    .continue-btn {
-      background: #e50914;
-      border: none;
-      color: white;
-      padding: 12px 20px;
-      border-radius: 5px;
-      cursor: pointer;
-      font-weight: bold;
-      transition: .3s;
-    }
-
-    .continue-btn:hover {
-      background: #ff2631;
-      transform: scale(1.04);
-    }
-
-    /* DETAILS */
-
-    .details {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 25px;
-      color: #ccc;
-      line-height: 1.8;
-    }
-
-    .details p {
-      background: #1b1b1b;
-      padding: 18px;
-      border-radius: 8px;
-      transition: .3s;
-    }
-
-    .details p:hover {
-      background: #252525;
-      transform: translateY(-4px);
-    }
-
-    .details strong {
-      color: #fff;
-    }
-
-    .back {
-      display: inline-block;
-      color: #ccc;
-      text-decoration: none;
-      margin-top: 25px;
-      transition: .3s;
-    }
-
-    .back:hover {
-      color: #e50914;
-      transform: translateX(-4px);
-    }
-
-    footer {
-      padding: 25px;
-      text-align: center;
-      color: #777;
-      background: #080808;
-      margin-top: 40px;
-    }
-
-    @media (max-width: 600px) {
-      h1 {
-        font-size: 34px;
-      }
-
-      .hero {
-        padding: 60px 6%;
-        min-height: 450px;
-      }
-
-      .section {
-        padding: 28px 5%;
-      }
-
-      .player-box {
-        padding: 9px;
-      }
-
-      .player-options {
-        gap: 8px;
-      }
-
-      .player-btn {
-        flex: 1;
-        padding: 11px 10px;
-      }
-    }
-  </style>
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <a href="index.html" class="logo">DeseneAnimate+</a>
-  </header>
+<div class="pumpkin one">🎃</div>
+<div class="pumpkin two">🦇</div>
 
-  <section class="hero">
+<header>
+    <a href="../index.html">DeseneAnimate+</a>
+</header>
+
+<section class="hero">
     <div class="hero-content">
 
-      <div class="label">FILM DE ANIMAȚIE</div>
+        <div class="label">🎃 HALLOWEEN SPECIAL</div>
 
-      <h1>Hotel Transylvania 4: Transformania</h1>
+        <h1>Hotel Transylvania 4: Transformania</h1>
 
-      <div class="meta">
-        2022 · Animație · Comedie · Familie · 87 min
-      </div>
-
-      <p class="description">
-        Când Van Helsing folosește o invenție misterioasă, Dracula și
-        prietenii săi se transformă în oameni, iar Johnny devine monstru!
-        Pentru a reveni la normal, gașca pornește într-o aventură plină
-        de surprize, umor și situații neașteptate.
-      </p>
-
-      <a href="#vizionare" class="button">▶ Vizionare</a>
-
-    </div>
-  </section>
-
-  <section class="section" id="vizionare">
-
-    <h2>Urmărește filmul</h2>
-
-    <div class="player-box">
-
-      <div class="player-options">
-
-        <button class="player-btn active"
-          id="canvaBtn"
-          onclick="changePlayer('canva')">
-          ToonPlay
-        </button>
-
-        <button class="player-btn"
-          id="filemoonBtn"
-          onclick="changePlayer('filemoon')">
-          FILEMOON
-        </button>
-
-      </div>
-
-      <div class="player">
-
-        <iframe
-          id="videoFrame"
-          src="https://www.canva.com/design/DAHaiSb7tBY/CDi-F8njk0UeeFogja9D8A/watch?embed"
-          allowfullscreen
-          allow="fullscreen"
-          loading="eager"
-          title="Hotel Transylvania 4">
-        </iframe>
-
-      </div>
-
-      <div class="player-status" id="playerStatus">
-        Player activ: Canva
-      </div>
-
-      <div class="continue-box">
-
-        <div class="continue-text">
-          <strong>Continuă vizionarea</strong><br>
-          Revino rapid la playerul folosit ultima dată.
+        <div class="metadata">
+            2022 · Animație · Comedie · Familie · 87 min
         </div>
 
-        <button class="continue-btn" onclick="continueWatching()">
-          ▶ Continuă
-        </button>
+        <p class="description">
+            Când Van Helsing folosește o invenție misterioasă, Dracula și
+            prietenii săi se transformă în oameni, iar Johnny devine monstru!
+            Pentru a reveni la normal, gașca pornește într-o aventură plină
+            de surprize, umor și situații neașteptate.
+        </p>
 
-      </div>
-
-    </div>
-
-  </section>
-
-  <section class="section">
-
-    <h2>Despre film</h2>
-
-    <div class="details">
-
-      <p>
-        <strong>Titlu:</strong><br>
-        Hotel Transylvania: Transformania
-      </p>
-
-      <p>
-        <strong>Anul lansării:</strong><br>
-        2022
-      </p>
-
-      <p>
-        <strong>Regizori:</strong><br>
-        Derek Drymon și Jennifer Kluska
-      </p>
-
-      <p>
-        <strong>Studio:</strong><br>
-        Sony Pictures Animation
-      </p>
-
-      <p>
-        <strong>Gen:</strong><br>
-        Animație, Comedie, Familie
-      </p>
-
-      <p>
-        <strong>Durată:</strong><br>
-        87 de minute
-      </p>
+        <div class="buttons">
+            <a href="#vizionare" class="button">▶ Redă filmul</a>
+            <a href="#despre" class="button secondary">ℹ Mai multe informații</a>
+        </div>
 
     </div>
+</section>
 
-    <a href="index.html" class="back">
-      ← Înapoi la pagina principală
+<main class="content">
+
+    <section class="player-section" id="vizionare">
+
+        <h2>🎃 Vizionare</h2>
+
+        <div class="player-box">
+
+            <div class="player">
+                <iframe
+                    id="videoFrame"
+                    src="https://bysejikuar.com/e/gvu1vu0s2fz4"
+                    allowfullscreen
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    loading="lazy"
+                    title="Hotel Transylvania 4">
+                </iframe>
+            </div>
+
+            <p class="player-status">
+                ▶ Player activ: FileMoon
+            </p>
+
+            <div class="continue-box">
+
+                <div class="continue-text">
+                    <strong>Continuă vizionarea</strong><br>
+                    Revino rapid la playerul filmului.
+                </div>
+
+                <button class="continue-btn" onclick="continueWatching()">
+                    ▶ Continuă
+                </button>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section id="despre">
+
+        <h2>Despre film</h2>
+
+        <div class="info-section">
+
+            <div>
+                <p class="info-description">
+                    Hotel Transylvania: Transformania este al patrulea film
+                    din seria Hotel Transylvania, lansat în 2022.
+
+                    <br><br>
+
+                    Povestea începe atunci când invenția lui Van Helsing
+                    provoacă o transformare neașteptată: Dracula și ceilalți
+                    monștri devin oameni, iar Johnny capătă înfățișarea
+                    unui monstru.
+
+                    <br><br>
+
+                    Pentru a reveni la normal, personajele pornesc într-o
+                    călătorie plină de aventuri, momente amuzante și
+                    întâmplări neașteptate.
+                </p>
+            </div>
+
+            <div class="info-list">
+
+                <p><strong>Titlu:</strong><br>Hotel Transylvania: Transformania</p>
+
+                <p><strong>Anul lansării:</strong><br>2022</p>
+
+                <p><strong>Durată:</strong><br>87 de minute</p>
+
+                <p><strong>Gen:</strong><br>Animație, Comedie, Familie</p>
+
+                <p><strong>Regizori:</strong><br>Derek Drymon și Jennifer Kluska</p>
+
+                <p><strong>Studio:</strong><br>Sony Pictures Animation</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <a href="../index.html#filme" class="back">
+        ← Înapoi la toate filmele
     </a>
 
-  </section>
+</main>
 
-  <footer>
-    DeseneAnimate+ © 2026
-  </footer>
+<footer>
+    HALLOWEEN EDITION · DESENEANIMATE+
+</footer>
 
-  <script>
-
-    const canvaLink =
-      "https://www.canva.com/design/DAHaiSb7tBY/CDi-F8njk0UeeFogja9D8A/watch?embed";
-
-    const filemoonLink =
-      "https://bysejikuar.com/e/gvu1vu0s2fz4";
-
-    const frame = document.getElementById("videoFrame");
-    const canvaBtn = document.getElementById("canvaBtn");
-    const filemoonBtn = document.getElementById("filemoonBtn");
-    const status = document.getElementById("playerStatus");
-
-    let currentPlayer =
-      localStorage.getItem("hotel4Player") || "canva";
-
-    function updateButtons(player) {
-
-      canvaBtn.classList.toggle("active", player === "canva");
-      filemoonBtn.classList.toggle("active", player === "filemoon");
-
-      status.textContent =
-        "Player activ: " +
-        (player === "canva" ? "Canva" : "FileMoon");
-    }
-
-    function changePlayer(player) {
-
-      if (player !== "canva" && player !== "filemoon") {
-        return;
-      }
-
-      if (player === currentPlayer) {
-        updateButtons(player);
-        return;
-      }
-
-      currentPlayer = player;
-
-      localStorage.setItem("hotel4Player", player);
-
-      frame.style.opacity = "0";
-
-      setTimeout(() => {
-
-        frame.src =
-          player === "canva" ? canvaLink : filemoonLink;
-
-        frame.style.opacity = "1";
-
-      }, 250);
-
-      updateButtons(player);
-    }
-
-    function continueWatching() {
-
-      document.getElementById("vizionare").scrollIntoView({
+<script>
+function continueWatching() {
+    document.getElementById("vizionare").scrollIntoView({
         behavior: "smooth"
-      });
-
-      updateButtons(currentPlayer);
-    }
-
-    // Restaurăm ultimul player selectat fără reîncărcare inutilă.
-
-    if (currentPlayer !== "canva" &&
-        currentPlayer !== "filemoon") {
-      currentPlayer = "canva";
-    }
-
-    if (currentPlayer === "filemoon") {
-      frame.src = filemoonLink;
-    }
-
-    updateButtons(currentPlayer);
-
-  </script>
+    });
+}
+</script>
 
 </body>
 </html>
