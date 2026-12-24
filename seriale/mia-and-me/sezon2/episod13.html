@@ -62,14 +62,34 @@ h1 {
     color: #d98cff;
 }
 
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
 .back {
     display: inline-block;
-    margin-top: 20px;
     padding: 11px 20px;
     background: #873bd1;
     color: white;
     text-decoration: none;
     border-radius: 8px;
+    transition: .2s;
+}
+
+.back:hover {
+    background: #a45ae9;
+    transform: translateY(-2px);
+}
+
+@media(max-width: 500px) {
+    .navigation a {
+        width: 100%;
+        text-align: center;
+    }
 }
 </style>
 </head>
@@ -104,7 +124,12 @@ o nouă provocare.
 
 </div>
 
-<a href="../meandmia.html" class="back">← Înapoi la episoade</a>
+<div class="navigation">
+    <a href="../sezon2.html" class="back">← Înapoi la episoade</a>
+    <a href="../../meandmia.html" class="back">⌂ Înapoi la serial</a>
+    <a href="episod12.html" class="back">⏮ Episodul anterior</a>
+    <a href="episod14.html" class="back">Episodul următor ⏭</a>
+</div>
 
 </div>
 </body>
