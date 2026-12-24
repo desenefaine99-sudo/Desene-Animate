@@ -1,99 +1,157 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>O sperietură în Hawaii | Scooby-Doo</title>
-    <style>
-        * { box-sizing: border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O sperietură în Hawaii | Scooby-Doo</title>
 
-        body {
-            margin: 0;
-            background: #080808;
-            color: white;
-            font-family: Arial, sans-serif;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        header {
-            background: #111;
-            padding: 20px 7%;
-            border-bottom: 2px solid #e50914;
-        }
+body {
+    background: #08080d;
+    color: white;
+    font-family: Arial, sans-serif;
+}
 
-        header a {
-            color: #e50914;
-            text-decoration: none;
-            font-size: 24px;
-            font-weight: bold;
-        }
+header {
+    padding: 20px 6%;
+    background: #111116;
+    border-bottom: 2px solid #e50914;
+}
 
-        main {
-            max-width: 1100px;
-            margin: 35px auto;
-            padding: 0 20px;
-        }
+header a {
+    color: #e50914;
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: bold;
+}
 
-        .back {
-            display: inline-block;
-            color: #e50914;
-            text-decoration: none;
-            margin-bottom: 25px;
-        }
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
 
-        .episode-label {
-            color: #e50914;
-            font-size: 13px;
-            font-weight: bold;
-            letter-spacing: 1px;
-        }
+.back {
+    display: inline-block;
+    color: #bbb;
+    text-decoration: none;
+    margin-bottom: 20px;
+}
 
-        h1 {
-            font-size: 32px;
-            margin: 10px 0 25px;
-        }
+.back:hover {
+    color: #e50914;
+}
 
-        .video-container {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            background: #000;
-            border-radius: 10px;
-            overflow: hidden;
-        }
+.label {
+    color: #999;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
 
-        .video-container iframe {
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
+h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
 
-        .description {
-            background: #151515;
-            padding: 25px;
-            border-radius: 10px;
-            margin-top: 25px;
-            line-height: 1.6;
-        }
+.info {
+    color: #999;
+    margin-bottom: 25px;
+}
 
-        .description h2 {
-            color: #e50914;
-            margin-top: 0;
-        }
-    </style>
+.video-container {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.description {
+    margin-top: 25px;
+    padding: 25px;
+    background: #15151d;
+    border-radius: 10px;
+    line-height: 1.7;
+    color: #ccc;
+}
+
+.description h2 {
+    color: #e50914;
+    margin-bottom: 12px;
+}
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.navigation a {
+    display: inline-block;
+    background: #e50914;
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.navigation a:hover {
+    background: #ff3039;
+}
+
+footer {
+    margin-top: 50px;
+    padding: 22px;
+    text-align: center;
+    background: #111116;
+    color: #777;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 27px;
+    }
+
+    .navigation {
+        flex-direction: column;
+    }
+
+    .navigation a {
+        text-align: center;
+    }
+}
+</style>
 </head>
+
 <body>
 
 <header>
-    <a href="../../../index.html">DESENE FAINE</a>
+    <a href="../../../index.html">🎬 DeseneAnimate+</a>
 </header>
 
-<main>
-    <a class="back" href="../index.html">← Înapoi la episoade</a>
+<main class="container">
 
-    <div class="episode-label">
-        SCOOBY-DOO, WHERE ARE YOU! · SEZONUL 2
-    </div>
+    <a class="back" href="../index.html">← Înapoi la Scooby-Doo</a>
+
+    <div class="label">SCOOBY-DOO, WHERE ARE YOU! · SEZONUL 2</div>
 
     <h1>O sperietură în Hawaii</h1>
+    <div class="info">Scooby-Doo, Where Are You! · Sezonul 2 · Episodul 6</div>
 
     <div class="video-container">
         <iframe
@@ -112,7 +170,19 @@
             provoacă toate aceste sperieturi.
         </p>
     </div>
+
+    <nav class="navigation">
+        <a href="episod5.html">← Episodul anterior</a>
+        <a href="../index.html">Toate episoadele</a>
+        <a href="../../../index.html">Pagina principală</a>
+        <a href="episod7.html">Episodul următor →</a>
+    </nav>
+
 </main>
+
+<footer>
+    DeseneAnimate+ · Scooby-Doo
+</footer>
 
 </body>
 </html>
