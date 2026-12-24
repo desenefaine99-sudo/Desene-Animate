@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Eu și Mia – Sezonul 2 Episodul 3</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#08080d;color:white;font-family:Arial,sans-serif}
@@ -14,7 +15,30 @@ h1{color:#bd75ff}
 .player{position:relative;width:100%;padding-bottom:56.25%;background:#000;border-radius:12px;overflow:hidden}
 .player iframe{position:absolute;width:100%;height:100%;border:0}
 .info{background:#14141f;padding:22px;border-radius:12px;margin-top:22px;line-height:1.6}
-button{background:#a34ee0;color:white;border:0;padding:12px 20px;border-radius:8px;cursor:pointer}
+
+.navigation{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+    margin-top:25px;
+}
+.back{
+    display:inline-block;
+    padding:11px 20px;
+    background:#873bd1;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    transition:.2s;
+}
+.back:hover{
+    background:#a45ae9;
+    transform:translateY(-2px);
+}
+@media(max-width:500px){
+    .navigation a{width:100%;text-align:center}
+}
 </style>
 </head>
 <body>
@@ -24,6 +48,7 @@ button{background:#a34ee0;color:white;border:0;padding:12px 20px;border-radius:8
 </header>
 
 <div class="container">
+
 <h1>Eu și Mia – Sezonul 2, Episodul 3</h1>
 <p>Gardienii animalelor</p>
 
@@ -40,8 +65,13 @@ allowfullscreen></iframe>
 <p><strong>Episod:</strong> 3</p>
 </div>
 
-<br>
-<a href="../index.html"><button>Înapoi la episoade</button></a>
+<div class="navigation">
+<a href="../index.html#sezonul2" class="back">← Înapoi la episoade</a>
+<a href="../index.html" class="back">⌂ Înapoi la serial</a>
+<a href="episod2.html" class="back">⏮ Episodul anterior</a>
+<a href="episod4.html" class="back">Episodul următor ⏭</a>
+</div>
+
 </div>
 
 </body>
