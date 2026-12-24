@@ -1,357 +1,212 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ro">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Scooby-Doo pe Insula Zombie | DeseneAnimate+</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scooby-Doo pe Insula Zombie (1998) | DeseneAnimate+</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+*{box-sizing:border-box}
 
-    html {
-      scroll-behavior: smooth;
-    }
+body{
+    margin:0;
+    background:radial-gradient(circle at top,#123c35,#071a20 65%,#050b10);
+    color:white;
+    font-family:Arial,sans-serif;
+    overflow-x:hidden;
+}
 
-    body {
-      background: #141414;
-      color: #fff;
-      font-family: Arial, sans-serif;
-      animation: fadeIn .7s ease;
-    }
+header{
+    padding:20px 6%;
+    background:#09251f;
+    border-bottom:2px solid #65c947;
+}
 
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
+header a{
+    color:#ffe16b;
+    text-decoration:none;
+    font-size:22px;
+    font-weight:bold;
+}
 
-    @keyframes slideUp {
-      from {
-        opacity: 0;
-        transform: translateY(25px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+.container{
+    max-width:1100px;
+    margin:35px auto;
+    padding:20px;
+}
 
-    header {
-      height: 70px;
-      padding: 0 5%;
-      display: flex;
-      align-items: center;
-      background: #080808;
-    }
+.back{
+    display:inline-block;
+    color:#ffe16b;
+    text-decoration:none;
+    padding:11px 18px;
+    border:1px solid #65c947;
+    border-radius:8px;
+    transition:.3s;
+}
 
-    .logo {
-      color: #e50914;
-      font-size: 27px;
-      font-weight: bold;
-      text-decoration: none;
-    }
+.back:hover{
+    background:#65c947;
+    color:#071a20;
+    box-shadow:0 0 15px #65c947;
+}
 
-    .hero {
-      min-height: 500px;
-      padding: 80px 7%;
-      display: flex;
-      align-items: center;
-      background:
-        linear-gradient(to right, #141414 10%, rgba(20,20,20,.75) 55%, rgba(20,20,20,.2)),
-        linear-gradient(to top, #141414, transparent 45%),
-        url("postere/scooby.jpg") center/cover no-repeat;
-    }
+.logo{
+    text-align:center;
+    margin:30px 0 5px;
+    font-size:45px;
+    font-weight:900;
+    letter-spacing:4px;
+    color:#ffe16b;
+    text-shadow:3px 3px #176d43,0 0 18px #65c947;
+}
 
-    .hero-content {
-      max-width: 650px;
-      animation: slideUp .8s ease;
-    }
+.subtitle{
+    text-align:center;
+    color:#65c947;
+    letter-spacing:5px;
+    font-size:12px;
+}
 
-    .label {
-      color: #e50914;
-      font-weight: bold;
-      letter-spacing: 2px;
-      margin-bottom: 15px;
-    }
+.label{
+    color:#65c947;
+    font-size:13px;
+    font-weight:bold;
+    letter-spacing:3px;
+    margin-top:30px;
+}
 
-    h1 {
-      font-size: 48px;
-      margin-bottom: 18px;
-    }
+h1{
+    font-size:32px;
+    color:#ffe16b;
+    text-shadow:0 0 12px #65c947;
+}
 
-    .meta {
-      color: #ccc;
-      margin-bottom: 20px;
-      line-height: 1.8;
-    }
+.video{
+    position:relative;
+    width:100%;
+    aspect-ratio:16/9;
+    margin-top:25px;
+    background:#000;
+    border-radius:12px;
+    overflow:hidden;
+    border:3px solid #65c947;
+    box-shadow:0 0 18px #65c947,0 0 35px #174c3b;
+    animation:glow 3s infinite alternate;
+}
 
-    .description {
-      color: #ddd;
-      font-size: 17px;
-      line-height: 1.7;
-      margin-bottom: 25px;
-    }
+.video iframe{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    border:0;
+}
 
-    .button {
-      display: inline-block;
-      background: #e50914;
-      color: white;
-      padding: 13px 24px;
-      border-radius: 4px;
-      text-decoration: none;
-      font-weight: bold;
-      transition: .2s;
-    }
+.description{
+    background:linear-gradient(135deg,#123b30,#0a2028);
+    padding:22px;
+    border-radius:12px;
+    margin-top:25px;
+    border:1px solid #65c947;
+    line-height:1.7;
+}
 
-    .button:hover {
-      background: #b80710;
-      transform: translateY(-2px);
-    }
+.description h2{
+    color:#ffe16b;
+    margin-top:0;
+}
 
-    .section {
-      padding: 35px 7%;
-    }
+.description p{color:#d5e5dc}
 
-    h2 {
-      font-size: 25px;
-      margin-bottom: 22px;
-    }
+.paw{
+    position:fixed;
+    bottom:-50px;
+    font-size:25px;
+    opacity:.13;
+    pointer-events:none;
+    animation:float 12s linear infinite;
+    z-index:-1;
+}
 
-    .player-section {
-      animation: slideUp .7s ease;
-    }
+.paw:nth-child(1){left:10%;animation-delay:0s}
+.paw:nth-child(2){left:35%;animation-delay:3s}
+.paw:nth-child(3){left:60%;animation-delay:6s}
+.paw:nth-child(4){left:85%;animation-delay:2s}
 
-    .player-buttons {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
+@keyframes float{
+    from{transform:translateY(0) rotate(0deg);opacity:0}
+    20%{opacity:.15}
+    to{transform:translateY(-110vh) rotate(40deg);opacity:0}
+}
 
-    .player-button {
-      padding: 12px 22px;
-      border: 1px solid #555;
-      border-radius: 5px;
-      background: #292929;
-      color: white;
-      font-weight: bold;
-      cursor: pointer;
-      transition: .25s;
-    }
+@keyframes glow{
+    from{box-shadow:0 0 12px #397d43}
+    to{box-shadow:0 0 28px #65c947,0 0 40px #176d43}
+}
 
-    .player-button:hover,
-    .player-button.active {
-      background: #e50914;
-      border-color: #e50914;
-      transform: translateY(-2px);
-    }
+footer{
+    text-align:center;
+    padding:25px;
+    color:#8ca99a;
+    margin-top:40px;
+    border-top:1px solid #24533d;
+    font-size:13px;
+}
 
-    .continue-button {
-      display: inline-block;
-      margin-bottom: 20px;
-      padding: 11px 18px;
-      border: none;
-      border-radius: 5px;
-      background: #444;
-      color: white;
-      font-weight: bold;
-      cursor: pointer;
-      transition: .2s;
-    }
-
-    .continue-button:hover {
-      background: #666;
-    }
-
-    .player {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000;
-      overflow: hidden;
-      border-radius: 7px;
-    }
-
-    .player iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    .details {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 25px;
-      color: #ccc;
-      line-height: 1.8;
-    }
-
-    .details strong {
-      color: #fff;
-    }
-
-    .back {
-      display: inline-block;
-      color: #ccc;
-      text-decoration: none;
-      margin-top: 25px;
-    }
-
-    .back:hover {
-      color: #e50914;
-    }
-
-    footer {
-      padding: 25px;
-      text-align: center;
-      color: #777;
-      background: #080808;
-      margin-top: 40px;
-    }
-
-    @media (max-width: 600px) {
-      h1 {
-        font-size: 34px;
-      }
-
-      .hero {
-        padding: 60px 6%;
-      }
-
-      .player-buttons {
-        flex-direction: column;
-      }
-
-      .player-button {
-        width: 100%;
-      }
-    }
-  </style>
+@media(max-width:600px){
+    .logo{font-size:34px}
+    h1{font-size:25px}
+    .container{padding:14px}
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <a href="index.html" class="logo">DeseneAnimate+</a>
-  </header>
+<div class="paw">🐾</div>
+<div class="paw">🐾</div>
+<div class="paw">🐾</div>
+<div class="paw">🐾</div>
 
-  <section class="hero">
-    <div class="hero-content">
-      <div class="label">FILM DE ANIMAȚIE</div>
+<header>
+    <a href="../index.html">DeseneAnimate+</a>
+</header>
 
-      <h1>Scooby-Doo pe Insula Zombie</h1>
+<div class="logo">SCOOBY-DOO!</div>
+<div class="subtitle">MYSTERY INC. · MYSTERY EDITION</div>
 
-      <div class="meta">
-        1998 · Animație · Mister · Aventură · 77 min
-      </div>
+<main class="container">
 
-      <p class="description">
-        Scooby-Doo și prietenii săi se reunesc pentru o nouă aventură.
-        În căutarea unor mistere adevărate, gașca ajunge pe o insulă
-        misterioasă din Louisiana. Acolo descoperă că locul ascunde
-        secrete înfricoșătoare și că nu totul este ceea ce pare.
-      </p>
+    <a class="back" href="../index.html#filme">← Înapoi la filme</a>
 
-      <a href="#vizionare" class="button">▶ Vizionare</a>
-    </div>
-  </section>
+    <p class="label">FILM DE ANIMAȚIE · 1998</p>
 
-  <section class="section player-section" id="vizionare">
-    <h2>Urmărește filmul</h2>
+    <h1>Scooby-Doo pe Insula Zombie</h1>
 
-    <div class="player-buttons">
-
-      <button class="player-button" id="toonButton"
-        onclick="changePlayer('toon')">
-        ▶ ToonPlay
-      </button>
-
-      <button class="player-button" id="filemoonButton"
-        onclick="changePlayer('filemoon')">
-        ▶ FileMoon
-      </button>
-
+    <div class="video">
+        <iframe
+            src="https://bysejikuar.com/e/hrlc5zdcn4gx"
+            allow="autoplay; fullscreen"
+            allowfullscreen>
+        </iframe>
     </div>
 
-    <button class="continue-button" onclick="continueWatching()">
-      ▶ Continuă vizionarea
-    </button>
-
-    <div class="player">
-      <iframe
-        id="videoPlayer"
-        src="https://www.canva.com/design/DAHar0s4ecM/g56-ePtD8sPkY7h1RB5Bcw/watch?embed"
-        allowfullscreen
-        loading="lazy">
-      </iframe>
-    </div>
-  </section>
-
-  <section class="section">
-    <h2>Despre film</h2>
-
-    <div class="details">
-      <p><strong>Titlu:</strong><br>Scooby-Doo on Zombie Island</p>
-
-      <p><strong>Anul lansării:</strong><br>1998</p>
-
-      <p><strong>Regizori:</strong><br>Jim Stenstrum</p>
-
-      <p><strong>Studio:</strong><br>Hanna-Barbera</p>
-
-      <p><strong>Gen:</strong><br>Animație, Mister, Aventură</p>
-
-      <p><strong>Durată:</strong><br>77 de minute</p>
+    <div class="description">
+        <h2>🔎 Despre film</h2>
+        <p>
+            Scooby-Doo și prietenii săi se reunesc pentru o nouă aventură.
+            În căutarea unor mistere adevărate, gașca ajunge pe o insulă
+            misterioasă din Louisiana. Acolo descoperă că locul ascunde
+            secrete înfricoșătoare și că nu totul este ceea ce pare.
+        </p>
     </div>
 
-    <a href="index.html" class="back">← Înapoi la pagina principală</a>
-  </section>
+</main>
 
-  <footer>
-    DeseneAnimate+ © 2026
-  </footer>
-
-  <script>
-    const players = {
-      toon: "https://www.canva.com/design/DAHar0s4ecM/g56-ePtD8sPkY7h1RB5Bcw/watch?embed",
-      filemoon: "https://bysejikuar.com/e/hrlc5zdcn4gx"
-    };
-
-    const storageKey = "scoobyPlayer";
-
-    function changePlayer(type) {
-      const iframe = document.getElementById("videoPlayer");
-
-      if (!players[type]) return;
-
-      iframe.src = players[type];
-
-      localStorage.setItem(storageKey, type);
-
-      document.getElementById("toonButton").classList.toggle(
-        "active", type === "toon"
-      );
-
-      document.getElementById("filemoonButton").classList.toggle(
-        "active", type === "filemoon"
-      );
-    }
-
-    function continueWatching() {
-      const savedPlayer = localStorage.getItem(storageKey) || "toon";
-
-      changePlayer(savedPlayer);
-
-      document.getElementById("vizionare").scrollIntoView({
-        behavior: "smooth"
-      });
-    }
-
-    const savedPlayer = localStorage.getItem(storageKey) || "toon";
-    changePlayer(savedPlayer);
-  </script>
+<footer>
+    SCOOBY-DOO MYSTERY EDITION · DESENEANIMATE+ © 2026
+</footer>
 
 </body>
 </html>
