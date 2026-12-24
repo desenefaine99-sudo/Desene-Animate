@@ -1,124 +1,147 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eu și Mia – Sezonul 2, Episodul 9</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eu și Mia – Sezonul 2, Episodul 9</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
 
-        body {
-            background: #08080d;
-            color: white;
-            font-family: Arial, sans-serif;
-        }
+body{
+    background:#08080d;
+    color:white;
+    font-family:Arial,sans-serif;
+}
 
-        header {
-            padding: 20px 6%;
-            background: #101018;
-            border-bottom: 2px solid #8b5cf6;
-        }
+header{
+    padding:20px 6%;
+    background:#101018;
+    border-bottom:2px solid #8b5cf6;
+}
 
-        header a {
-            color: white;
-            text-decoration: none;
-            font-size: 24px;
-            font-weight: bold;
-        }
+header a{
+    color:white;
+    text-decoration:none;
+    font-size:24px;
+    font-weight:bold;
+}
 
-        header span {
-            color: #a78bfa;
-        }
+header span{color:#a78bfa}
 
-        .container {
-            max-width: 1100px;
-            margin: 35px auto;
-            padding: 0 20px;
-        }
+.container{
+    max-width:1100px;
+    margin:35px auto;
+    padding:0 20px;
+}
 
-        .back {
-            display: inline-block;
-            color: #a78bfa;
-            text-decoration: none;
-            margin-bottom: 20px;
-        }
+.player{
+    width:100%;
+    aspect-ratio:16 / 9;
+    background:#000;
+    border-radius:12px;
+    overflow:hidden;
+}
 
-        .player {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            background: #000;
-            border-radius: 12px;
-            overflow: hidden;
-        }
+.player iframe{
+    width:100%;
+    height:100%;
+    border:none;
+}
 
-        .player iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
+h1{
+    margin:25px 0 10px;
+    font-size:28px;
+    color:#bd75ff;
+}
 
-        h1 {
-            margin: 25px 0 10px;
-            font-size: 28px;
-        }
+.meta{
+    color:#aaa;
+    margin-bottom:20px;
+}
 
-        .meta {
-            color: #aaa;
-            margin-bottom: 20px;
-        }
+.description{
+    color:#ddd;
+    line-height:1.7;
+    margin-bottom:30px;
+}
 
-        .description {
-            color: #ddd;
-            line-height: 1.7;
-            margin-bottom: 30px;
-        }
+.navigation{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+    margin-top:25px;
+}
 
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #777;
-            margin-top: 40px;
-        }
-    </style>
+.back{
+    display:inline-block;
+    padding:11px 20px;
+    background:#873bd1;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    transition:.2s;
+}
+
+.back:hover{
+    background:#a45ae9;
+    transform:translateY(-2px);
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    color:#777;
+    margin-top:40px;
+}
+
+@media(max-width:500px){
+    .navigation a{
+        width:100%;
+        text-align:center;
+    }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-    <a href="../../../index.html">DeseneAnimate<span>+</span></a>
+<a href="../../../index.html">DeseneAnimate<span>+</span></a>
 </header>
 
 <div class="container">
 
-    <a class="back" href="../index.html">← Înapoi la episoade</a>
+<div class="player">
+<iframe src="https://bysejikuar.com/e/vzc2x38b89ze"
+        allowfullscreen>
+</iframe>
+</div>
 
-    <div class="player">
-        <iframe src="https://bysejikuar.com/e/vzc2x38b89ze"
-                allowfullscreen>
-        </iframe>
-    </div>
+<h1>Vorbirea cu pietrele</h1>
 
-    <h1>Vorbirea cu pietrele</h1>
+<p class="meta">Eu și Mia · Sezonul 2 · Episodul 9</p>
 
-    <p class="meta">Eu și Mia · Sezonul 2 · Episodul 9</p>
+<p class="description">
+Mia și prietenii ei pornesc spre Stâncile Vântoase în căutarea
+Inorogului de Piatră și a primului inel din coroana lui Ono.
+Între timp, Mia încearcă să se apropie de calul Saphir, dar
+Renzo este îngrijorat pentru ea. Rixel și Gargona îi urmăresc
+pe eroi și încearcă să ajungă primii la inel.
+</p>
 
-    <p class="description">
-        Mia și prietenii ei pornesc spre Stâncile Vântoase în căutarea
-        Inorogului de Piatră și a primului inel din coroana lui Ono.
-        Între timp, Mia încearcă să se apropie de calul Saphir, dar
-        Renzo este îngrijorat pentru ea. Rixel și Gargona îi urmăresc
-        pe eroi și încearcă să ajungă primii la inel.
-    </p>
+<div class="navigation">
+<a href="../index.html#sezonul2" class="back">← Înapoi la episoade</a>
+<a href="../index.html" class="back">⌂ Înapoi la serial</a>
+<a href="episod8.html" class="back">⏮ Episodul anterior</a>
+<a href="episod10.html" class="back">Episodul următor ⏭</a>
+</div>
 
 </div>
 
 <footer>
-    © 2026 DeseneAnimate+ · Toate drepturile rezervate
+© 2026 DeseneAnimate+ · Toate drepturile rezervate
 </footer>
 
 </body>
