@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fantoma Zăpezii | Desene Faine</title>
+<title>Fantoma Zăpezii | Scooby-Doo</title>
 
 <style>
 * {
@@ -13,20 +13,21 @@
 }
 
 body {
-    background: #080808;
+    background: #08080d;
     color: white;
     font-family: Arial, sans-serif;
 }
 
 header {
-    background: #111;
-    padding: 20px 8%;
+    padding: 20px 6%;
+    background: #111116;
+    border-bottom: 2px solid #e50914;
 }
 
 header a {
     color: #e50914;
     text-decoration: none;
-    font-size: 24px;
+    font-size: 23px;
     font-weight: bold;
 }
 
@@ -38,28 +39,36 @@ header a {
 
 .back {
     display: inline-block;
-    color: #e50914;
+    color: #bbb;
     text-decoration: none;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
+}
+
+.back:hover {
+    color: #e50914;
 }
 
 .label {
-    color: #aaa;
+    color: #999;
     font-size: 13px;
     margin-bottom: 10px;
 }
 
 h1 {
-    font-size: 30px;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.info {
+    color: #999;
     margin-bottom: 25px;
 }
 
 .video-container {
-    position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
     background: #000;
-    border-radius: 10px;
+    border-radius: 12px;
     overflow: hidden;
 }
 
@@ -70,16 +79,61 @@ h1 {
 }
 
 .description {
-    background: #151515;
+    background: #15151d;
     padding: 25px;
     margin-top: 25px;
     border-radius: 10px;
     line-height: 1.7;
+    color: #ccc;
 }
 
 .description h2 {
     color: #e50914;
     margin-bottom: 12px;
+}
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.navigation a {
+    display: inline-block;
+    background: #e50914;
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.navigation a:hover {
+    background: #ff3039;
+}
+
+footer {
+    margin-top: 50px;
+    padding: 22px;
+    text-align: center;
+    background: #111116;
+    color: #777;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 27px;
+    }
+
+    .navigation {
+        flex-direction: column;
+    }
+
+    .navigation a {
+        text-align: center;
+    }
 }
 </style>
 </head>
@@ -87,16 +141,17 @@ h1 {
 <body>
 
 <header>
-    <a href="../../../index.html">DESENE FAINE</a>
+    <a href="../../../index.html">🎬 DeseneAnimate+</a>
 </header>
 
-<div class="container">
+<main class="container">
 
-    <a class="back" href="../index.html">← Înapoi la episoade</a>
+    <a class="back" href="../index.html">← Înapoi la Scooby-Doo</a>
 
     <div class="label">SCOOBY-DOO, WHERE ARE YOU! · SEZONUL 1</div>
 
-    <h1>Episodul 17 – Fantoma Zăpezii</h1>
+    <h1>Fantoma Zăpezii</h1>
+    <div class="info">Scooby-Doo, Where Are You! · Sezonul 1 · Episodul 17 · Final de sezon</div>
 
     <div class="video-container">
         <iframe
@@ -116,7 +171,17 @@ h1 {
         </p>
     </div>
 
-</div>
+    <nav class="navigation">
+        <a href="episod16.html">← Episodul anterior</a>
+        <a href="../index.html">Toate episoadele</a>
+        <a href="../../../index.html">Pagina principală</a>
+    </nav>
+
+</main>
+
+<footer>
+    DeseneAnimate+ · Scooby-Doo
+</footer>
 
 </body>
 </html>
