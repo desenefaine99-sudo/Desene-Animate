@@ -7,6 +7,7 @@
 
 <style>
 * { box-sizing: border-box; }
+
 body {
     margin: 0;
     padding: 20px;
@@ -14,9 +15,23 @@ body {
     color: white;
     font-family: Arial, sans-serif;
 }
-.container { max-width: 1000px; margin: auto; }
-h1 { text-align: center; color: #d98cff; }
-.subtitle { text-align: center; color: #aaa; margin-bottom: 25px; }
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    color: #d98cff;
+}
+
+.subtitle {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 25px;
+}
+
 .player {
     position: relative;
     width: 100%;
@@ -25,6 +40,7 @@ h1 { text-align: center; color: #d98cff; }
     border-radius: 12px;
     overflow: hidden;
 }
+
 .player iframe {
     position: absolute;
     width: 100%;
@@ -33,6 +49,7 @@ h1 { text-align: center; color: #d98cff; }
     left: 0;
     top: 0;
 }
+
 .details {
     margin-top: 25px;
     padding: 22px;
@@ -40,15 +57,39 @@ h1 { text-align: center; color: #d98cff; }
     border-radius: 12px;
     line-height: 1.7;
 }
-.details h2 { color: #d98cff; }
+
+.details h2 {
+    color: #d98cff;
+}
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
 .back {
     display: inline-block;
-    margin-top: 20px;
     padding: 11px 20px;
     background: #873bd1;
     color: white;
     text-decoration: none;
     border-radius: 8px;
+    transition: .2s;
+}
+
+.back:hover {
+    background: #a45ae9;
+    transform: translateY(-2px);
+}
+
+@media(max-width: 500px) {
+    .navigation a {
+        width: 100%;
+        text-align: center;
+    }
 }
 </style>
 </head>
@@ -57,6 +98,7 @@ h1 { text-align: center; color: #d98cff; }
 <div class="container">
 
 <h1>Me and Mia</h1>
+
 <div class="subtitle">
 Sezonul 2 · Episodul 20 – Călătorie spre nord
 </div>
@@ -80,7 +122,12 @@ vor avea nevoie de ajutorul unor creaturi neașteptate.
 <p><strong>Episod:</strong> 20</p>
 </div>
 
-<a href="../meandmia.html" class="back">← Înapoi la episoade</a>
+<div class="navigation">
+    <a href="../index.html#sezonul2" class="back">← Înapoi la episoade</a>
+    <a href="../index.html" class="back">⌂ Înapoi la serial</a>
+    <a href="episod19.html" class="back">⏮ Episodul anterior</a>
+    <a href="episod21.html" class="back">Episodul următor ⏭</a>
+</div>
 
 </div>
 </body>
