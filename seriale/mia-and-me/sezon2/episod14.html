@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Me and Mia – Sezonul 2 Episodul 14</title>
+
 <style>
 * { box-sizing: border-box; }
 body {
@@ -40,14 +41,34 @@ h1 { text-align: center; color: #d98cff; }
     line-height: 1.7;
 }
 .details h2 { color: #d98cff; }
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
 .back {
     display: inline-block;
-    margin-top: 20px;
     padding: 11px 20px;
     background: #873bd1;
     color: white;
     text-decoration: none;
     border-radius: 8px;
+    transition: .2s;
+}
+.back:hover {
+    background: #a45ae9;
+    transform: translateY(-2px);
+}
+
+@media(max-width: 500px) {
+    .navigation a {
+        width: 100%;
+        text-align: center;
+    }
 }
 </style>
 </head>
@@ -77,7 +98,13 @@ tulburate de planurile lui Rixel.
 <p><strong>Episod:</strong> 14</p>
 </div>
 
-<a href="../meandmia.html" class="back">← Înapoi la episoade</a>
+<div class="navigation">
+    <a href="../sezon2.html" class="back">← Înapoi la episoade</a>
+    <a href="../../meandmia.html" class="back">⌂ Înapoi la serial</a>
+    <a href="episod13.html" class="back">⏮ Episodul anterior</a>
+    <a href="episod15.html" class="back">Episodul următor ⏭</a>
+</div>
+
 </div>
 
 </body>
