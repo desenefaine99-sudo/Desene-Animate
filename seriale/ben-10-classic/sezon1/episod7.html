@@ -4,10 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ben 10 – Episodul 7: Kevin 11</title>
+
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -23,7 +22,7 @@ header {
 }
 
 header a {
-    color: white;
+    color: #8bc34a;
     text-decoration: none;
     font-size: 23px;
     font-weight: bold;
@@ -47,13 +46,11 @@ main {
     margin-top: 30px;
 }
 
-h1 {
-    margin-top: 12px;
-}
+h1 { margin-top: 12px; }
 
 .video {
     width: 100%;
-    aspect-ratio: 16/9;
+    aspect-ratio: 16 / 9;
     margin-top: 25px;
     background: #000;
     border-radius: 10px;
@@ -72,6 +69,49 @@ video {
     border-radius: 10px;
     margin-top: 25px;
     line-height: 1.6;
+}
+
+.description h2 {
+    color: #8bc34a;
+}
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.navigation a {
+    background: #8bc34a;
+    color: #080808;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.navigation a:hover {
+    background: #a4e65c;
+}
+
+footer {
+    margin-top: 45px;
+    padding: 22px;
+    text-align: center;
+    background: #111;
+    color: #777;
+}
+
+@media (max-width: 600px) {
+    .navigation {
+        flex-direction: column;
+    }
+
+    .navigation a {
+        text-align: center;
+    }
 }
 </style>
 </head>
@@ -109,7 +149,18 @@ video {
         </p>
     </div>
 
+    <nav class="navigation">
+        <a href="episod6.html">← Episodul anterior</a>
+        <a href="../index.html">Toate episoadele</a>
+        <a href="../../../index.html">Pagina principală</a>
+        <a href="episod8.html">Episodul următor →</a>
+    </nav>
+
 </main>
+
+<footer>
+    DeseneAnimate+ · Ben 10 Classic
+</footer>
 
 </body>
 </html>
