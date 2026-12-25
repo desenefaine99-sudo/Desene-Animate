@@ -233,6 +233,42 @@ h2 {
     transform: scale(1);
 }
 
+/* SELECTOR SEZOANE */
+
+.season-selector {
+    display: flex;
+    gap: 12px;
+    margin: 25px 0 30px;
+    flex-wrap: wrap;
+}
+
+.season-button {
+    border: 0;
+    background: #242424;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.season-button:hover,
+.season-button.active {
+    background: #e50914;
+}
+
+.season-panel {
+    display: none;
+}
+
+.season-panel.active {
+    display: block;
+}
+
+/* PERSONAJE */
+
 .character-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
@@ -293,6 +329,11 @@ footer {
     .episode-info h3 { font-size: 15px; }
     .episode-info p { font-size: 12px; }
     .episode-play { display: none; }
+
+    .season-button {
+        flex: 1;
+        text-align: center;
+    }
 }
 
 @media(hover:none) {
@@ -328,7 +369,7 @@ footer {
         <h1>The New Scooby-Doo Movies</h1>
 
         <div class="metadata">
-            Serial · Animație · Mister · Comedie · 1972
+            Serial · 2 sezoane · 24 episoade · Animație · Mister · Comedie · 1972
         </div>
 
         <p class="description">
@@ -399,56 +440,287 @@ footer {
 
 </section>
 
+<!-- SELECTARE MANUALĂ A SEZONULUI -->
+
 <section class="episodes-section" id="episoade">
 
-    <h2>Episoade · Sezonul 1</h2>
+    <h2>Episoade</h2>
 
-    <div class="episode-list">
+    <div class="season-selector">
+        <button class="season-button active" type="button" onclick="showSeason(1, this)">
+            Sezonul 1
+        </button>
 
-        <a href="sezon1/episod1.html" class="episode-row">
-
-            <img
-                src="../../postere/episoade/new-movies-scooby-s1-e1.jpg"
-                alt="Orașul fantomelor">
-
-            <div class="episode-info">
-                <span>EPISODUL 1</span>
-                <h3>Orașul fantomelor</h3>
-                <p>
-                    Scooby, Shaggy și prietenii lor ajung
-                    într-un oraș misterios, unde întâlnesc
-                    celebrii The Three Stooges și investighează
-                    apariția unor fantome.
-                </p>
-            </div>
-
-            <div class="episode-play">▶</div>
-
-        </a>
-
-        <a href="sezon1/episod2.html" class="episode-row">
-    <img src="../../postere/episoade/new-movies-scooby-s1-e2.jpg" alt="Aventura cu Batman și Robin">
-    <div class="episode-info">
-        <span>EPISODUL 2</span>
-        <h3>Aventura cu Batman și Robin</h3>
-        <p>Scooby-Doo și prietenii săi îi întâlnesc pe Batman și Robin și se aliază cu ei pentru a opri planurile Jokerului și ale lui Penguin.</p>
+        <button class="season-button" type="button" onclick="showSeason(2, this)">
+            Sezonul 2
+        </button>
     </div>
-    <div class="episode-play">▶</div>
-</a>
-       
-        <a href="sezon1/episod3.html" class="episode-row">
-    <img src="../../postere/episoade/new-movies-scooby-s1-e3.jpg" alt="Miercuri a dispărut">
-    <div class="episode-info">
-        <span>EPISODUL 3</span>
-        <h3>Miercuri a dispărut</h3>
-        <p>Scooby și gașca ajung la conacul familiei Addams. Când Wednesday dispare, prietenii pornesc în căutarea ei.</p>
-    </div>
-    <div class="episode-play">▶</div>
-</a>
 
+    <!-- SEZONUL 1 -->
+
+    <div id="season1" class="season-panel active">
+
+        <h2>Sezonul 1 · 16 episoade</h2>
+
+        <div class="episode-list">
+
+            <a href="sezon1/episod1.html" class="episode-row">
+                <img src="../../postere/episoade/new-movies-scooby-s1-e1.jpg" alt="Orașul fantomelor">
+                <div class="episode-info">
+                    <span>EPISODUL 1</span>
+                    <h3>Orașul fantomelor</h3>
+                    <p>Scooby, Shaggy și prietenii lor ajung într-un oraș misterios, unde întâlnesc celebrii The Three Stooges și investighează apariția unor fantome.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod2.html" class="episode-row">
+                <img src="../../postere/episoade/new-movies-scooby-s1-e2.jpg" alt="Aventura cu Batman și Robin">
+                <div class="episode-info">
+                    <span>EPISODUL 2</span>
+                    <h3>Aventura cu Batman și Robin</h3>
+                    <p>Scooby-Doo și prietenii săi îi întâlnesc pe Batman și Robin și se aliază cu ei pentru a opri planurile Jokerului și ale lui Penguin.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod3.html" class="episode-row">
+                <img src="../../postere/episoade/new-movies-scooby-s1-e3.jpg" alt="Miercuri a dispărut">
+                <div class="episode-info">
+                    <span>EPISODUL 3</span>
+                    <h3>Miercuri a dispărut</h3>
+                    <p>Scooby și gașca ajung la conacul familiei Addams. Când Wednesday dispare, prietenii pornesc în căutarea ei.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod4.html" class="episode-row">
+                <img src="../../postere/episoade/new-movies-scooby-s1-e4.jpg" alt="The Frickert Fracas">
+                <div class="episode-info">
+                    <span>EPISODUL 4</span>
+                    <h3>Farsa de la ferma Frickert</h3>
+                    <p>Scooby și prietenii vizitează ferma Maudei Frickert, unde îi așteaptă o sperietoare misterioasă și o nouă enigmă.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod5.html" class="episode-row">
+                <img src="../../postere/episoade/new-movies-scooby-s1-e5.jpg" alt="Guess Who's Knott Coming to Dinner?">
+                <div class="episode-info">
+                    <span>EPISODUL 5</span>
+                    <h3>Ghici cine nu vine la cină?</h3>
+                    <p>Gașca ajunge la Moody Manor și îl întâlnește pe Don Knotts, într-o aventură plină de întâmplări neobișnuite.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod6.html" class="episode-row">
+                <img src="../../postere/episoade/new-movies-scooby-s1-e6.jpg" alt="A Good Medium Is Rare">
+                <div class="episode-info">
+                    <span>EPISODUL 6</span>
+                    <h3>Un medium bun e greu de găsit</h3>
+                    <p>Scooby și prietenii o întâlnesc pe Phyllis Diller și investighează misterele de la Magic Mansion.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod7.html" class="episode-row">
+                <img src="../../postere/episoade/new-movies-scooby-s1-e7.jpg" alt="Sandy Duncan's Jekyll and Hyde">
+                <div class="episode-info">
+                    <span>EPISODUL 7</span>
+                    <h3>Jekyll și Hyde ai lui Sandy Duncan</h3>
+                    <p>Gașca investighează incidentele misterioase care au loc pe platoul unui film cu Sandy Duncan.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod8.html" class="episode-row">
+                <img src="../../postere/episoade/new-movies-scooby-s1-e8.jpg" alt="The Secret of Shark Island">
+                <div class="episode-info">
+                    <span>EPISODUL 8</span>
+                    <h3>Secretul Insulei Rechinilor</h3>
+                    <p>Scooby și prietenii îi întâlnesc pe Sonny și Cher pe o insulă unde apar personaje misterioase asemănătoare unor rechini.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod9.html" class="episode-row">
+                <img src="../../postere/episoade/new-movies-scooby-s1-e9.jpg" alt="The Spooky Fog">
+                <div class="episode-info">
+                    <span>EPISODUL 9</span>
+                    <h3>Ceața înfricoșătoare</h3>
+                    <p>În orașul Juneberry, gașca și Don Knotts încearcă să dezlege misterul unei ceți neobișnuite.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod10.html" class="episode-row">
+                <img src="../../postere/episoade/new-movies-scooby-s1-e10.jpg" alt="Scooby-Doo Meets Laurel and Hardy">
+                <div class="episode-info">
+                    <span>EPISODUL 10</span>
+                    <h3>Fantoma lui Bigfoot</h3>
+                    <p>La o stațiune de schi, Scooby și prietenii îi întâlnesc pe Stan și Bran și investighează apariția unei creaturi misterioase.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod11.html" class="episode-row">
+                <img src="../../postere/episoade/new-movies-scooby-s1-e11.jpg" alt="The Ghost of the Red Baron">
+                <div class="episode-info">
+                    <span>EPISODUL 11</span>
+                    <h3>Fantoma Baronului Roșu</h3>
+                    <p>Alături de The Three Stooges, gașca investighează apariția fantomei Baronului Roșu.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod12.html" class="episode-row">
+                <img src="../../postere/episoade/new-movies-scooby-s1-e12.jpg" alt="The Ghostly Creep from the Deep">
+                <div class="episode-info">
+                    <span>EPISODUL 12</span>
+                    <h3>Fantoma piratului din adâncuri</h3>
+                    <p>Scooby și prietenii se întâlnesc cu Harlem Globetrotters și descoperă misterul unei nave-fantomă.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod13.html" class="episode-row">
+                <img src="../../postere/episoade/new-movies-scooby-s1-e13.jpg" alt="The Haunted Horseman of Hagglethorn Hall">
+                <div class="episode-info">
+                    <span>EPISODUL 13</span>
+                    <h3>Călărețul fantomă de la Castelul Hagglethorn</h3>
+                    <p>Davy Jones îi conduce pe Scooby și prietenii săi într-un mister legat de un castel bântuit și un călăreț fantomatic.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod14.html" class="episode-row">
+                <img src="../../postere/episoade/new-movies-scooby-s1-e14.jpg" alt="The Phantom of the Country Music Hall">
+                <div class="episode-info">
+                    <span>EPISODUL 14</span>
+                    <h3>Fantoma de la Country Music Hall</h3>
+                    <p>Jerry Reed îi invită pe Scooby și prietenii să investigheze dispariții și întâmplări misterioase la Country Music Hall.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod15.html" class="episode-row">
+                <img src="../../postere/episoade/new-movies-scooby-s1-e15.jpg" alt="The Caped Crusader Caper">
+                <div class="episode-info">
+                    <span>EPISODUL 15</span>
+                    <h3>The Caped Crusader Caper</h3>
+                    <p>Scooby și gașca fac echipă cu Batman și Robin pentru a rezolva un nou mister.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon1/episod16.html" class="episode-row">
+                <img src="../../postere/episoade/new-movies-scooby-s1-e16.jpg" alt="The Loch Ness Mess">
+                <div class="episode-info">
+                    <span>EPISODUL 16</span>
+                    <h3>The Loch Ness Mess</h3>
+                    <p>În Scoția, Scooby și prietenii se întâlnesc cu Harlem Globetrotters și investighează legenda monstrului din Loch Ness.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+        </div>
+    </div>
+
+    <!-- SEZONUL 2 -->
+
+    <div id="season2" class="season-panel">
+
+        <h2>Sezonul 2 · 8 episoade</h2>
+
+        <div class="episode-list">
+
+            <a href="sezon2/episod1.html" class="episode-row">
+                <img src="../../postere/episoade/new-movies-scooby-s2-e1.jpg" alt="The Mystery of Haunted Island">
+                <div class="episode-info">
+                    <span>EPISODUL 1</span>
+                    <h3>The Mystery of Haunted Island</h3>
+                    <p>Scooby și prietenii ajung pe o insulă misterioasă, unde apariții ciudate îi conduc spre un nou caz.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon2/episod2.html" class="episode-row">
+                <img src="../../postere/episoade/new-movies-scooby-s2-e2.jpg" alt="The Haunted Showboat">
+                <div class="episode-info">
+                    <span>EPISODUL 2</span>
+                    <h3>The Haunted Showboat</h3>
+                    <p>La bordul vaporului Dixie Queen, gașca și Josie and the Pussycats investighează apariții misterioase.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon2/episod3.html" class="episode-row">
+                <img src="../../postere/episoade/new-movies-scooby-s2-e3.jpg" alt="Scooby-Doo Meets Jeannie">
+                <div class="episode-info">
+                    <span>EPISODUL 3</span>
+                    <h3>Scooby-Doo Meets Jeannie</h3>
+                    <p>Scooby și prietenii o întâlnesc pe Jeannie și pornesc într-o aventură cu mistere și magie.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon2/episod4.html" class="episode-row">
+                <img src="../../postere/episoade/new-movies-scooby-s2-e4.jpg" alt="The Spirited Spooked Sports Show">
+                <div class="episode-info">
+                    <span>EPISODUL 4</span>
+                    <h3>The Spirited Spooked Sports Show</h3>
+                    <p>Alături de Tim Conway, gașca investighează întâmplări misterioase legate de un eveniment sportiv.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon2/episod5.html" class="episode-row">
+                <img src="../../postere/episoade/new-movies-scooby-s2-e5.jpg" alt="The Exterminator">
+                <div class="episode-info">
+                    <span>EPISODUL 5</span>
+                    <h3>The Exterminator</h3>
+                    <p>Don Adams îi întâmpină pe Scooby și prietenii săi într-un mister petrecut în jurul unui conac înfricoșător.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon2/episod6.html" class="episode-row">
+                <img src="../../postere/episoade/new-movies-scooby-s2-e6.jpg" alt="The Weird Winds of Winona">
+                <div class="episode-info">
+                    <span>EPISODUL 6</span>
+                    <h3>The Weird Winds of Winona</h3>
+                    <p>Scooby, Shaggy și prietenii lor îl întâlnesc pe Speed Buggy și investighează vânturile misterioase din Winona.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon2/episod7.html" class="episode-row">
+                <img src="../../postere/episoade/new-movies-scooby-s2-e7.jpg" alt="The Haunted Candy Factory">
+                <div class="episode-info">
+                    <span>EPISODUL 7</span>
+                    <h3>The Haunted Candy Factory</h3>
+                    <p>Cass Elliot îi cere ajutorul găștii pentru a descoperi secretul unor apariții ciudate dintr-o fabrică de dulciuri.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+            <a href="sezon2/episod8.html" class="episode-row">
+                <img src="../../postere/episoade/new-movies-scooby-s2-e8.jpg" alt="The Haunted Carnival">
+                <div class="episode-info">
+                    <span>EPISODUL 8</span>
+                    <h3>The Haunted Carnival</h3>
+                    <p>Dick Van Dyke îi întâmpină pe Scooby și prietenii săi într-un carnaval unde au loc evenimente misterioase.</p>
+                </div>
+                <div class="episode-play">▶</div>
+            </a>
+
+        </div>
     </div>
 
 </section>
+
+<!-- PERSONAJE -->
 
 <section class="section">
 
@@ -515,6 +787,21 @@ footer {
         Pagină dedicată universului Scooby-Doo
     </span>
 </footer>
+
+<script>
+function showSeason(season, button) {
+    document.querySelectorAll('.season-panel').forEach(panel => {
+        panel.classList.remove('active');
+    });
+
+    document.querySelectorAll('.season-button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    document.getElementById('season' + season).classList.add('active');
+    button.classList.add('active');
+}
+</script>
 
 </body>
 </html>
