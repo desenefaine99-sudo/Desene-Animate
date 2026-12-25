@@ -4,21 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#101010">
-    <title>Secretul Insulei Rechinilor – Noile filme Scooby-Doo | DeseneAnimate+</title>
+    <title>Jekyll și Hyde ai lui Sandy Duncan - Noile filme Scooby-Doo | DeseneAnimate+</title>
 
     <style>
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             margin: 0;
             background: #101010;
-            color: white;
+            color: #fff;
             font-family: Arial, sans-serif;
         }
 
         header {
-            padding: 22px 6%;
             background: #080808;
+            padding: 22px 6%;
         }
 
         .logo {
@@ -35,37 +37,42 @@
         }
 
         .back {
-            color: #ccc;
-            text-decoration: none;
             display: inline-block;
+            color: #aaa;
+            text-decoration: none;
             margin-bottom: 25px;
         }
 
-        .back:hover { color: #e50914; }
+        .back:hover {
+            color: #e50914;
+        }
 
         .label {
             color: #e50914;
             font-size: 13px;
             font-weight: bold;
             letter-spacing: 1px;
+            margin-bottom: 12px;
         }
 
         h1 {
             font-size: 34px;
-            margin: 10px 0;
+            margin: 0 0 12px;
         }
 
         .meta {
-            color: #aaa;
+            color: #999;
+            font-size: 14px;
             margin-bottom: 25px;
         }
 
         .player {
             width: 100%;
             aspect-ratio: 16 / 9;
-            background: black;
+            background: #000;
             border-radius: 10px;
             overflow: hidden;
+            margin-bottom: 30px;
         }
 
         .player iframe {
@@ -74,30 +81,37 @@
             border: 0;
         }
 
-        h2 { margin-top: 35px; }
+        .description h2 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
 
-        .description {
+        .description p {
             color: #ccc;
             line-height: 1.7;
+            font-size: 15px;
         }
 
         .navigation {
             display: flex;
             justify-content: space-between;
-            gap: 15px;
+            gap: 12px;
             margin-top: 35px;
             flex-wrap: wrap;
         }
 
         .navigation a {
-            color: white;
             background: #242424;
-            padding: 12px 18px;
+            color: #fff;
+            padding: 13px 20px;
             border-radius: 6px;
             text-decoration: none;
+            transition: 0.2s;
         }
 
-        .navigation a:hover { background: #e50914; }
+        .navigation a:hover {
+            background: #e50914;
+        }
 
         footer {
             background: #080808;
@@ -108,13 +122,17 @@
         }
 
         @media (max-width: 600px) {
-            h1 { font-size: 27px; }
+            h1 {
+                font-size: 27px;
+            }
 
             .navigation {
                 flex-direction: column;
             }
 
-            .navigation a { text-align: center; }
+            .navigation a {
+                text-align: center;
+            }
         }
     </style>
 </head>
@@ -131,27 +149,34 @@
 
     <div class="label">NOILE FILME SCOOBY-DOO · SEZONUL 1</div>
 
-    <h1>Secretul Insulei Rechinilor</h1>
+    <h1>Jekyll și Hyde ai lui Sandy Duncan</h1>
 
-    <div class="meta">Sezonul 1 · Episodul 7 · The New Scooby-Doo Movies</div>
+    <div class="meta">
+        Sezonul 1 · Episodul 7 · Animație · Mister · Comedie
+    </div>
 
     <div class="player">
         <iframe
-            src="http://bysejikuar.com/e/s8bzap7bo54r"
+            src="https://bysejikuar.com/e/s8bzap7bo54r"
+            frameborder="0"
+            marginwidth="0"
+            marginheight="0"
+            scrolling="no"
             allowfullscreen>
         </iframe>
     </div>
 
-    <h2>Despre episod</h2>
+    <section class="description">
+        <h2>Despre episod</h2>
 
-    <p class="description">
-        Scooby și prietenii săi îi întâlnesc pe Sonny și Cher în timpul
-        unei furtuni, după ce mașina acestora se defectează. Gașca îi
-        duce la Hotelul Hideaway de pe Insula Rechinilor, unde cei doi
-        își petrec luna de miere. Însă întâmplările misterioase de la
-        hotel le întrerup liniștea, iar Mystery Inc. pornește
-        investigarea unui nou mister.
-    </p>
+        <p>
+            Scooby-Doo și prietenii săi o întâlnesc pe actrița Sandy Duncan,
+            care lucrează la o nouă versiune a poveștii clasice
+            „Dr. Jekyll și Mr. Hyde”. Când încep să apară incidente
+            misterioase pe platoul de filmare, gașca pornește o nouă
+            investigație pentru a descoperi cine se află în spatele lor.
+        </p>
+    </section>
 
     <div class="navigation">
         <a href="episod6.html">← Episodul anterior</a>
@@ -162,7 +187,7 @@
 </main>
 
 <footer>
-    DeseneAnimate+ © 2026 · Noile filme Scooby-Doo – Secretul Insulei Rechinilor
+    DeseneAnimate+ · Noile filme Scooby-Doo · Episodul 7
 </footer>
 
 </body>
