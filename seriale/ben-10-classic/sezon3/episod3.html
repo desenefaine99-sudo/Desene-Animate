@@ -3,92 +3,112 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ben 10 Classic - Schimbarea la față</title>
+<meta name="theme-color" content="#101010">
+
+<title>Schimbarea la față – Ben 10 Classic | DeseneAnimate+</title>
 
 <style>
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
 body {
+    margin: 0;
     background: #101010;
     color: white;
     font-family: Arial, sans-serif;
 }
 
 header {
+    padding: 22px 5%;
     background: #080808;
-    padding: 20px 7%;
-    border-bottom: 2px solid #e50914;
+    border-bottom: 1px solid #222;
 }
 
 header a {
     color: #e50914;
+    font-size: 27px;
+    font-weight: 900;
     text-decoration: none;
-    font-size: 25px;
-    font-weight: bold;
 }
 
 .container {
-    max-width: 1100px;
-    margin: 40px auto;
-    padding: 0 20px;
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 5%;
 }
 
-.poster {
-    width: 100%;
-    max-height: 420px;
-    object-fit: cover;
-    border-radius: 12px;
+.back {
+    display: inline-block;
+    color: #aaa;
+    text-decoration: none;
     margin-bottom: 25px;
 }
 
-h1 {
-    font-size: 32px;
-    margin-bottom: 12px;
+.back:hover {
+    color: white;
 }
 
-.info {
+.label {
+    color: #e50914;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+h1 {
+    font-size: clamp(32px, 6vw, 48px);
+    margin: 12px 0;
+}
+
+.metadata {
     color: #aaa;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
+}
+
+.player {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px #0008;
+}
+
+.player video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+}
+
+h2 {
+    margin-top: 40px;
+    font-size: 25px;
 }
 
 .description {
-    color: #ddd;
-    line-height: 1.7;
-    margin-bottom: 30px;
-}
-
-.watch {
-    display: inline-block;
-    background: #e50914;
-    color: white;
-    padding: 13px 25px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: bold;
-    margin-bottom: 35px;
-}
-
-.watch:hover {
-    background: #b20710;
+    color: #bbb;
+    line-height: 1.8;
+    font-size: 15px;
+    max-width: 950px;
 }
 
 .navigation {
     display: flex;
     justify-content: space-between;
     gap: 15px;
-    margin-top: 20px;
+    margin-top: 40px;
+    flex-wrap: wrap;
 }
 
 .navigation a {
     background: #222;
     color: white;
-    padding: 13px 18px;
-    border-radius: 6px;
     text-decoration: none;
+    padding: 14px 20px;
+    border-radius: 6px;
+    transition: .3s;
 }
 
 .navigation a:hover {
@@ -97,10 +117,21 @@ h1 {
 
 footer {
     text-align: center;
-    padding: 25px;
+    padding: 30px;
     color: #777;
-    margin-top: 50px;
-    border-top: 1px solid #333;
+    border-top: 1px solid #292929;
+    margin-top: 60px;
+}
+
+@media(max-width:600px) {
+    .container {
+        padding: 25px 16px;
+    }
+
+    .navigation a {
+        width: 100%;
+        text-align: center;
+    }
 }
 </style>
 </head>
@@ -108,20 +139,36 @@ footer {
 <body>
 
 <header>
-    <a href="../index.html">BEN 10 CLASSIC</a>
+    <a href="../../../index.html">DeseneAnimate+</a>
 </header>
 
-<div class="container">
+<main class="container">
 
-    <img class="poster"
-         src="../../../postere/episoade/ben10-s3-e3.jpg"
-         alt="Schimbarea la față">
+    <a href="../index.html" class="back">
+        ← Înapoi la Ben 10 Classic
+    </a>
+
+    <div class="label">BEN 10 CLASSIC · SEZONUL 3</div>
 
     <h1>Schimbarea la față</h1>
 
-    <div class="info">
-        SEZONUL 3 · EPISODUL 3
+    <div class="metadata">
+        Sezonul 3 · Episodul 3 · Episodul 29 în total · 2006
     </div>
+
+    <div class="player">
+        <video controls playsinline preload="metadata"
+            poster="../../../postere/episoade/ben10-s3-e3.jpg">
+
+            <source
+                src="https://cartoonix.ro/api/media/videos/Ben10/Episodul%2029%20-%20Schimbarea%20la%20fata.mp4"
+                type="video/mp4">
+
+            Browserul tău nu poate reda acest videoclip.
+        </video>
+    </div>
+
+    <h2>Despre episod</h2>
 
     <p class="description">
         În timp ce Ben, Gwen și bunicul Max vizitează orașul
@@ -135,20 +182,20 @@ footer {
         de adevăr înainte ca Charmcaster să pună mâna pe Omnitrix.
     </p>
 
-    <a class="watch"
-       href="../../../player.html?video=https%3A%2F%2Fcartoonix.ro%2Fapi%2Fmedia%2Fvideos%2FBen10%2FEpisodul%252029%2520-%2520Schimbarea%2520la%2520fata.mp4&title=Schimbarea%20la%20fata">
-       ▶ URMĂREȘTE EPISODUL
-    </a>
-
-    <div class="navigation">
+    <nav class="navigation">
         <a href="episod2.html">← Episodul anterior</a>
+        <a href="../index.html">Lista episoadelor</a>
         <a href="episod4.html">Episodul următor →</a>
-    </div>
+    </nav>
 
-</div>
+</main>
 
 <footer>
     DeseneAnimate+ © 2026
+    <br>
+    <span style="font-size:12px;">
+        Ben 10 Classic – Schimbarea la față
+    </span>
 </footer>
 
 </body>
