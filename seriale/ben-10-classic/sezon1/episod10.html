@@ -1,116 +1,166 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ben 10 – Episodul 10: Norocoasa</title>
 
-\<html lang="ro"> \<head> \<meta charset="UTF-8"> \<meta name="viewport" content="width=device-width, initial-scale=1.0"> \<title>Ben 10 – Episodul 10: Norocoasa\</title>
-
-\<style>
-\* {
-&#x20;   box-sizing: border-box;
-}
+<style>
+* { box-sizing: border-box; }
 
 body {
-&#x20;   margin: 0;
-&#x20;   background: #080808;
-&#x20;   color: white;
-&#x20;   font-family: Arial, sans-serif;
+    margin: 0;
+    background: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
 }
 
 header {
-&#x20;   background: #111;
-&#x20;   padding: 18px 6%;
-&#x20;   border-bottom: 3px solid #8bc34a;
+    background: #111;
+    padding: 18px 6%;
+    border-bottom: 3px solid #8bc34a;
 }
 
 header a {
-&#x20;   color: white;
-&#x20;   text-decoration: none;
-&#x20;   font-size: 23px;
-&#x20;   font-weight: bold;
+    color: #8bc34a;
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: bold;
 }
 
 main {
-&#x20;   max-width: 1100px;
-&#x20;   margin: 35px auto;
-&#x20;   padding: 20px;
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 20px;
 }
 
 .back {
-&#x20;   color: #8bc34a;
-&#x20;   text-decoration: none;
+    color: #8bc34a;
+    text-decoration: none;
 }
 
 .label {
-&#x20;   color: #8bc34a;
-&#x20;   font-size: 13px;
-&#x20;   font-weight: bold;
-&#x20;   margin-top: 30px;
+    color: #8bc34a;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 30px;
 }
 
-h1 {
-&#x20;   margin-top: 12px;
-}
+h1 { margin-top: 12px; }
 
 .video {
-&#x20;   width: 100%;
-&#x20;   aspect-ratio: 16/9;
-&#x20;   margin-top: 25px;
-&#x20;   background: #000;
-&#x20;   border-radius: 10px;
-&#x20;   overflow: hidden;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-top: 25px;
+    background: #000;
+    border-radius: 10px;
+    overflow: hidden;
 }
 
 video {
-&#x20;   width: 100%;
-&#x20;   height: 100%;
-&#x20;   display: block;
+    width: 100%;
+    height: 100%;
+    display: block;
 }
 
 .description {
-&#x20;   background: #151515;
-&#x20;   padding: 20px;
-&#x20;   border-radius: 10px;
-&#x20;   margin-top: 25px;
-&#x20;   line-height: 1.6;
+    background: #151515;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 25px;
+    line-height: 1.6;
 }
-\</style>
 
-\</head>
+.description h2 {
+    color: #8bc34a;
+}
 
-\<body>
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
 
-\<header>
-&#x20;   \<a href="../../../index.html">DeseneAnimate+\</a>
-\</header>
+.navigation a {
+    background: #8bc34a;
+    color: #080808;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.2s;
+}
 
-\<main>
+.navigation a:hover {
+    background: #a4e65c;
+}
 
-```
-<a class="back" href="../index.html">← Înapoi la Ben 10</a>
+footer {
+    margin-top: 45px;
+    padding: 22px;
+    text-align: center;
+    background: #111;
+    color: #777;
+}
 
-<p class="label">BEN 10 CLASSIC · SEZONUL 1 · EPISODUL 10</p>
+@media (max-width: 600px) {
+    .navigation {
+        flex-direction: column;
+    }
 
-<h1>Norocoasa</h1>
+    .navigation a {
+        text-align: center;
+    }
+}
+</style>
+</head>
 
-<div class="video">
-    <video controls playsinline preload="metadata">
-        <source src="https://cartoonix.ro/api/media/videos/Ben10/Episodul%2010%20-%20Norocoasa.mp4" type="video/mp4">
-        Browserul tău nu acceptă redarea video.
-    </video>
-</div>
+<body>
 
-<div class="description">
-    <h2>Despre episod</h2>
-    <p>
-        Ben și Gwen ajung într-o aventură în care o întâlnesc pe
-        Hex, un magician puternic aflat în căutarea unor artefacte
-        magice. Gwen descoperă o carte de vrăji și începe să
-        învețe magie, devenind tot mai pricepută. Între timp,
-        Ben trebuie să-l oprească pe Hex înainte ca acesta să-și
-        folosească puterile pentru a provoca haos.
-    </p>
-</div>
-```
+<header>
+    <a href="../../../index.html">DeseneAnimate+</a>
+</header>
 
-\</main>
+<main>
 
-\</body>
-\</html>
+    <a class="back" href="../index.html">← Înapoi la Ben 10</a>
+
+    <p class="label">BEN 10 CLASSIC · SEZONUL 1 · EPISODUL 10</p>
+
+    <h1>Norocoasa</h1>
+
+    <div class="video">
+        <video controls playsinline preload="metadata">
+            <source src="https://cartoonix.ro/api/media/videos/Ben10/Episodul%2010%20-%20Norocoasa.mp4" type="video/mp4">
+            Browserul tău nu acceptă redarea video.
+        </video>
+    </div>
+
+    <div class="description">
+        <h2>Despre episod</h2>
+        <p>
+            Ben și Gwen ajung într-o aventură în care o întâlnesc pe
+            Hex, un magician puternic aflat în căutarea unor artefacte
+            magice. Gwen descoperă o carte de vrăji și începe să
+            învețe magie, devenind tot mai pricepută. Între timp,
+            Ben trebuie să-l oprească pe Hex înainte ca acesta să-și
+            folosească puterile pentru a provoca haos.
+        </p>
+    </div>
+
+    <nav class="navigation">
+        <a href="episod9.html">← Episodul anterior</a>
+        <a href="../index.html">Toate episoadele</a>
+        <a href="../../../index.html">Pagina principală</a>
+        <a href="episod11.html">Episodul următor →</a>
+    </nav>
+
+</main>
+
+<footer>
+    DeseneAnimate+ · Ben 10 Classic
+</footer>
+
+</body>
+</html>
