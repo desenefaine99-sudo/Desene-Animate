@@ -488,6 +488,135 @@ footer{
     .christmas-garland::before,.hero::before{animation:none!important}
 }
 
+
+/* ===== EDIȚIE SPECIALĂ DE REVELION 2027 ===== */
+:root{
+    --ny-gold:#ffd978;
+    --ny-purple:#8c62d9;
+    --ny-blue:#15234a;
+}
+body{
+    background:
+      radial-gradient(ellipse at 12% 8%,rgba(85,67,170,.22),transparent 30%),
+      radial-gradient(ellipse at 88% 18%,rgba(221,164,64,.15),transparent 32%),
+      linear-gradient(180deg,#070b1c 0%,#090914 48%,#10091b 100%);
+}
+header{
+    background:linear-gradient(100deg,rgba(7,13,35,.98),rgba(35,17,59,.98),rgba(7,13,35,.98));
+    border-bottom:1px solid #b98c45;
+    box-shadow:0 5px 25px #0009;
+}
+.logo{
+    color:var(--ny-gold);
+    text-shadow:0 0 9px #ffd97899,0 0 22px #8c62d966;
+}
+nav a:hover{color:var(--ny-gold)}
+.newyear-lights{
+    height:38px;position:relative;z-index:99;
+    background:
+      radial-gradient(circle,#fff0ae 0 3px,transparent 5px) 0 12px/52px 25px repeat-x,
+      radial-gradient(circle,#a98aff 0 3px,transparent 5px) 26px 18px/52px 25px repeat-x,
+      radial-gradient(circle,#78dfff 0 3px,transparent 5px) 13px 25px/52px 25px repeat-x;
+    filter:drop-shadow(0 0 8px #f4cd70aa);
+    animation:ny-glow 1.8s ease-in-out infinite alternate;
+}
+@keyframes ny-glow{from{opacity:.68}to{opacity:1}}
+.holiday-banner{
+    background:linear-gradient(90deg,#17275a,#62358c,#9b692b,#62358c,#17275a);
+    color:#fff0c7;border-block:1px solid #e4c16d;
+    text-shadow:0 0 12px #ffe6a0;
+}
+.hero{
+    border-block:1px solid #b98c45;
+    box-shadow:inset 0 0 90px #10133aaa;
+}
+.hero::before{
+    content:"🎆  ✨  🎇";
+    position:absolute;right:5%;top:24px;
+    font-size:clamp(22px,3vw,34px);
+    animation:ny-twinkle 2s ease-in-out infinite alternate;
+    pointer-events:none;
+}
+.hero::after{
+    content:"2027";
+    right:7%;bottom:16px;
+    font-size:clamp(55px,10vw,125px);
+    font-weight:900;letter-spacing:5px;
+    color:#ffe3a0;opacity:.72;
+    text-shadow:0 0 12px #f5c65b,0 0 32px #8b65db;
+    filter:none;
+    animation:ny-twinkle 2.5s ease-in-out infinite alternate;
+}
+@keyframes ny-twinkle{from{opacity:.55;transform:scale(.97)}to{opacity:1;transform:scale(1.04)}}
+.label{
+    color:#ffe2a0;border-color:#d6ad58;
+    background:#241b48cc;
+}
+.button{
+    background:linear-gradient(110deg,#5b3ca0,#b17a31);
+    border:1px solid #f0d17d;
+    box-shadow:0 4px 18px #8c62d955;
+}
+.button:hover{background:linear-gradient(110deg,#7954c5,#d49a45)}
+.section h2,.utility-section h2,.netflix-section h2{
+    color:#ffe6ad;text-shadow:0 2px 14px #8061c788;
+}
+.filter-btn,.quick-links a,.quick-links button,.catalog-controls select{
+    border-color:#67518e;background:#17152b;
+}
+.filter-btn:hover,.filter-btn.active,.quick-links a:hover,.quick-links button:hover{
+    background:linear-gradient(110deg,#52358f,#9a682e);
+    border-color:#f0ca70;
+}
+.poster{border:1px solid #d7b76b55}
+.movie-card:hover .poster{box-shadow:0 0 0 1px #e6c46b,0 0 22px #9d7be477}
+.site-notification{
+    background:linear-gradient(135deg,#18254c,#34204f 65%,#513718);
+    border-color:#e3bd62;
+    box-shadow:0 10px 35px #000b,0 0 22px #e0b84c44;
+}
+.site-notification strong{color:#ffe19a}
+footer{
+    border-top:1px solid #a77c3e;
+    background:linear-gradient(180deg,transparent,#111b39 35%,#170d24);
+}
+.social-links a{border-color:#9b733b;color:#ffe1a0}
+.social-links a:hover{background:#65429c}
+.newyear-sparkles{
+    position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:120;
+}
+.newyear-sparkles span{
+    position:absolute;top:-30px;color:#ffe6a0;
+    text-shadow:0 0 9px #ffe6a0,0 0 18px #9d7be4;
+    animation:ny-fall linear infinite;
+}
+.newyear-sparkles span:nth-child(1){left:5%;animation-duration:12s;font-size:15px}
+.newyear-sparkles span:nth-child(2){left:14%;animation-duration:17s;animation-delay:-7s;font-size:20px}
+.newyear-sparkles span:nth-child(3){left:23%;animation-duration:14s;animation-delay:-3s;font-size:12px}
+.newyear-sparkles span:nth-child(4){left:34%;animation-duration:19s;animation-delay:-10s;font-size:17px}
+.newyear-sparkles span:nth-child(5){left:45%;animation-duration:13s;animation-delay:-5s;font-size:14px}
+.newyear-sparkles span:nth-child(6){left:55%;animation-duration:18s;animation-delay:-8s;font-size:19px}
+.newyear-sparkles span:nth-child(7){left:65%;animation-duration:15s;animation-delay:-4s;font-size:13px}
+.newyear-sparkles span:nth-child(8){left:75%;animation-duration:20s;animation-delay:-12s;font-size:18px}
+.newyear-sparkles span:nth-child(9){left:84%;animation-duration:14s;animation-delay:-6s;font-size:14px}
+.newyear-sparkles span:nth-child(10){left:93%;animation-duration:17s;animation-delay:-9s;font-size:20px}
+.newyear-sparkles span:nth-child(11){left:39%;animation-duration:16s;animation-delay:-2s;font-size:12px}
+.newyear-sparkles span:nth-child(12){left:89%;animation-duration:21s;animation-delay:-14s;font-size:16px}
+@keyframes ny-fall{
+    0%{transform:translate3d(0,-30px,0) rotate(0deg);opacity:0}
+    15%{opacity:.9}
+    100%{transform:translate3d(25px,110vh,0) rotate(300deg);opacity:0}
+}
+@media(max-width:650px){
+    .newyear-lights{height:30px}
+    .hero::before{right:4%;top:12px}
+    .hero::after{right:4%;bottom:8px;font-size:58px;opacity:.45}
+    .holiday-banner{font-size:10px;letter-spacing:.6px}
+}
+@media(prefers-reduced-motion:reduce){
+    .newyear-lights,.hero::before,.hero::after,.newyear-sparkles span{animation:none!important}
+}
+
 </style>
 </head>
 
@@ -510,8 +639,8 @@ footer{
     </div>
 </header>
 
-<div class="christmas-garland" aria-hidden="true"></div>
-<div class="holiday-banner">🎄 EDIȚIE SPECIALĂ DE CRĂCIUN · FILME, MAGIE ȘI POVEȘTI DE IARNĂ</div>
+<div class="newyear-lights" aria-hidden="true"></div>
+<div class="holiday-banner">🎆 LA MULȚI ANI 2027! · EDIȚIE SPECIALĂ DE REVELION · FILME, MAGIE ȘI SPECTACOL</div>
 
 <div class="quick-links">
     <a href="https://www.tiktok.com/@deseneanimate047" target="_blank" rel="noopener">🎵 TikTok</a>
@@ -1128,6 +1257,15 @@ footer{
             <p>Serial · Animație · Mister · Aventură</p>
         </a>
 
+        <a href="seriale/agents-of-shield/index.html" class="movie-card" data-category="marvel actiune aventura sf" data-status="working">
+    <div class="poster">
+        <img src="postere/agents-of-shield.jpg" alt="Agents of S.H.I.E.L.D.">
+    </div>
+    <h3>Agents of S.H.I.E.L.D.</h3>
+    <p>2013 · Marvel · Serial · Acțiune · SF</p>
+</a>
+
+
     </div>
 
     <p class="empty-message" id="empty-series">Nu am găsit niciun serial.</p>
@@ -1578,7 +1716,8 @@ fillRail("marvel-row",[
     "filme/the-amazing-spider-man-2.html",
     "filme/the-avengers.html",
     "filme/iron-man-3.html",
-    "filme/thor-the-dark-world.html"
+    "filme/thor-the-dark-world.html",
+    "seriale/agents-of-shield/index.html"
 ]);
 document.getElementById("notification-close")?.addEventListener("click", (event) => {
     event.preventDefault();
@@ -1587,12 +1726,8 @@ document.getElementById("notification-close")?.addEventListener("click", (event)
 });
 </script>
 
-<div class="snowfall" aria-hidden="true">
-    <span class="snowflake">❄</span><span class="snowflake">❄</span>
-    <span class="snowflake">❅</span><span class="snowflake">❄</span>
-    <span class="snowflake">❅</span><span class="snowflake">❄</span>
-    <span class="snowflake">❅</span><span class="snowflake">❄</span>
-    <span class="snowflake">❅</span>
+<div class="newyear-sparkles" aria-hidden="true">
+    <span>✦</span><span>✧</span><span>✦</span><span>✧</span>
+    <span>✦</span><span>✧</span><span>✦</span><span>✧</span>
+    <span>✦</span><span>✧</span><span>✦</span><span>✧</span>
 </div>
-</body>
-</html>
