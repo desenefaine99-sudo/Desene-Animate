@@ -3,171 +3,194 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101010">
 <title>The Avengers (2012) | DeseneAnimate+</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    padding:20px;
+    background:radial-gradient(circle at top,#24090d,#080808 60%);
+    color:white;
+    font-family:Arial,sans-serif;
+    overflow-x:hidden;
 }
 
-body {
-    background: #101010;
-    color: white;
-    font-family: Arial, sans-serif;
+header{
+    padding:15px;
+    text-align:left;
 }
 
-header {
-    background: #080808;
-    padding: 22px 6%;
-    border-bottom: 2px solid #b68b35;
+header a{
+    color:#ddd;
+    text-decoration:none;
+    font-weight:bold;
 }
 
-.logo {
-    color: #e50914;
-    font-size: 27px;
-    font-weight: bold;
-    text-decoration: none;
+header a:hover{color:#ed2939}
+
+.logo{
+    text-align:center;
+    margin:30px 0 5px;
+    font-size:42px;
+    font-weight:900;
+    letter-spacing:4px;
+    color:white;
+    text-shadow:0 0 15px #e62429;
+    animation:logoGlow 3s infinite alternate;
 }
 
-main {
-    max-width: 1100px;
-    margin: auto;
-    padding: 35px 20px 60px;
+.logo span{
+    background:#e62429;
+    padding:5px 12px;
 }
 
-.back {
-    display: inline-block;
-    color: #ccc;
-    text-decoration: none;
-    margin-bottom: 25px;
+.subtitle{
+    text-align:center;
+    color:#aaa;
+    letter-spacing:5px;
+    font-size:11px;
 }
 
-.back:hover {
-    color: #d6ad55;
+.container{
+    max-width:1000px;
+    margin:35px auto;
+    text-align:center;
 }
 
-.label {
-    color: #d6ad55;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 3px;
-    margin-bottom: 12px;
+h1{
+    color:#eee;
+    font-size:29px;
+    text-shadow:0 0 12px #e62429;
 }
 
-h1 {
-    font-size: 40px;
-    margin-bottom: 12px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+.description{
+    color:#ccc;
+    margin:20px auto 25px;
+    line-height:1.7;
 }
 
-.meta {
-    color: #aaa;
-    font-size: 14px;
-    margin-bottom: 25px;
+.player{
+    position:relative;
+    width:100%;
+    padding-top:56.25%;
+    background:#000;
+    border-radius:12px;
+    overflow:hidden;
+    border:2px solid #e62429;
+    box-shadow:0 0 18px #e62429,0 0 35px #8b1015;
+    animation:playerGlow 3s infinite alternate;
 }
 
-.player {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: #000;
-    border: 2px solid #b68b35;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 0 25px rgba(182, 139, 53, 0.18);
+.player iframe{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    border:0;
 }
 
-.player iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
+.back{
+    display:inline-block;
+    margin-top:30px;
+    padding:12px 24px;
+    background:#e62429;
+    color:white;
+    text-decoration:none;
+    border-radius:7px;
+    font-weight:bold;
+    transition:.3s;
 }
 
-.details {
-    margin-top: 30px;
-    padding: 25px;
-    background: #191919;
-    border-left: 4px solid #b68b35;
-    border-radius: 8px;
-    line-height: 1.7;
+.back:hover{
+    background:#a80f18;
+    box-shadow:0 0 18px #e62429;
 }
 
-.details h2 {
-    color: #d6ad55;
-    margin-bottom: 12px;
+.info{
+    margin-top:30px;
+    padding:22px;
+    text-align:left;
+    background:linear-gradient(135deg,#191919,#090909);
+    border:1px solid #8e171d;
+    border-radius:10px;
 }
 
-.details p {
-    color: #ccc;
-    margin-bottom: 8px;
+.info h2{color:#ed2939}
+.info p{color:#ccc;line-height:1.7}
+
+.particles{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
 }
 
-.navigation {
-    display: flex;
-    gap: 12px;
-    margin-top: 30px;
+.particles i{
+    position:absolute;
+    bottom:-10px;
+    width:3px;
+    height:3px;
+    background:#ed2939;
+    border-radius:50%;
+    box-shadow:0 0 8px #ed2939;
+    animation:rise 9s linear infinite;
 }
 
-.navigation a {
-    background: #292929;
-    color: white;
-    text-decoration: none;
-    padding: 13px 20px;
-    border-radius: 6px;
-    border: 1px solid #b68b35;
-    transition: 0.2s;
+.particles i:nth-child(1){left:10%;animation-delay:0s}
+.particles i:nth-child(2){left:30%;animation-delay:2s}
+.particles i:nth-child(3){left:50%;animation-delay:4s}
+.particles i:nth-child(4){left:70%;animation-delay:1s}
+.particles i:nth-child(5){left:90%;animation-delay:3s}
+
+@keyframes rise{
+    from{transform:translateY(0);opacity:0}
+    20%{opacity:.7}
+    to{transform:translateY(-110vh);opacity:0}
 }
 
-.navigation a:hover {
-    background: #b68b35;
-    color: #101010;
+@keyframes playerGlow{
+    from{box-shadow:0 0 12px #8b1015}
+    to{box-shadow:0 0 30px #e62429,0 0 45px #8b1015}
 }
 
-footer {
-    background: #080808;
-    color: #777;
-    text-align: center;
-    padding: 22px;
-    font-size: 13px;
-    border-top: 2px solid #b68b35;
+@keyframes logoGlow{
+    from{text-shadow:0 0 8px #e62429}
+    to{text-shadow:0 0 25px #e62429,0 0 40px #a80f18}
 }
 
-@media (max-width: 600px) {
-    h1 {
-        font-size: 29px;
-    }
-
-    .navigation {
-        flex-direction: column;
-    }
-
-    .navigation a {
-        text-align: center;
-    }
+@media(max-width:600px){
+    .logo{font-size:30px}
+    h1{font-size:24px}
 }
 </style>
 </head>
 
 <body>
 
+<div class="particles">
+    <i></i><i></i><i></i><i></i><i></i>
+</div>
+
 <header>
-    <a href="../../../index.html" class="logo">DeseneAnimate+</a>
+    <a href="../index.html">← Înapoi la DeseneAnimate+</a>
 </header>
 
-<main>
+<div class="logo"><span>MARVEL</span></div>
+<div class="subtitle">CINEMATIC UNIVERSE</div>
 
-    <a href="../index.html" class="back">← Înapoi la filme</a>
+<main class="container">
 
-    <div class="label">MARVEL CINEMATIC UNIVERSE</div>
+    <h1>The Avengers (2012)</h1>
 
-    <h1>The Avengers</h1>
-
-    <div class="meta">
-        2012 · Acțiune · Aventură · SF · 143 minute
-    </div>
+    <p class="description">
+        Când Loki amenință Pământul, Nick Fury adună o echipă
+        de eroi extraordinari pentru a apăra planeta.
+        Iron Man, Captain America, Thor, Hulk, Black Widow
+        și Hawkeye trebuie să învețe să lucreze împreună
+        pentru a opri o amenințare fără precedent.
+    </p>
 
     <div class="player">
         <iframe
@@ -180,34 +203,20 @@ footer {
         </iframe>
     </div>
 
-    <section class="details">
-        <h2>Descriere</h2>
-
-        <p>
-            Când Loki amenință Pământul, Nick Fury adună o echipă
-            de eroi extraordinari pentru a apăra planeta.
-            Iron Man, Captain America, Thor, Hulk, Black Widow
-            și Hawkeye trebuie să învețe să lucreze împreună
-            pentru a opri o amenințare fără precedent.
-        </p>
-
-        <p><strong>Titlu original:</strong> The Avengers</p>
+    <div class="info">
+        <h2>Despre film</h2>
         <p><strong>An:</strong> 2012</p>
+        <p><strong>Univers:</strong> Marvel Cinematic Universe</p>
+        <p><strong>Gen:</strong> Acțiune · Aventură · SF</p>
         <p><strong>Regizor:</strong> Joss Whedon</p>
-        <p><strong>Distribuție:</strong> Robert Downey Jr., Chris Evans, Chris Hemsworth, Mark Ruffalo, Scarlett Johansson, Jeremy Renner</p>
-        <p><strong>Studio:</strong> Marvel Studios</p>
+        <p><strong>Personaje principale:</strong> Iron Man, Captain America, Thor, Hulk, Black Widow, Hawkeye, Loki</p>
+        <p><strong>Actori:</strong> Robert Downey Jr., Chris Evans, Chris Hemsworth, Mark Ruffalo, Scarlett Johansson, Jeremy Renner</p>
         <p><strong>Durată:</strong> 143 minute</p>
-    </section>
-
-    <div class="navigation">
-        <a href="../index.html">← Înapoi la filme</a>
     </div>
 
-</main>
+    <a href="../index.html#filme" class="back">← Înapoi la filme</a>
 
-<footer>
-    © DeseneAnimate+ · Toate drepturile rezervate
-</footer>
+</main>
 
 </body>
 </html>
