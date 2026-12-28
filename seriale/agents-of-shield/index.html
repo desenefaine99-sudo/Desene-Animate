@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Agents of S.H.I.E.L.D. | DeseneAnimate+</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    background:radial-gradient(circle at top,#24090d,#080808 60%);
+    color:#fff;
+    font-family:Arial,sans-serif;
+    overflow-x:hidden;
+}
+
+header{
+    background:#080808;
+    padding:18px 6%;
+    border-bottom:2px solid #e62429;
+}
+
+.logo{
+    color:#e62429;
+    font-size:27px;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+.logo span{color:white}
+
+.hero{
+    min-height:440px;
+    position:relative;
+    display:flex;
+    align-items:flex-end;
+    padding:50px 7%;
+    background:
+        linear-gradient(to top,#080808 3%,rgba(8,8,8,.75) 45%,rgba(8,8,8,.2)),
+        linear-gradient(to right,rgba(8,8,8,.8),transparent),
+        url("../../postere/agents-of-shield.jpg") center 25%/cover no-repeat;
+    border-bottom:3px solid #e62429;
+}
+
+.hero-content{
+    max-width:750px;
+    position:relative;
+    z-index:1;
+}
+
+.marvel{
+    display:inline-block;
+    background:#e62429;
+    padding:7px 12px;
+    font-weight:bold;
+    letter-spacing:2px;
+    font-size:14px;
+}
+
+.hero h1{
+    font-size:48px;
+    margin:15px 0 10px;
+    text-transform:uppercase;
+    text-shadow:0 3px 15px #000;
+}
+
+.hero p{
+    color:#ddd;
+    line-height:1.7;
+    max-width:650px;
+    font-size:16px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:35px 20px 60px;
+}
+
+.section-title{
+    font-size:25px;
+    border-left:5px solid #e62429;
+    padding-left:13px;
+    margin:0 0 22px;
+}
+
+.about{
+    background:linear-gradient(135deg,#1c1012,#101010);
+    border:1px solid #492024;
+    border-radius:12px;
+    padding:25px;
+    margin-bottom:35px;
+    line-height:1.7;
+    color:#ccc;
+}
+
+.details{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:18px;
+}
+
+.detail{
+    background:#2a1114;
+    border:1px solid #70252b;
+    padding:9px 14px;
+    border-radius:6px;
+    color:#eee;
+    font-size:14px;
+}
+
+.season-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:22px;
+}
+
+.season-heading h2{
+    margin:0;
+    font-size:27px;
+}
+
+.season-badge{
+    background:#e62429;
+    padding:8px 14px;
+    border-radius:5px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.episodes{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+    gap:22px;
+}
+
+.episode-card{
+    display:block;
+    text-decoration:none;
+    color:white;
+    background:#151515;
+    border:1px solid #302020;
+    border-radius:10px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.episode-card:hover{
+    transform:translateY(-7px);
+    border-color:#e62429;
+    box-shadow:0 8px 25px rgba(230,36,41,.25);
+}
+
+.poster{
+    position:relative;
+    aspect-ratio:16/9;
+    overflow:hidden;
+    background:#24090d;
+}
+
+.poster img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:.4s;
+}
+
+.episode-card:hover .poster img{
+    transform:scale(1.06);
+}
+
+.episode-number{
+    position:absolute;
+    top:10px;
+    left:10px;
+    background:#e62429;
+    padding:6px 10px;
+    border-radius:4px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.episode-info{
+    padding:15px;
+}
+
+.episode-info h3{
+    margin:0 0 9px;
+    font-size:17px;
+}
+
+.episode-info p{
+    margin:0;
+    color:#aaa;
+    font-size:13px;
+    line-height:1.5;
+}
+
+footer{
+    background:#080808;
+    border-top:1px solid #42191d;
+    text-align:center;
+    padding:22px;
+    color:#777;
+    font-size:13px;
+}
+
+@media(max-width:600px){
+    .hero{
+        min-height:350px;
+        padding:35px 20px;
+    }
+
+    .hero h1{font-size:34px}
+    .hero p{font-size:14px}
+    .container{padding:25px 15px 45px}
+    .episodes{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .episode-info{padding:11px}
+    .episode-info h3{font-size:14px}
+    .episode-info p{font-size:12px}
+}
+
+@media(max-width:360px){
+    .episodes{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="../../index.html" class="logo">DeseneAnimate<span>+</span></a>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="marvel">MARVEL · CINEMATIC UNIVERSE</span>
+        <h1>Agents of S.H.I.E.L.D.</h1>
+        <p>
+            După evenimentele din New York, agentul Phil Coulson revine
+            în acțiune și formează o echipă specială S.H.I.E.L.D.
+            pentru a investiga cazuri neobișnuite și amenințări
+            care pun lumea în pericol.
+        </p>
+    </div>
+</section>
+
+<main class="container">
+
+    <section class="about">
+        <h2 class="section-title">Despre serial</h2>
+
+        <p>
+            Agents of S.H.I.E.L.D. urmărește aventurile unei echipe
+            conduse de Phil Coulson. Împreună, agenții investighează
+            fenomene extraordinare, tehnologii misterioase și
+            organizații periculoase, în timp ce descoperă secrete
+            care schimbă lumea din jurul lor.
+        </p>
+
+        <div class="details">
+            <span class="detail">📅 2013</span>
+            <span class="detail">🎬 Marvel Television</span>
+            <span class="detail">📺 7 sezoane</span>
+            <span class="detail">🎭 Acțiune · SF · Dramă</span>
+            <span class="detail">🌍 SUA</span>
+        </div>
+    </section>
+
+    <section>
+        <div class="season-heading">
+            <h2 class="section-title">Episoade</h2>
+            <span class="season-badge">SEZONUL 1</span>
+        </div>
+
+        <div class="episodes">
+
+            <a href="sezon1/episod1.html" class="episode-card">
+                <div class="poster">
+                    <img src="../../postere/episoade/agents-of-shield-s1-e1.jpg" alt="Pilot">
+                    <span class="episode-number">EPISODUL 1</span>
+                </div>
+                <div class="episode-info">
+                    <h3>Pilot</h3>
+                    <p>Coulson formează o echipă de agenți pentru a investiga un caz neobișnuit.</p>
+                </div>
+            </a>
+
+            <a href="sezon1/episod2.html" class="episode-card">
+                <div class="poster">
+                    <img src="../../postere/episoade/agents-of-shield-s1-e2.jpg" alt="0-8-4">
+                    <span class="episode-number">EPISODUL 2</span>
+                </div>
+                <div class="episode-info">
+                    <h3>0-8-4</h3>
+                    <p>Echipa investighează un obiect misterios descoperit în Peru.</p>
+                </div>
+            </a>
+
+            <a href="sezon1/episod3.html" class="episode-card">
+                <div class="poster">
+                    <img src="../../postere/episoade/agents-of-shield-s1-e3.jpg" alt="The Asset">
+                    <span class="episode-number">EPISODUL 3</span>
+                </div>
+                <div class="episode-info">
+                    <h3>The Asset</h3>
+                    <p>Agenții încearcă să-l găsească pe un om de știință răpit.</p>
+                </div>
+            </a>
+
+            <a href="sezon1/episod4.html" class="episode-card">
+                <div class="poster">
+                    <img src="../../postere/episoade/agents-of-shield-s1-e4.jpg" alt="Ochiul spion">
+                    <span class="episode-number">EPISODUL 4</span>
+                </div>
+                <div class="episode-info">
+                    <h3>Ochiul spion</h3>
+                    <p>O investigație în Stockholm scoate la iveală legături cu trecutul S.H.I.E.L.D.</p>
+                </div>
+            </a>
+
+            <a href="sezon1/episod5.html" class="episode-card">
+                <div class="poster">
+                    <img src="../../postere/episoade/agents-of-shield-s1-e5.jpg" alt="Fata în rochia cu flori">
+                    <span class="episode-number">EPISODUL 5</span>
+                </div>
+                <div class="episode-info">
+                    <h3>Fata în rochia cu flori</h3>
+                    <p>Echipa investighează un caz misterios legat de o fată enigmatică.</p>
+                </div>
+            </a>
+
+            <a href="sezon1/episod6.html" class="episode-card">
+                <div class="poster">
+                    <img src="../../postere/episoade/agents-of-shield-s1-e6.jpg" alt="FZZT">
+                    <span class="episode-number">EPISODUL 6</span>
+                </div>
+                <div class="episode-info">
+                    <h3>FZZT</h3>
+                    <p>Agenții se confruntă cu o amenințare extraterestră misterioasă.</p>
+                </div>
+            </a>
+
+            <a href="sezon1/episod7.html" class="episode-card">
+                <div class="poster">
+                    <img src="../../postere/episoade/agents-of-shield-s1-e7.jpg" alt="Centrul">
+                    <span class="episode-number">EPISODUL 7</span>
+                </div>
+                <div class="episode-info">
+                    <h3>Centrul</h3>
+                    <p>Ward și Fitz pornesc într-o misiune secretă, iar echipa descoperă cât de complicate pot fi ordinele S.H.I.E.L.D.</p>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 DeseneAnimate+ · Agents of S.H.I.E.L.D.
+</footer>
+
+</body>
+</html>
